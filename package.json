@@ -1,0 +1,10 @@
+{
+  "name": "gemelo-digital-fp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-project.mjs",
+    "validate": "node scripts/validate-project.mjs"
+  }
+}
