@@ -21,6 +21,11 @@ for (const source of requiredScripts) {
   if (!fs.existsSync(resolved)) throw new Error(`Archivo referenciado inexistente: ${resolved}`);
 }
 
+for (const marker of ["id=\"p10\"", "id=\"p11\"", "requiredBoardsList", "requiredDriverBoxesList", "driverLampBindingList"]) {
+  if (!html.includes(marker)) throw new Error(`Interfaz de instalación incompleta: ${marker}`);
+}
+if (html.includes("d.proyecto.driverBoxes")) throw new Error("Ruta inválida: driverbox pertenece al nivel raíz del snapshot");
+
 const twin = JSON.parse(read("data/digital-twins/gemelo-digital-stokes.json"));
 const twinSandbox = { window: {} };
 vm.createContext(twinSandbox);

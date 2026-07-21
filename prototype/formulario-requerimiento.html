@@ -198,6 +198,11 @@
   .lamp-dot{width:10px; height:10px; border-radius:50%; border:1px solid #737373;}
   .binding-row{display:grid; grid-template-columns:minmax(220px,1fr) 24px minmax(240px,1.1fr); gap:8px; align-items:center; padding:8px 10px; margin-bottom:6px; border:1px solid var(--border); border-radius:7px; background:#fff;}
   .binding-arrow{text-align:center; color:var(--sunglow-700); font-weight:900;}
+  .driver-lamp-group{margin-top:12px; border:1px solid var(--border); border-radius:9px; background:#fafafa; overflow:hidden;}
+  .driver-lamp-group>summary{padding:12px 14px; cursor:pointer; background:#f4f4f5; font-size:11px; font-weight:900; text-transform:uppercase;}
+  .driver-lamp-group-body{padding:10px;}
+  .driver-lamp-driver b,.driver-lamp-driver small{display:block;}
+  .driver-lamp-driver b{font-size:11px;}.driver-lamp-driver small{margin-top:3px;color:#71717a;font-size:9.5px;}
   .cage-nav{display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 10px; padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:var(--muted);}
   .cage-nav strong{min-width:180px; text-align:center; font-size:12px; letter-spacing:.35px;}
   .cage-name-control{display:flex; align-items:center; gap:6px; margin:0; color:#52525b; font-size:10px; font-weight:900; letter-spacing:.3px;}
@@ -321,7 +326,7 @@
   .center-action strong,.center-action small{display:block;}
   .center-action strong{font-size:13px; text-transform:uppercase; letter-spacing:.5px;}
   .center-action small{margin-top:5px; color:#71717a; font-size:9.5px; line-height:1.25;}
-  .center-action.requirement{border-color:#2563eb;background:#eff6ff}.center-action.installation{border-color:#7c3aed;background:#faf5ff}.center-action.manufacturing{border-color:#b87333;background:#fff7ed}
+  .center-action.requirement{border-color:#2563eb;background:#eff6ff}.center-action.installation{border-color:#7c3aed;background:#faf5ff}.center-action.manufacturing{border-color:#b87333;background:#fff7ed}.center-action.analysis{border-color:#0f766e;background:#f0fdfa}
   .center-overview-kpi{display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)); gap:8px; margin-bottom:14px;}
   .center-overview-kpi > div{padding:11px 12px; border:1px solid var(--border); border-radius:8px; background:#fafafa; color:#71717a; font-size:9.5px; font-weight:800; text-transform:uppercase;}
   .center-overview-kpi b{display:block; margin-top:3px; color:#18181b; font-size:17px;}
@@ -333,6 +338,10 @@
   .manufacturing-prototype article{min-height:125px; padding:14px; border:1px dashed #d6a477; border-radius:9px; background:#fff7ed;}
   .manufacturing-prototype h3{margin:0 0 7px; color:#7c2d12; font-size:11px;}
   .manufacturing-prototype p{color:#78716c; font-size:10.5px; line-height:1.45;}
+  .analysis-prototype{display:grid; grid-template-columns:repeat(3,minmax(180px,1fr)); gap:12px; margin-top:14px;}
+  .analysis-prototype article{min-height:125px; padding:14px; border:1px dashed #5eead4; border-radius:9px; background:#f0fdfa;}
+  .analysis-prototype h3{margin:0 0 7px; color:#115e59; font-size:11px;}
+  .analysis-prototype p{color:#64748b; font-size:10.5px; line-height:1.45;}
   .sym{cursor:grab; touch-action:none; user-select:none;}
   .sym.dragging{cursor:grabbing;}
   .sym.sel .node-body{stroke:var(--sunglow-500) !important; stroke-width:3 !important;}
@@ -401,7 +410,7 @@
     main{margin:10px; padding:17px 14px;}
     .lamp-pick-row{grid-template-columns:1fr;}
     .view-kpi{grid-template-columns:1fr;}
-    .center-actions,.center-overview-kpi,.manufacturing-prototype{grid-template-columns:1fr;}
+    .center-actions,.center-overview-kpi,.manufacturing-prototype,.analysis-prototype{grid-template-columns:1fr;}
     section,#projectSummaryBody{min-width:0; max-width:100%;}
     fieldset{width:100%; max-width:100%; padding:13px 11px 15px; overflow:hidden;}
     table{display:block; max-width:100%; overflow-x:auto; white-space:nowrap;}
@@ -668,7 +677,7 @@
   <div id="bindingViewPanel" class="domain-panel"></div>
 
   <div class="navbar">
-    <button class="btn" onclick="go(5)">← Lámparas y arneses</button>
+    <button class="btn" onclick="go(11)">← Drivers y lámparas</button>
     <button class="btn primary" onclick="go(7)">Siguiente: Resumen del proyecto →</button>
   </div>
 </section>
@@ -689,7 +698,7 @@
 
 <!-- ================= PASO 4 : EQUIPAMIENTO DEL PROYECTO ================= -->
 <section id="p4" class="hidden">
-  <h2>Tableros y DriverBox</h2>
+  <h2>Tableros</h2>
   <fieldset>
     <legend>Identificación del proyecto</legend>
     <div class="grid">
@@ -701,10 +710,18 @@
       <div><label>Requerimiento de origen</label><input id="pr_origen" placeholder="ID, Odoo o referencia documental"></div>
     </div>
   </fieldset>
-  <div class="domain-panel"><h3 class="sec">Componentes requeridos</h3><div id="requiredEquipmentList"></div></div>
-  <div class="domain-panel"><h3 class="sec">Componentes reutilizados</h3><div id="reusedEquipmentList"></div><button class="btn ghost" onclick="addReusedEquipment()">+ Añadir componente reutilizado</button></div>
-  <div class="summary-box"><h3>Restricciones eléctricas y seriales</h3><div id="equipmentValidation"></div></div>
-  <div class="navbar"><button class="btn" onclick="activeCenterKey?showSelectedCenterHub():go(3)">← Volver al centro</button><button class="btn primary" onclick="go(5)">Siguiente: Lámparas y arneses →</button></div>
+  <div class="domain-panel"><h3 class="sec">Tableros requeridos</h3><div id="requiredBoardsList"></div></div>
+  <div class="domain-panel"><h3 class="sec">Tableros reutilizados</h3><div id="reusedBoardsList"></div><button class="btn ghost" onclick="addReusedEquipment('TDA')">+ Añadir tablero reutilizado</button></div>
+  <div class="navbar"><button class="btn" onclick="activeCenterKey?showSelectedCenterHub():go(3)">← Volver al centro</button><button class="btn primary" onclick="go(10)">Siguiente: DriverBox →</button></div>
+</section>
+
+<!-- ================= PASO 10 : DRIVERBOX ================= -->
+<section id="p10" class="hidden">
+  <h2>DriverBox</h2>
+  <div class="domain-panel"><h3 class="sec">DriverBox requeridos</h3><div id="requiredDriverBoxesList"></div></div>
+  <div class="domain-panel"><h3 class="sec">DriverBox reutilizados</h3><div id="reusedDriverBoxesList"></div><button class="btn ghost" onclick="addReusedEquipment('DB')">+ Añadir DriverBox reutilizado</button></div>
+  <div class="domain-panel"><h3 class="sec">Drivers de backup</h3><div id="backupDriverSerialList"></div></div>
+  <div class="navbar"><button class="btn" onclick="go(4)">← Tableros</button><button class="btn primary" onclick="go(5)">Siguiente: Lámparas y arneses →</button></div>
 </section>
 
 <!-- ================= PASO 5 : LÁMPARAS Y ARNESES ================= -->
@@ -713,7 +730,16 @@
   <div class="domain-panel"><h3 class="sec">Configuraciones de arnés</h3><div id="harnessList"></div><button class="btn ghost" onclick="addHarnessConfig()">+ Agregar configuración de arnés</button></div>
   <div class="domain-panel"><h3 class="sec">Lámparas de backup</h3><div class="grid"><div><label>Cantidad</label><input id="lampBackupQty" type="number" min="0" value="0" onchange="setLampBackupQty(this.value)"></div><div><label>Tipo/color por defecto</label><input id="lampBackupColor" readonly></div><div><label>Criterio</label><input value="Mayor longitud del catálogo" readonly></div></div><div id="lampBackupSerialList" class="driver-serial-grid"></div></div>
   <div class="summary-box"><h3>Cuadratura de lámparas y arneses</h3><div id="harnessSummary"></div></div>
-  <div class="navbar"><button class="btn" onclick="go(4)">← Tableros y DriverBox</button><button class="btn primary" onclick="go(6)">Siguiente: Layout del centro →</button></div>
+  <div class="navbar"><button class="btn" onclick="go(10)">← DriverBox</button><button class="btn primary" onclick="go(11)">Siguiente: Drivers y lámparas →</button></div>
+</section>
+
+<!-- ================= PASO 11 : DRIVERS Y LÁMPARAS ================= -->
+<section id="p11" class="hidden">
+  <h2>Drivers y lámparas</h2>
+  <div class="press-alert ok">VINCULACIÓN LÓGICA UNO A UNO. CADA DRIVER PUEDE ALIMENTAR UNA SOLA LÁMPARA Y CADA LÁMPARA PUEDE QUEDAR ASOCIADA A UN SOLO DRIVER.</div>
+  <div id="driverLampBindingList"></div>
+  <div class="summary-box"><h3>Cuadratura y restricciones eléctricas</h3><div id="equipmentValidation"></div></div>
+  <div class="navbar"><button class="btn" onclick="go(5)">← Lámparas y arneses</button><button class="btn primary" onclick="go(6)">Siguiente: Layout del centro →</button></div>
 </section>
 
 <!-- ================= PASO 7 : RESUMEN DEL PROYECTO ================= -->
@@ -736,6 +762,18 @@
     <article><h3>CONTROL DE CALIDAD</h3><p>Espacio futuro para protocolos, mediciones, no conformidades y aprobación previa a despacho.</p></article>
   </div>
   <fieldset style="margin-top:16px"><legend>REFERENCIAS EVX IDENTIFICADAS</legend><div id="manufacturingCatalog"></div></fieldset>
+  <div class="navbar"><button class="btn" onclick="showSelectedCenterHub()">← VOLVER AL CENTRO</button></div>
+</section>
+
+<!-- ================= PASO 9 : ANÁLISIS (PROTOTIPO) ================= -->
+<section id="p9" class="hidden">
+  <h2>Vinculación de datos de análisis</h2>
+  <div class="press-alert ok">MÓDULO PROTOTIPO · ESTRUCTURA RESERVADA PARA VINCULAR RESULTADOS DE ANÁLISIS SIN FIJAR TODAVÍA UN MODELO DE DATOS.</div>
+  <div class="analysis-prototype">
+    <article><h3>FUENTE Y CAMPAÑA</h3><p>Espacio futuro para identificar la fuente analítica, campaña, ventana temporal y versión del conjunto de datos.</p></article>
+    <article><h3>VARIABLES Y RESULTADOS</h3><p>Espacio futuro para indicadores, series temporales, resultados derivados y unidades de medida.</p></article>
+    <article><h3>TRAZABILIDAD ANALÍTICA</h3><p>Espacio futuro para método, responsable, validación, archivos asociados y relación con activos del gemelo.</p></article>
+  </div>
   <div class="navbar"><button class="btn" onclick="showSelectedCenterHub()">← VOLVER AL CENTRO</button></div>
 </section>
 
@@ -860,8 +898,9 @@ function toggleLayoutFullscreen(){
 function workflowDefinition(flow=activeWorkflow){
   return {
     requirement:{label:'REQUERIMIENTO',steps:[{step:2,label:'REQUERIMIENTO BMS-EVX'},{step:3,label:'RESUMEN REQUERIMIENTO'}]},
-    installation:{label:'DATOS DE INSTALACIÓN',steps:[{step:4,label:'TABLEROS Y DRIVERBOX'},{step:5,label:'LÁMPARAS Y ARNESES'},{step:6,label:'LAYOUT DEL CENTRO'},{step:7,label:'RESUMEN DEL PROYECTO'}]},
+    installation:{label:'DATOS DE INSTALACIÓN',steps:[{step:4,label:'TABLEROS'},{step:10,label:'DRIVERBOX'},{step:5,label:'LÁMPARAS Y ARNESES'},{step:11,label:'DRIVERS Y LÁMPARAS'},{step:6,label:'LAYOUT DEL CENTRO'},{step:7,label:'RESUMEN DEL PROYECTO'}]},
     manufacturing:{label:'DATOS DE FABRICACIÓN',steps:[{step:8,label:'VINCULACIÓN DE FABRICACIÓN'}]},
+    analysis:{label:'DATOS DE ANÁLISIS',steps:[{step:9,label:'VINCULACIÓN DE ANÁLISIS'}]},
     center:{label:'FICHA DEL CENTRO',steps:[]}
   }[flow]||{label:'CENTRO',steps:[]};
 }
@@ -870,7 +909,7 @@ function centerHasRequirement(key=activeCenterKey){
   if(!key)return false;
   return key==='delta-pilot'||!!window.EVOLUX_DIGITAL_TWINS?.[key]||requirementVersionStore().some(record=>record.centerKey===key);
 }
-function currentVisibleStep(){return [0,1,2,3,4,5,6,7,8].find(step=>!document.getElementById(`p${step}`)?.classList.contains('hidden'))??0;}
+function currentVisibleStep(){return [0,1,2,3,4,5,6,7,8,9,10,11].find(step=>!document.getElementById(`p${step}`)?.classList.contains('hidden'))??0;}
 function renderWorkflowTopnav(step=currentVisibleStep()){
   const host=document.getElementById('workflowTopnav');if(!host)return;
   if(!activeCenterKey){host.innerHTML='';document.body.classList.remove('center-context-open');return;}
@@ -881,12 +920,13 @@ function go(n){
   if(n!==6) setLayoutFullscreen(false);
   if(activeCenterKey){
     if([2,3].includes(n))activeWorkflow='requirement';
-    else if([4,5,6,7].includes(n))activeWorkflow='installation';
+    else if([4,5,6,7,10,11].includes(n))activeWorkflow='installation';
     else if(n===8)activeWorkflow='manufacturing';
+    else if(n===9)activeWorkflow='analysis';
     else if(n===0)activeWorkflow='center';
   }
-  const titles = {0:'Centros',1:'Datos del Centro', 2:'Requerimiento BMS-EVX', 3:'Resumen del requerimiento', 4:'Tableros y DriverBox', 5:'Lámparas y arneses', 6:'Layout del centro', 7:'Resumen del proyecto',8:'Vinculación de fabricación'};
-  [0,1,2,3,4,5,6,7,8].forEach(i=>{
+  const titles = {0:'Centros',1:'Datos del Centro', 2:'Requerimiento BMS-EVX', 3:'Resumen del requerimiento', 4:'Tableros', 5:'Lámparas y arneses', 6:'Layout del centro', 7:'Resumen del proyecto',8:'Vinculación de fabricación',9:'Vinculación de datos de análisis',10:'DriverBox',11:'Drivers y lámparas'};
+  [0,1,2,3,4,5,6,7,8,9,10,11].forEach(i=>{
     document.getElementById('p'+i).classList.toggle('hidden', i!==n);
     const st = document.querySelector('.step[data-step="'+i+'"]');
     if(st){st.classList.toggle('active', i===n);st.classList.toggle('done', n>0&&i<n);}
@@ -896,11 +936,13 @@ function go(n){
   document.getElementById('pageTitle').textContent = titles[n] || 'Nuevo requerimiento';
   if(n===0) renderCenters();
   if(n===3) renderResumen();
-  if(n===4) renderProjectEquipment();
+  if(n===4||n===10) renderProjectEquipment();
   if(n===5) renderHarnesses();
   if(n===6){ renderTwinAudit(); renderLayout(); renderBindingView(); }
   if(n===7) renderProjectSummary();
   if(n===8){setRequirementReadOnly(false);renderManufacturingPrototype();}
+  if(n===9)setRequirementReadOnly(false);
+  if(n===11){renderDriverLampBindings();renderEquipmentValidation();}
   applyRequirementLock();
   renderWorkflowTopnav(n);
   window.scrollTo({top:0, behavior:'smooth'});
@@ -933,9 +975,11 @@ function centerDataSummaryHtml(d){
 }
 function renderSelectedCenterDetail(){
   const host=document.getElementById('centerDetail');if(!host)return;if(!activeCenterKey){host.innerHTML='';return;}
-  const center=centerCatalogEntry(),d=collect(),m=harnessMetrics(),equipment=d.proyecto.equiposRequeridos,serialized=equipment.filter(item=>item.tipo==='TDX'||item.numeroSerie).length,versions=requirementVersionStore().filter(item=>item.centerKey===activeCenterKey).length,hasRequirement=centerHasRequirement();
-  renderProjectSummary();const fullSummary=document.getElementById('projectSummaryBody')?.innerHTML||'';
-  host.innerHTML=`<section class="center-detail"><div class="center-actions"><button class="center-action requirement" onclick="openCenterWorkflow('requirement')"><strong>${hasRequirement?'MODIFICAR REQUERIMIENTO':'CREAR REQUERIMIENTO'}</strong><small>CONFIGURACIÓN BMS-EVX Y RESUMEN DEL REQUERIMIENTO.</small></button><button class="center-action installation" onclick="openCenterWorkflow('installation')"><strong>VINCULAR DATOS DE INSTALACIÓN</strong><small>SERIALES, ARNESES, LAYOUT Y RESUMEN DEL PROYECTO.</small></button><button class="center-action manufacturing" onclick="openCenterWorkflow('manufacturing')"><strong>VINCULAR DATOS DE FABRICACIÓN</strong><small>PROTOTIPO PARA LOTES, ARMADO Y CONTROL DE CALIDAD.</small></button></div><div class="center-detail-head"><div><h2>${htmlEsc(center?.name||d.centro.identificacion.nombreCentro||'CENTRO')}</h2><p>${htmlEsc(center?.client||d.centro.identificacion.cliente||'')} · ${htmlEsc(center?.source||'CENTRO DIGITALIZADO')}</p></div><div class="center-card-meta"><span>${d.centro.jaulas.total||center?.cages||0} JAULAS</span><span>${htmlEsc(d.centro.jaulas.tamano||center?.type||'')}</span><span>${Math.max(1,versions)} VERSIÓN(ES)</span></div></div>${centerDataSummaryHtml(d)}<div class="center-overview-kpi"><div>COMPONENTES DEL PROYECTO<b>${equipment.length}</b></div><div>IDENTIFICADOS / NO REQUERIDOS<b>${serialized}/${equipment.length}</b></div><div>ARNESES / LÁMPARAS<b>${m.harnesses} / ${m.total}</b></div><div>ESTADO ELÉCTRICO<b>${d.proyecto.validacionElectrica.consistente?'CONSISTENTE':'REVISAR'}</b></div></div><details class="center-project-summary" open><summary>RESUMEN DEL PROYECTO</summary><div>${fullSummary}</div></details></section>`;
+  try{
+    const center=centerCatalogEntry(),d=collect(),m=harnessMetrics(),equipment=d.proyecto.equiposRequeridos,serialized=equipment.filter(item=>item.tipo==='TDX'||item.numeroSerie).length,versions=requirementVersionStore().filter(item=>item.centerKey===activeCenterKey).length,hasRequirement=centerHasRequirement();
+    renderProjectSummary();const fullSummary=document.getElementById('projectSummaryBody')?.innerHTML||'';
+    host.innerHTML=`<section class="center-detail"><div class="center-actions"><button class="center-action requirement" onclick="openCenterWorkflow('requirement')"><strong>${hasRequirement?'MODIFICAR REQUERIMIENTO':'CREAR REQUERIMIENTO'}</strong><small>CONFIGURACIÓN BMS-EVX Y RESUMEN DEL REQUERIMIENTO.</small></button><button class="center-action installation" onclick="openCenterWorkflow('installation')"><strong>VINCULAR DATOS DE INSTALACIÓN</strong><small>SERIALES, ARNESES, LAYOUT Y RESUMEN DEL PROYECTO.</small></button><button class="center-action manufacturing" onclick="openCenterWorkflow('manufacturing')"><strong>VINCULAR DATOS DE FABRICACIÓN</strong><small>PROTOTIPO PARA LOTES, ARMADO Y CONTROL DE CALIDAD.</small></button><button class="center-action analysis" onclick="openCenterWorkflow('analysis')"><strong>VINCULAR DATOS DE ANÁLISIS</strong><small>PROTOTIPO PARA FUENTES, VARIABLES Y RESULTADOS ANALÍTICOS.</small></button></div><div class="center-detail-head"><div><h2>${htmlEsc(center?.name||d.centro.identificacion.nombreCentro||'CENTRO')}</h2><p>${htmlEsc(center?.client||d.centro.identificacion.cliente||'')} · ${htmlEsc(center?.source||'CENTRO DIGITALIZADO')}</p></div><div class="center-card-meta"><span>${d.centro.jaulas.total||center?.cages||0} JAULAS</span><span>${htmlEsc(d.centro.jaulas.tamano||center?.type||'')}</span><span>${Math.max(1,versions)} VERSIÓN(ES)</span></div></div>${centerDataSummaryHtml(d)}<div class="center-overview-kpi"><div>COMPONENTES DEL PROYECTO<b>${equipment.length}</b></div><div>IDENTIFICADOS / NO REQUERIDOS<b>${serialized}/${equipment.length}</b></div><div>ARNESES / LÁMPARAS<b>${m.harnesses} / ${m.total}</b></div><div>ESTADO ELÉCTRICO<b>${d.proyecto.validacionElectrica.consistente?'CONSISTENTE':'REVISAR'}</b></div></div><details class="center-project-summary" open><summary>RESUMEN DEL PROYECTO</summary><div>${fullSummary}</div></details></section>`;
+  }catch(error){console.error('No fue posible renderizar la ficha del centro',error);host.innerHTML=`<section class="center-detail"><div class="press-alert bad">NO FUE POSIBLE CARGAR LA FICHA DEL CENTRO · ${htmlEsc(error?.message||'ERROR DESCONOCIDO')}</div><button class="btn" onclick="returnToCenterCatalog()">VOLVER A CENTROS</button></section>`;}
 }
 function selectCenter(key){
   activeCenterKey=key;activeWorkflow='center';workingRequirementVersionId=null;document.body.classList.add('center-context-open');
@@ -952,7 +996,7 @@ function openCenterWorkflow(flow){
     if(centerHasRequirement())beginRequirementModification();else setRequirementReadOnly(false);
     go(2);return;
   }
-  setRequirementReadOnly(false);go(flow==='installation'?4:8);
+  setRequirementReadOnly(false);go({installation:4,manufacturing:8,analysis:9}[flow]||0);
 }
 function renderManufacturingPrototype(){
   const host=document.getElementById('manufacturingCatalog');if(!host)return;
@@ -1002,7 +1046,7 @@ function loadDeltaPilot(options={}){
   boardExtras.push({uid:++boardExtraSeq,id:'0205070',qty:1,installedInTda:false,largoCorrugadoM:null,largoCableM:null});
   boardExtras.push({uid:++boardExtraSeq,id:'0205058',qty:4,installedInTda:false,largoCorrugadoM:1.5,largoCableM:null});
   boardExtras.push({uid:++boardExtraSeq,id:'0205059',qty:tdas.length,installedInTda:true,largoCorrugadoM:null,largoCableM:null});
-  dbs=[{slots:6,modelo:'JX1',potencia:600,qty:7}];bks=[{potencia:600,qty:2}];
+  dbs=[{slots:6,modelo:'JX1',potencia:600,qty:7}];bks=[{potencia:600,qty:2,serials:['DEMO-DRV-BACKUP-001','DEMO-DRV-BACKUP-002']}];
 
   const cfg={uid:++harnessSeq,type:'B-3',qty:14,units:[]};ensureHarnessUnits(cfg);harnessConfigs=[cfg];
   const colors=HARNESS_CATALOG.find(x=>x.id==='B-3').lamps.map(x=>x.color);
@@ -1011,6 +1055,7 @@ function loadDeltaPilot(options={}){
   const tdaProject=projectTdaTargets();let equipmentIndex=0,driverIndex=0;
   projectEquipmentTargets().forEach(target=>{const state=ensureEquipmentState(target);state.serial=`DEMO-${target.kind}-${String(++equipmentIndex).padStart(3,'0')}`;state.assetTag=`DELTA-${target.kind}-${String(equipmentIndex).padStart(3,'0')}`;if(target.kind==='DB'){state.tdaRef=tdaProject[(target.unit-1)%tdaProject.length]?.key||'';state.drivers=state.drivers.map(()=>`DEMO-DRV-${String(++driverIndex).padStart(3,'0')}`);}});
   const drivers=allDriverUnits(),lamps=allLampUnits().filter(x=>!x.backup);drivers.forEach((driver,index)=>{if(lamps[index])driverLampLinks[driver.key]=lamps[index].key;});
+  const backupDrivers=allBackupDriverUnits(),backupLamps=allLampUnits().filter(x=>x.backup);backupDrivers.forEach((driver,index)=>{if(backupLamps[index])driverLampLinks[driver.key]=backupLamps[index].key;});
 
   Object.keys(cageNames).forEach(key=>delete cageNames[key]);
   L.placed=[];L.conns=[];L.seq={TP:0,TDX:0,TDA:0,DB:0,DRIVER:0,LAMP:0,HARNESS:0};L.nSeq=0;L.selId=null;L.trayKey=null;L.pendConn=null;L.northDeg=0;
@@ -1423,9 +1468,11 @@ function renderTabs(){
 function addDb(){ dbs.push({slots:6, modelo:"JX1", potencia:600, qty:1}); renderDbs(); }
 function delDb(i){ dbs.splice(i,1); renderDbs(); }
 function setDb(i,k,v){ dbs[i][k]=v; renderDbs(); }
-function addBk(){ bks.push({potencia:600, qty:1}); renderDbs(); }
+function ensureBackupDriverSerials(group){group.serials=Array.isArray(group.serials)?group.serials:[];while(group.serials.length<Math.max(0,+group.qty||0))group.serials.push('');group.serials.length=Math.max(0,+group.qty||0);return group.serials;}
+function addBk(){ bks.push({potencia:600, qty:1,serials:['']}); renderDbs(); }
 function delBk(i){ bks.splice(i,1); renderDbs(); }
-function setBk(i,k,v){ bks[i][k]=v; renderDbs(); }
+function setBk(i,k,v){ bks[i][k]=v;if(k==='qty')ensureBackupDriverSerials(bks[i]);renderDbs(); }
+function setBackupDriverSerial(groupIndex,unitIndex,value){const group=bks[groupIndex];if(!group)return;ensureBackupDriverSerials(group)[unitIndex]=value;renderEquipmentValidation();}
 function dbTipo(d){ return `${d.slots}${d.modelo}`; }
 
 function renderDbs(){
@@ -1541,8 +1588,9 @@ function setDriverSerial(key,index,value){
   ensureEquipmentState(target).drivers[index]=value;
   renderEquipmentValidation();
 }
-function addReusedEquipment(){
-  reusedEquipment.push({uid:++reusedEquipmentSeq,kind:'DB',description:'DRIVERBOX REUTILIZADO',serial:'',assetTag:'',slots:6,power:600,tdaRef:projectTdaTargets()[0]?.key||'',drivers:Array(6).fill('')});
+function addReusedEquipment(kind='DB'){
+  const isDb=kind==='DB';
+  reusedEquipment.push({uid:++reusedEquipmentSeq,kind:isDb?'DB':'TDA',description:isDb?'DRIVERBOX REUTILIZADO':'TABLERO REUTILIZADO',serial:'',assetTag:'',slots:isDb?6:0,power:isDb?600:0,tdaRef:isDb?(projectTdaTargets()[0]?.key||''):'',drivers:isDb?Array(6).fill(''):[]});
   renderProjectEquipment();
 }
 function delReusedEquipment(uid){ reusedEquipment=reusedEquipment.filter(x=>x.uid!==uid); renderProjectEquipment(); }
@@ -1564,30 +1612,28 @@ function tdaSelectHtml(value,onchange){
 function equipmentColorClass(kind){
   return kind==='DB'?'kind-db':['TP','TDA','TDX'].includes(kind)?'kind-board':'kind-extra';
 }
+function requiredEquipmentCard(target){
+  const state=ensureEquipmentState(target),isDb=target.kind==='DB';
+  const drivers=isDb?`<div class="driver-serial-grid">${state.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver requerido" value="${htmlEsc(serial)}" oninput="setDriverSerial('${target.key}',${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
+  return `<div class="equipment-card required ${equipmentColorClass(target.kind)}"><div class="equipment-head ${isDb?'required-db':'board-equipment-head'}"><div><label>Componente requerido</label><input value="${htmlEsc(target.label)}" readonly></div><div><label>N° de serie</label><input aria-label="Serial componente requerido" value="${htmlEsc(state.serial)}" oninput="setEquipmentField('${target.key}','serial',this.value)" placeholder="S/N"></div>${isDb?`<div><label>TDA asociado · serie</label>${tdaSelectHtml(state.tdaRef,`setEquipmentField('${target.key}','tdaRef',this.value,true)`)}</div>`:''}</div>${drivers}</div>`;
+}
+function reusedEquipmentCard(item){
+  const isDb=item.kind==='DB',drivers=isDb?`<div class="driver-serial-grid">${item.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver reutilizado" value="${htmlEsc(serial)}" oninput="setReusedDriverSerial(${item.uid},${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
+  return `<div class="equipment-card ${equipmentColorClass(item.kind)}"><div class="equipment-head ${isDb?'':'board-equipment-head reused'}"><div><label>Tipo y descripción</label>${isDb?'<input value="DRIVERBOX" readonly>':`<select aria-label="Tipo tablero reutilizado" onchange="setReusedEquipment(${item.uid},'kind',this.value,true)"><option ${item.kind==='TP'?'selected':''}>TP</option><option ${item.kind==='TDA'?'selected':''}>TDA</option><option ${item.kind==='TDX'?'selected':''}>TDX</option></select>`}<input style="margin-top:5px" value="${htmlEsc(item.description)}" oninput="setReusedEquipment(${item.uid},'description',this.value)" placeholder="DESCRIPCIÓN"></div><div><label>N° de serie</label><input value="${htmlEsc(item.serial)}" oninput="setReusedEquipment(${item.uid},'serial',this.value)" placeholder="S/N"></div>${isDb?`<div><label>Drivers / potencia</label><div style="display:flex;gap:5px"><select onchange="setReusedEquipment(${item.uid},'slots',+this.value,true)">${DB_SLOTS.map(x=>`<option ${x===item.slots?'selected':''}>${x}</option>`).join('')}</select><input type="number" min="0" value="${item.power}" oninput="setReusedEquipment(${item.uid},'power',+this.value)"></div><label style="margin-top:5px">TDA asociado · serie</label>${tdaSelectHtml(item.tdaRef,`setReusedEquipment(${item.uid},'tdaRef',this.value,true)`)}</div>`:''}<button class="xdel" onclick="delReusedEquipment(${item.uid})">×</button></div>${drivers}</div>`;
+}
 function renderRequiredEquipment(){
-  const box=document.getElementById('requiredEquipmentList'); if(!box) return;
-  box.innerHTML=projectEquipmentTargets().map(target=>{
-    const state=ensureEquipmentState(target), isDb=target.kind==='DB';
-    const drivers=isDb?`<div class="driver-serial-grid">${state.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver requerido" value="${htmlEsc(serial)}" oninput="setDriverSerial('${target.key}',${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
-    return `<div class="equipment-card required ${equipmentColorClass(target.kind)}"><div class="equipment-head ${isDb?'required-db':'board-equipment-head'}">
-      <div><label>Componente requerido</label><input value="${htmlEsc(target.label)}" readonly></div>
-      <div><label>N° de serie</label><input aria-label="Serial componente requerido" value="${htmlEsc(state.serial)}" oninput="setEquipmentField('${target.key}','serial',this.value)" placeholder="S/N"></div>
-      ${isDb?`<div><label>TDA asociado · serie</label>${tdaSelectHtml(state.tdaRef,`setEquipmentField('${target.key}','tdaRef',this.value,true)`)}</div>`:''}
-    </div>${drivers}</div>`;
-  }).join('')||'<div class="hint">SIN COMPONENTES EN EL REQUERIMIENTO.</div>';
+  const targets=projectEquipmentTargets(),boards=targets.filter(target=>target.kind!=='DB'),boxes=targets.filter(target=>target.kind==='DB');
+  const boardHost=document.getElementById('requiredBoardsList'),boxHost=document.getElementById('requiredDriverBoxesList');
+  if(boardHost)boardHost.innerHTML=boards.map(requiredEquipmentCard).join('')||'<div class="hint">SIN TABLEROS EN EL REQUERIMIENTO.</div>';
+  if(boxHost)boxHost.innerHTML=boxes.map(requiredEquipmentCard).join('')||'<div class="hint">SIN DRIVERBOX EN EL REQUERIMIENTO.</div>';
 }
 function renderReusedEquipment(){
-  const box=document.getElementById('reusedEquipmentList'); if(!box) return;
-  box.innerHTML=reusedEquipment.map(item=>{
-    const isDb=item.kind==='DB';
-    const drivers=isDb?`<div class="driver-serial-grid">${item.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver reutilizado" value="${htmlEsc(serial)}" oninput="setReusedDriverSerial(${item.uid},${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
-    return `<div class="equipment-card ${equipmentColorClass(item.kind)}"><div class="equipment-head ${isDb?'':'board-equipment-head reused'}">
-      <div><label>Tipo y descripción</label><select aria-label="Tipo componente reutilizado" onchange="setReusedEquipment(${item.uid},'kind',this.value,true)"><option ${item.kind==='TP'?'selected':''}>TP</option><option ${item.kind==='TDA'?'selected':''}>TDA</option><option ${item.kind==='TDX'?'selected':''}>TDX</option><option value="DB" ${isDb?'selected':''}>DRIVERBOX</option></select><input style="margin-top:5px" value="${htmlEsc(item.description)}" oninput="setReusedEquipment(${item.uid},'description',this.value)" placeholder="DESCRIPCIÓN"></div>
-      <div><label>N° de serie</label><input value="${htmlEsc(item.serial)}" oninput="setReusedEquipment(${item.uid},'serial',this.value)" placeholder="S/N"></div>
-      ${isDb?`<div><label>Drivers / potencia</label><div style="display:flex;gap:5px"><select onchange="setReusedEquipment(${item.uid},'slots',+this.value,true)">${DB_SLOTS.map(x=>`<option ${x===item.slots?'selected':''}>${x}</option>`).join('')}</select><input type="number" min="0" value="${item.power}" oninput="setReusedEquipment(${item.uid},'power',+this.value)"></div><label style="margin-top:5px">TDA asociado · serie</label>${tdaSelectHtml(item.tdaRef,`setReusedEquipment(${item.uid},'tdaRef',this.value,true)`)}</div>`:''}
-      <button class="xdel" onclick="delReusedEquipment(${item.uid})">×</button>
-    </div>${drivers}</div>`;
-  }).join('')||'<div class="hint">SIN COMPONENTES REUTILIZADOS.</div>';
+  const boards=reusedEquipment.filter(item=>item.kind!=='DB'),boxes=reusedEquipment.filter(item=>item.kind==='DB');
+  const boardHost=document.getElementById('reusedBoardsList'),boxHost=document.getElementById('reusedDriverBoxesList');
+  if(boardHost)boardHost.innerHTML=boards.map(reusedEquipmentCard).join('')||'<div class="hint">SIN TABLEROS REUTILIZADOS.</div>';
+  if(boxHost)boxHost.innerHTML=boxes.map(reusedEquipmentCard).join('')||'<div class="hint">SIN DRIVERBOX REUTILIZADOS.</div>';
+  const backupHost=document.getElementById('backupDriverSerialList');
+  if(backupHost)backupHost.innerHTML=bks.map((group,groupIndex)=>{const serials=ensureBackupDriverSerials(group);return `<details open><summary>${serials.length} DRIVER(S) BACKUP · ${+group.potencia||0}W</summary><div class="driver-serial-grid">${serials.map((serial,unitIndex)=>`<div><label>Driver backup ${unitIndex+1} · N° serie</label><input value="${htmlEsc(serial)}" oninput="setBackupDriverSerial(${groupIndex},${unitIndex},this.value)" placeholder="S/N DRIVER BACKUP"></div>`).join('')}</div></details>`;}).join('')||'<div class="hint">SIN DRIVERS DE BACKUP.</div>';
 }
 function tpRatedCurrent(){
   return tabs.filter(t=>t.cat==='TP').reduce((sum,t)=>sum+((catItem(t).desc.match(/(80|125)A/)?.[1]||0)*(+t.qty||0)),0);
@@ -1615,15 +1661,18 @@ function electricalValidation(){
   const drivers=driversList.length;
   const lamps=harnessMetrics().total;
   if(drivers!==lamps) issues.push(`DRIVERS NO-BACKUP (${drivers}) ≠ LÁMPARAS NO-BACKUP (${lamps}).`);
-  const backupDrivers=dbTotals().backup;
+  const linkedDrivers=driversList.filter(driver=>regularLampKeys.has(driverLampLinks[driver.key])).length;
+  if(drivers&&linkedDrivers!==drivers)issues.push(`DRIVERS NO-BACKUP VINCULADOS: ${linkedDrivers} DE ${drivers}.`);
+  const backupDriverUnits=allBackupDriverUnits(),backupLampKeys=new Set(allLampUnits().filter(x=>x.backup).map(x=>x.key)),backupDrivers=backupDriverUnits.length,linkedBackupDrivers=backupDriverUnits.filter(driver=>backupLampKeys.has(driverLampLinks[driver.key])).length;
   if(backupDrivers!==lampBackupQty) issues.push(`DRIVERS BACKUP (${backupDrivers}) ≠ LÁMPARAS BACKUP (${lampBackupQty}).`);
-  return {issues,tpA,tpCapacityW,totalConnectedLampPowerW,tdaLoads,drivers,lamps,backupDrivers};
+  if(backupDrivers&&linkedBackupDrivers!==backupDrivers)issues.push(`DRIVERS BACKUP VINCULADOS: ${linkedBackupDrivers} DE ${backupDrivers}.`);
+  return {issues,tpA,tpCapacityW,totalConnectedLampPowerW,tdaLoads,drivers,lamps,backupDrivers,linkedDrivers,linkedBackupDrivers};
 }
 function renderEquipmentValidation(){
   const el=document.getElementById('equipmentValidation'); if(!el)return;
   const v=electricalValidation();
   const required=projectEquipmentTargets(), missingComponents=required.filter(x=>x.kind!=='TDX'&&!ensureEquipmentState(x).serial.trim()).length;
-  const missingDrivers=required.filter(x=>x.kind==='DB').reduce((s,x)=>s+ensureEquipmentState(x).drivers.filter(v=>!v.trim()).length,0)+reusedEquipment.filter(x=>x.kind==='DB').reduce((s,x)=>s+x.drivers.filter(v=>!v.trim()).length,0);
+  const missingDrivers=required.filter(x=>x.kind==='DB').reduce((s,x)=>s+ensureEquipmentState(x).drivers.filter(v=>!v.trim()).length,0)+reusedEquipment.filter(x=>x.kind==='DB').reduce((s,x)=>s+x.drivers.filter(v=>!v.trim()).length,0)+allBackupDriverUnits().filter(driver=>!driver.serial.trim()).length;
   const tdaRows=Object.values(v.tdaLoads).map(load=>`<tr><td>${htmlEsc(load.label)}</td><td>${load.lampCount}</td><td>${Math.round(load.powerW)} W</td><td>${Math.round(load.capacityW)} W · ${load.amps} A</td><td>${load.powerW<load.capacityW?'✓':'⚠'}</td></tr>`).join('');
   el.innerHTML=`<span class="pill">CAPACIDAD TP: <b>${Math.round(v.tpCapacityW)}W · ${v.tpA}A</b></span><span class="pill">CARGA VINCULADA: <b>${Math.round(v.totalConnectedLampPowerW)}W</b></span><span class="pill">DRIVERS: <b>${v.drivers}</b></span><span class="pill">LÁMPARAS: <b>${v.lamps}</b></span>${missingComponents?`<span class="pill bad">COMPONENTES SIN SERIAL: <b>${missingComponents}</b></span>`:''}${missingDrivers?`<span class="pill bad">DRIVERS SIN SERIAL: <b>${missingDrivers}</b></span>`:''}${tdaRows?`<table><thead><tr><th>TDA</th><th>LÁMPARAS VINCULADAS</th><th>CARGA</th><th>CAPACIDAD PROTECCIÓN</th><th>CHECK</th></tr></thead><tbody>${tdaRows}</tbody></table>`:''}${v.issues.length?`<div class="press-alert bad">⚠ ${v.issues.map(htmlEsc).join('<br>⚠ ')}</div>`:'<div class="press-alert ok">✓ CARGA DE LÁMPARAS AGUAS ABAJO DENTRO DE LA CAPACIDAD DE TP Y TDA.</div>'}<div style="margin-top:6px;color:#a3a3a3;font-size:10.5px">Capacidad trifásica nominal: P = √3 × ${DRIVER_LINE_VOLTAGE} V × I × FP ${DRIVER_POWER_FACTOR}. La carga se suma solo cuando la relación DriverBox→TDA y Driver→Lámpara está definida.</div>`;
 }
@@ -1684,6 +1733,9 @@ function allDriverUnits(){
   reusedEquipment.filter(x=>x.kind==='DB').forEach(item=>item.drivers.forEach((serial,index)=>out.push({key:`REU:${item.uid}:DRV:${index+1}`,label:`${item.description} · DRIVER ${index+1}`,serial,powerW:+item.power||0,tdaRef:item.tdaRef,dbKey:`REU:${item.uid}`,dbLabel:item.description})));
   return out;
 }
+function allBackupDriverUnits(){
+  const out=[];bks.forEach((group,groupIndex)=>ensureBackupDriverSerials(group).forEach((serial,unitIndex)=>out.push({key:`BACKUPDRV:${groupIndex+1}:${unitIndex+1}`,label:`DRIVER BACKUP ${unitIndex+1} · ${+group.potencia||0}W`,serial,powerW:+group.potencia||0,backup:true,dbKey:`BACKUP:${groupIndex+1}`,dbLabel:'BACKUP'})));return out;
+}
 function harnessUnitsByCage(){
   const out=[];let cageIndex=0;
   const cageCount=Math.max(1,gridDims().n),max=cageCount-1;
@@ -1698,7 +1750,20 @@ function driverForLamp(lampKey){return Object.keys(driverLampLinks).find(key=>dr
 function setDriverLampLink(driverKey,lampKey){
   Object.keys(driverLampLinks).forEach(key=>{if(driverLampLinks[key]===lampKey || key===driverKey) delete driverLampLinks[key];});
   if(driverKey && lampKey) driverLampLinks[driverKey]=lampKey;
-  renderBindingView();
+  renderDriverLampBindings();renderBindingView();renderEquipmentValidation();
+}
+function pruneDriverLampLinks(){
+  const drivers=new Set([...allDriverUnits(),...allBackupDriverUnits()].map(item=>item.key)),lamps=new Set(allLampUnits().map(item=>item.key));
+  Object.entries(driverLampLinks).forEach(([driver,lamp])=>{if(!drivers.has(driver)||!lamps.has(lamp))delete driverLampLinks[driver];});
+}
+function driverLampRows(drivers,lamps){
+  return drivers.map(driver=>{const selected=driverLampLinks[driver.key]||'',linkedLamp=lamps.find(lamp=>lamp.key===selected);return `<div class="binding-row"><div class="driver-lamp-driver"><b>${htmlEsc(driver.serial||'SIN SERIAL')}</b><small>${htmlEsc(driver.label)}${driver.dbLabel?` · ${htmlEsc(driver.dbLabel)}`:''}</small></div><div class="binding-arrow">→</div><div><label>Lámpara asociada</label><select aria-label="Lámpara asociada a ${htmlEsc(driver.serial||driver.label)}" onchange="setDriverLampLink('${driver.key}',this.value)"><option value="">SIN LÁMPARA</option>${lamps.map(lamp=>{const owner=driverForLamp(lamp.key),disabled=owner&&owner!==driver.key;return `<option value="${lamp.key}" ${lamp.key===selected?'selected':''} ${disabled?'disabled':''}>${htmlEsc(lamp.serial||'SIN SERIAL')} · ${htmlEsc(lamp.label)}</option>`;}).join('')}</select>${linkedLamp&&!linkedLamp.serial?'<small style="color:#b45309">VÍNCULO PROVISIONAL: LÁMPARA SIN SERIAL.</small>':''}</div></div>`;}).join('');
+}
+function renderDriverLampBindings(){
+  const host=document.getElementById('driverLampBindingList');if(!host)return;pruneDriverLampLinks();
+  const regularDrivers=allDriverUnits(),backupDrivers=allBackupDriverUnits(),regularLamps=allLampUnits().filter(item=>!item.backup),backupLamps=allLampUnits().filter(item=>item.backup);
+  const regularLinked=regularDrivers.filter(driver=>regularLamps.some(lamp=>lamp.key===driverLampLinks[driver.key])).length,backupLinked=backupDrivers.filter(driver=>backupLamps.some(lamp=>lamp.key===driverLampLinks[driver.key])).length;
+  host.innerHTML=`<div class="view-kpi"><div>DRIVERS REGULARES VINCULADOS<b>${regularLinked} / ${regularDrivers.length}</b></div><div>LÁMPARAS REGULARES VINCULADAS<b>${regularLinked} / ${regularLamps.length}</b></div><div>BACKUP VINCULADOS<b>${backupLinked} / ${Math.max(backupDrivers.length,backupLamps.length)}</b></div></div><details class="driver-lamp-group" open><summary>DRIVERS EN DRIVERBOX → LÁMPARAS REGULARES</summary><div class="driver-lamp-group-body">${driverLampRows(regularDrivers,regularLamps)||'<div class="hint">SIN DRIVERS REGULARES.</div>'}</div></details><details class="driver-lamp-group" open><summary>DRIVERS BACKUP → LÁMPARAS BACKUP</summary><div class="driver-lamp-group-body">${driverLampRows(backupDrivers,backupLamps)||'<div class="hint">SIN DRIVERS BACKUP.</div>'}</div></details>${regularDrivers.length!==regularLamps.length?`<div class="press-alert bad">⚠ CUADRATURA REGULAR: ${regularDrivers.length} DRIVERS Y ${regularLamps.length} LÁMPARAS.</div>`:''}${backupDrivers.length!==backupLamps.length?`<div class="press-alert bad">⚠ CUADRATURA BACKUP: ${backupDrivers.length} DRIVERS Y ${backupLamps.length} LÁMPARAS.</div>`:''}`;
 }
 function cageLocation(index=activeCageIndex){
   const dims=gridDims(),safe=Math.max(0,Math.min(index,Math.max(0,dims.n-1))),r=Math.floor(safe/dims.cols),c=safe%dims.cols;
@@ -2388,6 +2453,7 @@ function bindSvg(){
 
 /* ============ PASO 4: resumen + export ============ */
 function collect(){
+  pruneDriverLampLinks();
   const g = id => document.getElementById(id)?.value||'';
   const cal = [...document.querySelectorAll('#calTable tbody tr')].map(tr=>{
     const [f,h1,h2] = tr.querySelectorAll('input');
@@ -2433,7 +2499,7 @@ function collect(){
     driverbox:{
       configuraciones: dbs.map(d=>({tipo:dbTipo(d), slots:d.slots, modelo:d.modelo, potenciaW:+d.potencia||0,
         cantidadBoxes:+d.qty||0, drivers:d.slots*(+d.qty||0)})),
-      backups: bks.map(b=>({potenciaW:+b.potencia||0, cantidad:+b.qty||0})),
+      backups: bks.map(b=>({potenciaW:+b.potencia||0, cantidad:+b.qty||0,seriales:[...ensureBackupDriverSerials(b)]})),
       cuadratura: dt
     },
     requerimientoLibre:g('f_req_libre'),
@@ -2566,23 +2632,23 @@ function projectFinalLayoutHtml(){
 }
 
 function projectRelationLayouts(){
-  const targets=projectEquipmentTargets(),targetByKey=new Map(targets.map(x=>[x.key,x])),lamps=allLampUnits().filter(x=>!x.backup),lampByKey=new Map(lamps.map(x=>[x.key,x]));
+  const targets=projectEquipmentTargets(),targetByKey=new Map(targets.map(x=>[x.key,x])),allLamps=allLampUnits(),lamps=allLamps.filter(x=>!x.backup),lampByKey=new Map(allLamps.map(x=>[x.key,x]));
   const identityForTarget=key=>{const target=targetByKey.get(key);if(!target)return 'SIN TDA';const state=ensureEquipmentState(target),item=spatialInventory().find(x=>x.key===`peq:${key}`);return item?.label||`${target.kind} · ${state.serial||'SIN SERIAL'}`;};
   const dbRows=[];
   targets.filter(x=>x.kind==='DB').forEach(target=>{const state=ensureEquipmentState(target),item=spatialInventory().find(x=>x.key===`peq:${target.key}`);dbRows.push(`<div class="relation-row two"><div class="relation-node">${htmlEsc(identityForTarget(state.tdaRef))}</div><div class="relation-arrow">→</div><div class="relation-node db">${htmlEsc(item?.label||target.label)}</div></div>`);});
   reusedEquipment.filter(x=>x.kind==='DB').forEach(item=>dbRows.push(`<div class="relation-row two"><div class="relation-node">${htmlEsc(identityForTarget(item.tdaRef))}</div><div class="relation-arrow">→</div><div class="relation-node db">DRIVERBOX · ${htmlEsc(item.serial||'SIN SERIAL')} · ${htmlEsc(item.description)}</div></div>`));
-  const driverRows=allDriverUnits().map(driver=>{const lamp=lampByKey.get(driverLampLinks[driver.key]);return `<div class="relation-row"><div class="relation-node db">${htmlEsc(driver.dbLabel)}</div><div class="relation-arrow">→</div><div class="relation-node">DRIVER · ${htmlEsc(driver.serial||'SIN SERIAL')} · ${driver.powerW}W</div><div class="relation-arrow">→</div><div class="relation-node lamp">${htmlEsc(lamp?`LÁMPARA ${lamp.color} · ${lamp.serial||'SIN SERIAL'}`:'SIN LÁMPARA VINCULADA')}</div></div>`;}).join('');
+  const driverRows=[...allDriverUnits(),...allBackupDriverUnits()].map(driver=>{const lamp=lampByKey.get(driverLampLinks[driver.key]);return `<div class="relation-row"><div class="relation-node db">${htmlEsc(driver.dbLabel)}</div><div class="relation-arrow">→</div><div class="relation-node">DRIVER${driver.backup?' BACKUP':''} · ${htmlEsc(driver.serial||'SIN SERIAL')} · ${driver.powerW}W</div><div class="relation-arrow">→</div><div class="relation-node lamp">${htmlEsc(lamp?`LÁMPARA ${lamp.backup?'BACKUP · ':''}${lamp.color} · ${lamp.serial||'SIN SERIAL'}`:'SIN LÁMPARA VINCULADA')}</div></div>`;}).join('');
   const harnessRows=lamps.map(lamp=>{const harness=spatialInventory().find(x=>x.key===lamp.harnessKey);return `<div class="relation-row two"><div class="relation-node harness">${htmlEsc(harness?.label||lamp.harnessKey)}</div><div class="relation-arrow">→</div><div class="relation-node lamp">LÁMPARA ${htmlEsc(lamp.color)} · ${htmlEsc(lamp.serial||'SIN SERIAL')} · ${LAMP_TYPES[lamp.color].lengthM}M</div></div>`;}).join('');
-  return `<div class="relation-layout-grid"><section class="relation-panel"><h4>TABLEROS → DRIVERBOX</h4><div class="relation-scroll">${dbRows.join('')||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section><section class="relation-panel"><h4>DRIVERBOX → DRIVER → LÁMPARA</h4><div class="relation-scroll">${driverRows||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section><section class="relation-panel"><h4>ARNÉS → LÁMPARA</h4><div class="relation-scroll">${harnessRows||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section></div>`;
+  return `<div class="relation-layout-grid"><section class="relation-panel"><h4>TABLEROS → DRIVERBOX</h4><div class="relation-scroll">${dbRows.join('')||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section><section class="relation-panel"><h4>DRIVERBOX / BACKUP → DRIVER → LÁMPARA</h4><div class="relation-scroll">${driverRows||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section><section class="relation-panel"><h4>ARNÉS → LÁMPARA</h4><div class="relation-scroll">${harnessRows||'<div class="hint">SIN VÍNCULOS.</div>'}</div></section></div>`;
 }
 
 function renderProjectSummary(){
   const d=collect(), p=d.proyecto.metadatos, m=harnessMetrics(), electrical=d.proyecto.validacionElectrica;
   const requiredMissing=d.proyecto.equiposRequeridos.filter(x=>x.tipo!=='TDX'&&!x.numeroSerie).length;
-  const driverMissing=[...d.proyecto.equiposRequeridos,...d.proyecto.equiposReutilizados].reduce((sum,x)=>sum+(x.drivers||[]).filter(v=>!v.numeroSerie).length,0);
+  const driverMissing=[...d.proyecto.equiposRequeridos,...d.proyecto.equiposReutilizados].reduce((sum,x)=>sum+(x.drivers||[]).filter(v=>!v.numeroSerie).length,0)+d.driverbox.backups.reduce((sum,group)=>sum+(group.seriales||[]).filter(serial=>!serial).length,0);
   const harnessMissing=d.proyecto.arneses.reduce((sum,x)=>sum+x.unidades.filter(u=>!u.numeroSerie).length,0);
   const lampMissing=d.proyecto.arneses.reduce((sum,x)=>sum+x.unidades.reduce((s,u)=>s+u.lamparas.filter(l=>!l.numeroSerie).length,0),0)+d.proyecto.lamparasBackup.seriales.filter(x=>!x).length;
-  const drivers=allDriverUnits(), regularLamps=allLampUnits().filter(x=>!x.backup), linkedDrivers=drivers.filter(x=>driverLampLinks[x.key]).length;
+  const drivers=[...allDriverUnits(),...allBackupDriverUnits()],allLamps=allLampUnits(),linkedDrivers=drivers.filter(x=>driverLampLinks[x.key]).length;
   const traceIssues=requiredMissing+driverMissing+harnessMissing+lampMissing+(drivers.length-linkedDrivers)+electrical.issues.length;
   let html=`<div style="background:${traceIssues?'#fff7ed':'#f0fdf4'};border:1px solid ${traceIssues?'#fdba74':'#bbf7d0'};color:${traceIssues?'#c2410c':'var(--ok)'};padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13px;"><b>${traceIssues?'⚠ PROYECTO CON PENDIENTES':'✓ PROYECTO CONSISTENTE'}</b> · ${traceIssues?traceIssues+' CONTROL(ES) PENDIENTES.':'SERIALES, VÍNCULOS Y RESTRICCIONES CUADRADOS.'}</div>`;
   html+=`<fieldset><legend>Metadatos del proyecto</legend><table><tbody>
@@ -2598,7 +2664,7 @@ function renderProjectSummary(){
   html+=`<fieldset><legend>Conteo de arneses y lámparas</legend><table><thead><tr><th>Tipo</th><th>Jaula</th><th>Cantidad</th><th>Composición</th></tr></thead><tbody>${d.proyecto.arneses.map(x=>`<tr><td>${x.tipo}</td><td>${x.jaula}</td><td>${x.cantidad}</td><td>${x.composicion.map(c=>`${c.color} ${c.largoCableM}M`).join(' · ')}</td></tr>`).join('')||'<tr><td colspan="4">SIN ARNESES</td></tr>'}</tbody></table><div style="margin-top:9px">${Object.entries(m.colors).map(([color,count])=>`<span class="pill"><span class="lamp-dot" style="display:inline-block;background:${LAMP_TYPES[color].color};vertical-align:-1px;margin-right:5px"></span>${color}: <b>${count}</b></span>`).join('')}</div></fieldset>`;
   html+=`<fieldset><legend>Layout final del centro</legend>${projectFinalLayoutHtml()}</fieldset>`;
   html+=`<fieldset><legend>Layouts de familias y conexiones</legend>${projectRelationLayouts()}</fieldset>`;
-  html+=`<fieldset><legend>Control de seriales y vínculos</legend><table><tbody><tr><th>Equipos con serie obligatoria pendientes</th><td>${requiredMissing}</td><th>Drivers sin serial</th><td>${driverMissing}</td></tr><tr><th>Arneses sin serial</th><td>${harnessMissing}</td><th>Lámparas sin serial</th><td>${lampMissing}</td></tr><tr><th>Drivers vinculados a lámpara</th><td>${linkedDrivers} / ${drivers.length}</td><th>Lámparas disponibles</th><td>${regularLamps.length}</td></tr></tbody></table></fieldset>`;
+  html+=`<fieldset><legend>Control de seriales y vínculos</legend><table><tbody><tr><th>Equipos con serie obligatoria pendientes</th><td>${requiredMissing}</td><th>Drivers sin serial</th><td>${driverMissing}</td></tr><tr><th>Arneses sin serial</th><td>${harnessMissing}</td><th>Lámparas sin serial</th><td>${lampMissing}</td></tr><tr><th>Drivers vinculados a lámpara</th><td>${linkedDrivers} / ${drivers.length}</td><th>Lámparas disponibles</th><td>${allLamps.length}</td></tr></tbody></table></fieldset>`;
   document.getElementById('projectSummaryBody').innerHTML=html;
 }
 
