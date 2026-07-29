@@ -15,7 +15,8 @@ const requiredScripts = [
   "../domain/configuration/reglas-configuracion-evx.js",
   "../data/digital-twins/gemelos-digitales.js",
   "../domain/cad/dxf-ascii-parser.js",
-  "../domain/cad/cad-recognition.js"
+  "../domain/cad/cad-recognition.js",
+  "../domain/export/requirement-document.js"
 ];
 for (const source of requiredScripts) {
   if (!html.includes(`<script src="${source}`)) throw new Error(`Referencia ausente: ${source}`);
@@ -31,13 +32,32 @@ for (const forbidden of ["defaultPressIds(node)", "inferredBoardItemId(node)", "
 for (const marker of ["id=\"p10\"", "id=\"p11\"", "requiredBoardsList", "requiredDriverBoxesList", "driverLampBindingList"]) {
   if (!html.includes(marker)) throw new Error(`Interfaz de instalación incompleta: ${marker}`);
 }
-for (const marker of ["IMPORTAR DXF O CSV", "EVOLUX_DXF_ASCII", "DXF PILOTO", "componentManufacturingList", "layoutGraphPanel", "layoutComponentsPanel", "directCadDrawingAvailable", "cadBaseDrawingMarkup", "SOLICITAR FABRICACIÓN EVOLUX", "addManualLayoutComponent", "addQuickComponent('HARNESS')", "componentTechnicalMarkup", "inferredBoardItemId", "REGLA EVX INFERIDA DESDE CAD", "writing-mode:vertical-rl", "acceptCadConnections", "cadProjectionTransform", "projectCadPosition", "projectCadCandidatePoint", "layoutSelectionPanel", "layoutTopPad", "modelViewMemory", "captureModelViewMemory", "restoreModelViewMemory", "PROJECT_SECTIONS", "INSTALACIÓN Y SERIALIZACIÓN", "graphConnectedLayout", "VINCULACIÓN FÍSICA DE PRENSAS", "DB-HARNESS"]) {
+for (const marker of ["IMPORTAR DXF O CSV", "EVOLUX_DXF_ASCII", "DXF PILOTO", "componentManufacturingList", "layoutGraphPanel", "layoutComponentsPanel", "directCadDrawingAvailable", "cadBaseDrawingMarkup", "SOLICITAR FABRICACIÓN EVOLUX", "addManualLayoutComponent", "addQuickComponent('HARNESS')", "componentTechnicalMarkup", "inferredBoardItemId", "REGLA EVX INFERIDA DESDE CAD", "writing-mode:vertical-rl", "acceptCadConnections", "cadProjectionTransform", "projectCadPosition", "projectCadCandidatePoint", "layoutSelectionPanel", "layoutTopPad", "modelViewMemory", "captureModelViewMemory", "restoreModelViewMemory", "PROJECT_SECTIONS", "INSTALACIÓN Y SERIALIZACIÓN", "graphConnectedLayout", "VINCULACIÓN FÍSICA DE PRENSAS", "DB-HARNESS", "INDUSTRIAL_BLUE_KIT_DEFAULTS", "pressEditorBound", "request-panel-evolux", "equipmentSerialRequired", "requestSubmissionRecordForKey", "FABRICACIÓN ESPECIAL O NOTA GENERAL", "downloadLatestRequirementPdfTop", "downloadLatestRequirementPdfBottom", "requirementDocumentPayload"]) {
   if (!html.includes(marker)) throw new Error(`Interfaz V2 incompleta: ${marker}`);
 }
+if (!html.includes('id="layoutGraphPanel" hidden') || !html.includes('id="layoutGraphToggle" hidden')) throw new Error("La ventana de conexiones debe permanecer oculta en esta etapa");
+const confirmRequirementSource = html.match(/function confirmAndDownloadEvoluxRequirement\(\)[\s\S]*?\n\}/)?.[0] || "";
+if (!confirmRequirementSource.includes("application/pdf") || confirmRequirementSource.includes(".xlsx")) throw new Error("La emisión del requerimiento debe descargar PDF en reemplazo de XLSX");
 if (html.includes("separateOverlappingCadNodes")) throw new Error("La importación CAD no debe desplazar automáticamente componentes detectados");
 if (html.includes("selectedLabelLayer")) throw new Error("El rótulo seleccionado debe mostrarse fuera del SVG, no superpuesto al plano");
 if (html.includes('accept=".dwg')) throw new Error("La interfaz V2 no debe aceptar DWG directo");
 if (html.includes("d.proyecto.driverBoxes")) throw new Error("Ruta inválida: driverbox pertenece al nivel raíz del snapshot");
+
+const documentSandbox = { TextEncoder };
+vm.createContext(documentSandbox);
+vm.runInContext(read("domain/export/requirement-document.js"), documentSandbox, { filename: "requirement-document.js" });
+const requirementDocument = documentSandbox.EVOLUX_REQUIREMENT_DOCUMENT;
+const sampleRequirementPayload = requirementDocument.normalizePayload({
+  document: { id: "EVX-REQ-TEST-V01", version: 1, status: "EMITIDO", created_at: "2026-07-29T12:00:00.000Z", center_key: "test" },
+  center: { client: "MULTI X", name: "STOKES", project_code: "TEST-01", cages: 14, cage_dimensions: "40x40" },
+  summary: { project_units: 53, requested_units: 22, cages: 14 },
+  general_note: "Prueba de contrato documental normalizado.",
+  requested_components: Array.from({ length: 28 }, (_, index) => ({ section: index < 8 ? "TABLEROS" : index < 16 ? "LAMPARAS" : "PRENSAS Y ACCESORIOS", id: `EVX-${index}`, description: `COMPONENTE DE PRUEBA ${index}`, obs: "CONFIGURACION TECNICA", qty: index + 1 }))
+});
+const samplePdf = requirementDocument.pdfBytes(sampleRequirementPayload);
+const samplePdfText = Buffer.from(samplePdf).toString("latin1");
+if (!samplePdfText.startsWith("%PDF-1.4") || !samplePdfText.includes("/Type /Catalog") || !samplePdfText.includes("/Count 2")) throw new Error("El generador PDF no produce un documento multipágina válido");
+if (requirementDocument.jsonText(sampleRequirementPayload) !== JSON.stringify(sampleRequirementPayload, null, 2)) throw new Error("PDF y JSON no comparten el mismo contrato normalizado");
 
 const twin = JSON.parse(read("data/digital-twins/gemelo-digital-stokes.json"));
 const twinSandbox = { window: {} };

@@ -488,13 +488,13 @@
   .cad-cage-name-hit{fill:transparent;pointer-events:all;cursor:zoom-in}
   .cad-detection-layer{pointer-events:none}.cad-detection-layer .cad-cage-hit,.cad-detection-layer .cad-cage-name-hit{pointer-events:stroke}.cad-detection-layer .cad-cage-name-hit{pointer-events:all}
   @keyframes sidePanelCue{0%,72%,100%{box-shadow:0 8px 24px rgba(15,23,42,.32)}82%{box-shadow:0 0 0 4px rgba(250,204,21,.3),0 12px 34px rgba(15,23,42,.5)}90%{box-shadow:0 0 0 8px rgba(250,204,21,0),0 8px 24px rgba(15,23,42,.32)}}
-  body.layout-page-open .canvas-toolbar>.layout-components-toggle,body.layout-page-open .canvas-toolbar>.layout-graph-toggle{width:52px;height:218px;padding:14px 10px;font-size:11px;font-weight:950;letter-spacing:1.15px}
-  body.layout-page-open .canvas-toolbar>.layout-components-toggle[aria-expanded="false"],body.layout-page-open .canvas-toolbar>.layout-graph-toggle[aria-expanded="false"]{animation:sidePanelCue 4.8s ease-in-out infinite}
-  body.layout-page-open .canvas-toolbar>.layout-graph-toggle{position:fixed;z-index:46;top:50%;right:0;margin:0;border-radius:12px 0 0 12px;writing-mode:vertical-rl;transform:translateY(-50%);box-shadow:0 8px 24px rgba(15,23,42,.32)}
+  body.layout-page-open .canvas-toolbar>.layout-components-toggle{width:62px;height:242px;padding:16px 12px;font-size:12px;font-weight:950;letter-spacing:1.35px;border-width:2px!important}
+  body.layout-page-open .canvas-toolbar>.layout-components-toggle[aria-expanded="false"]{animation:sidePanelCue 4.2s ease-in-out infinite}
+  body.layout-page-open .canvas-toolbar>.layout-graph-toggle,#layoutGraphPanel{display:none!important}
   /* El botón se gira 180° para mantener el texto vertical legible. Por eso el
      radio se declara en el lado izquierdo del elemento sin transformar: tras
      el giro, el borde visible contra la pantalla queda plano a la izquierda. */
-  body.layout-page-open .canvas-toolbar>.layout-components-toggle{border-radius:12px 0 0 12px}
+  body.layout-page-open .canvas-toolbar>.layout-components-toggle{border-radius:0 14px 14px 0}
   body.layout-page-open .canvas-toolbar{justify-content:center}
   body.layout-page-open #cadRecognitionPanel{max-height:44px;overflow:hidden}
   body.layout-page-open #cadRecognitionPanel[open]{max-height:235px;overflow:auto}
@@ -513,7 +513,9 @@
   .component-item-card[data-origin="DETECTED"]>summary{background:#f8fbff!important}
   .component-item-card[data-origin="MANUAL"]>summary{background:#faf7ff!important}
   .component-quantity-chip{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:9px;font-weight:950}
-  .request-shell{display:grid;gap:15px}.request-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-radius:12px;background:#171717;color:#fff}.request-hero h2{margin:0 0 5px;color:#fff}.request-hero p{margin:0;color:#d4d4d8;font-size:12px}.request-state{padding:7px 10px;border:1px solid #facc15;border-radius:999px;background:#422006;color:#fde68a;font-size:10px;font-weight:950;white-space:nowrap}.request-success-message{display:none;align-items:center;justify-content:center;min-height:94px;padding:20px 28px;border:3px solid #16a34a;border-radius:12px;background:#dcfce7;color:#14532d;text-align:center;font-size:clamp(18px,2.2vw,30px);font-weight:950;line-height:1.15;letter-spacing:.25px;box-shadow:0 7px 0 #15803d}.request-success-message.visible{display:flex}.request-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:15px}.request-panel{margin:0!important}.request-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.request-kpis>div{padding:10px;border:1px solid #dbe3ef;border-radius:9px;background:#f8fafc;color:#475569;font-size:9px;font-weight:900}.request-kpis b{display:block;margin-top:4px;color:#111827;font-size:18px}.request-table td:first-child{font-family:'IBM Plex Mono',monospace;font-size:10px}.request-empty{padding:22px;border:1px dashed #cbd5e1;border-radius:9px;text-align:center;color:#64748b;font-weight:800}.request-confirm{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:66px;border:2px solid #18181b!important;background:#facc15!important;color:#171717!important;font-size:14px!important;font-weight:950!important;letter-spacing:.35px;box-shadow:0 5px 0 #a16207}.request-confirm:hover{transform:translateY(1px);box-shadow:0 4px 0 #a16207}.request-version-note{margin-top:8px;text-align:center;color:#64748b;font-size:10px;font-weight:800}
+  .request-shell{display:grid;gap:15px}.request-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-radius:12px;background:#171717;color:#fff}.request-hero h2{margin:0;color:#fff}.request-hero-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.request-state{padding:7px 10px;border:1px solid #facc15;border-radius:999px;background:#422006;color:#fde68a;font-size:10px;font-weight:950;white-space:nowrap}.request-success-message{display:none;align-items:center;justify-content:center;min-height:94px;padding:20px 28px;border:3px solid #16a34a;border-radius:12px;background:#dcfce7;color:#14532d;text-align:center;font-size:clamp(18px,2.2vw,30px);font-weight:950;line-height:1.15;letter-spacing:.25px;box-shadow:0 7px 0 #15803d}.request-success-message.visible{display:flex}.request-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:15px}.request-panel{margin:0!important}.request-panel-evolux{border:3px solid #eab308!important;background:linear-gradient(180deg,#fffdf2 0,#fff 180px);box-shadow:0 9px 28px rgba(161,98,7,.18)}.request-panel-evolux legend{padding:7px 12px;border-radius:999px;background:#facc15;color:#422006;font-size:14px}.request-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.request-kpis>div{padding:10px;border:1px solid #dbe3ef;border-radius:9px;background:#f8fafc;color:#475569;font-size:9px;font-weight:900}.request-kpis b{display:block;margin-top:4px;color:#111827;font-size:18px}.request-general-note{margin-bottom:12px;padding:10px 12px;border:1px solid #fde68a;border-left:5px solid #eab308;border-radius:8px;background:#fffbeb;color:#713f12;font-size:11px;white-space:pre-wrap}.request-table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #cbd5e1;border-radius:9px}.request-table th{border-top:0;color:#fff}.request-table th:nth-child(1){background:#1e293b}.request-table th:nth-child(2){background:#334155}.request-table th:nth-child(3){background:#0f766e}.request-table th:nth-child(4){background:#1d4ed8}.request-table th:nth-child(5){background:#a16207}.request-table td{border-left:0;border-top:0;vertical-align:top}.request-table .family-cell{width:112px;border-right:3px solid #fff;color:#fff;font-size:10px;font-weight:950;letter-spacing:.4px;text-align:center;vertical-align:middle}.request-table .family-TP,.request-table .family-TABLEROS{background:#1f2937}.request-table .family-TDA{background:#15803d}.request-table .family-TDX{background:#1d4ed8}.request-table .family-DRIVERBOX{background:#9a3412}.request-table .family-ARNES{background:#6d28d9}.request-table .family-LAMPARA,.request-table .family-LAMPARAS{background:#ca8a04}.request-table .family-EXTRA-TABLERO,.request-table .family-EXTRAS-TABLEROS{background:#b45309}.request-table .family-PRENSAS-Y-ACCESORIOS{background:#475569}.request-table .id-column{background:#f8fafc;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:900}.request-table .description-column{background:#f0fdfa;font-weight:800}.request-table .config-column{background:#eff6ff}.request-table .quantity-column{background:#fffbeb;text-align:center;font-size:14px}.request-empty{padding:22px;border:1px dashed #cbd5e1;border-radius:9px;text-align:center;color:#64748b;font-weight:800}.request-confirm{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:66px;border:2px solid #18181b!important;background:#facc15!important;color:#171717!important;font-size:14px!important;font-weight:950!important;letter-spacing:.35px;box-shadow:0 5px 0 #a16207}.request-confirm:hover{transform:translateY(1px);box-shadow:0 4px 0 #a16207}.request-pdf-download{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid #eab308!important;background:#fffdf2!important;color:#713f12!important;font-size:11px!important;font-weight:950!important;letter-spacing:.25px}.request-pdf-download::before{content:'PDF';display:inline-grid;place-items:center;width:31px;height:23px;border-radius:5px;background:#b91c1c;color:#fff;font-size:8px;font-weight:950}.request-pdf-download:hover{background:#fef3c7!important}.request-pdf-download.bottom{width:100%;min-height:54px}.request-pdf-download[hidden]{display:none!important}.request-version-note{margin-top:0;text-align:center;color:#64748b;font-size:10px;font-weight:800}
+  .request-table .family-tp,.request-table .family-tableros{background:#1f2937}.request-table .family-tda{background:#15803d}.request-table .family-tdx{background:#1d4ed8}.request-table .family-driverbox{background:#9a3412}.request-table .family-arnes{background:#6d28d9}.request-table .family-lampara,.request-table .family-lamparas{background:#ca8a04}.request-table .family-extra-tablero,.request-table .family-extras-tableros{background:#b45309}.request-table .family-prensas-y-accesorios{background:#475569}
+  .component-general-note{margin:12px 0 4px;padding:11px;border:2px solid #facc15;border-radius:10px;background:#fff8dc}.component-general-note label{color:#713f12;font-size:10px}.component-general-note textarea{min-height:74px;resize:vertical;background:#fff}.project-section-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}.project-section-status{display:block;font-size:8px;font-weight:950;letter-spacing:.45px;opacity:.82}.center-status-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.center-status-chip{display:inline-flex;padding:4px 7px;border:1px solid #cbd5e1;border-radius:999px;font-size:9px;font-weight:900!important}.center-status-chip.sent{border-color:#86efac!important;background:#f0fdf4!important;color:#166534}.center-status-chip.modified{border-color:#facc15!important;background:#fffbeb!important;color:#854d0e}.center-status-chip.pending{border-color:#fdba74!important;background:#fff7ed!important;color:#9a3412}.center-status-chip.complete{border-color:#93c5fd!important;background:#eff6ff!important;color:#1e40af}.equipment-serial-na{display:flex;align-items:center;min-height:36px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#64748b;font-size:10px;font-weight:900}.industrial-kit-meta{grid-column:1/-1;padding:7px 9px;border:1px solid #c4b5fd;border-radius:7px;background:#f5f3ff;color:#5b21b6;font-size:9px;font-weight:900}
   @media(max-width:1050px){.project-flow-primary{grid-template-columns:auto repeat(3,minmax(155px,1fr))}.workflow-topnav .workflow-home{display:none}.request-grid{grid-template-columns:1fr}.request-kpis{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:720px){.project-flow-primary{display:flex;overflow-x:auto}.project-flow-primary>*{flex:0 0 185px}.request-hero{align-items:flex-start;flex-direction:column}.request-kpis{grid-template-columns:1fr 1fr}}
 </style>
@@ -749,7 +751,7 @@
           <button class="btn fullscreen-btn" id="fullscreenBtn" aria-pressed="false" onclick="toggleLayoutFullscreen()">⛶ PANTALLA COMPLETA</button>
           <button class="btn" id="clearSelectionBtn" onclick="clearSelection()">DESELECCIONAR</button>
           <button class="btn layout-components-toggle" id="layoutComponentsToggle" aria-expanded="false" aria-controls="layoutComponentsPanel" onclick="toggleLayoutComponentsOverlay()">☷ COMPONENTES</button>
-          <button class="btn layout-graph-toggle" id="layoutGraphToggle" aria-expanded="false" aria-controls="layoutGraphPanel" onclick="toggleLayoutGraphOverlay()">⌁ CONEXIONES</button>
+          <button class="btn layout-graph-toggle" id="layoutGraphToggle" hidden aria-expanded="false" aria-controls="layoutGraphPanel" onclick="toggleLayoutGraphOverlay()">⌁ CONEXIONES</button>
         </div>
         <aside id="layoutComponentsPanel" class="layout-components-overlay is-collapsed" aria-hidden="true" aria-label="Inventario de componentes">
           <div class="layout-components-head">
@@ -758,7 +760,7 @@
           </div>
           <div id="layoutComponentsBody" class="layout-components-body"></div>
         </aside>
-        <aside id="layoutGraphPanel" class="layout-graph-overlay is-collapsed" aria-hidden="true" aria-label="Conexiones entre componentes">
+        <aside id="layoutGraphPanel" hidden class="layout-graph-overlay is-collapsed" aria-hidden="true" aria-label="Conexiones entre componentes">
           <div class="layout-graph-head">
             <strong>CONEXIONES ENTRE COMPONENTES</strong>
             <small>SELECCIÓN Y PRENSAS</small>
@@ -811,13 +813,14 @@
 <section id="p12" class="hidden">
   <div class="request-shell">
     <header class="request-hero">
-      <div><h2 id="requestScreenTitle">GENERAR REQUERIMIENTO A EVOLUX</h2><p>Consolida el modelo técnico antes de emitir la solicitud de materiales.</p></div>
-      <span class="request-state" id="requestStateBadge">BORRADOR SIN ENVIAR</span>
+      <div><h2 id="requestScreenTitle">GENERAR REQUERIMIENTO A EVOLUX</h2></div>
+      <div class="request-hero-tools"><span class="request-state" id="requestStateBadge">BORRADOR SIN ENVIAR</span><button type="button" class="btn request-pdf-download" id="downloadLatestRequirementPdfTop" hidden onclick="downloadLatestRequirementPdf()">DESCARGAR ÚLTIMO REQUERIMIENTO</button></div>
     </header>
     <div class="request-success-message" id="requestSuccessMessage" role="status" aria-live="polite">REQUERIMIENTO GENERADO EXITOSAMENTE Y ENVIADO A EVOLUX</div>
     <div id="evoluxRequirementBody"></div>
     <button type="button" class="btn request-confirm" id="confirmEvoluxRequirementBtn" onclick="confirmAndDownloadEvoluxRequirement()">CONFIRMAR COMPONENTES Y ENVIAR REQUERIMIENTO</button>
-    <div class="request-version-note" id="requestVersionNote">LA DESCARGA XLSX GENERARÁ UNA NUEVA VERSIÓN LOCAL DE LA SOLICITUD.</div>
+    <button type="button" class="btn request-pdf-download bottom" id="downloadLatestRequirementPdfBottom" hidden onclick="downloadLatestRequirementPdf()">DESCARGAR PDF DEL ÚLTIMO REQUERIMIENTO REALIZADO</button>
+    <div class="request-version-note" id="requestVersionNote">LA EMISIÓN GENERARÁ UNA NUEVA VERSIÓN PDF Y CONSERVARÁ SU CONTRATO DE DATOS NORMALIZADO.</div>
   </div>
 </section>
 
@@ -911,6 +914,7 @@
 <script src="../data/digital-twins/gemelos-digitales.js"></script>
 <script src="../domain/cad/dxf-ascii-parser.js?v=2.1.1"></script>
 <script src="../domain/cad/cad-recognition.js?v=2.1.1"></script>
+<script src="../domain/export/requirement-document.js?v=1.0.0"></script>
 <script>
 /* ============ CATÁLOGO EVX (hoja MATERIALES — ENTREGA EVX BMS) ============ */
 const CATALOG = {
@@ -958,6 +962,8 @@ const EXTRAS = [
 const EARTH_PRESS_ID = "TRISHOT_M20";
 const ESTIMATOR_KIT_ID = "0205059";
 const INDUSTRIAL_BLUE_KIT_ID = "0205058";
+const INDUSTRIAL_BLUE_KIT_DEFAULTS = Object.freeze({largoCableM:1.5,largoCorrugadoM:1.2,pressType:'NW12'});
+const INDUSTRIAL_BLUE_CORRUGATED = Object.freeze({NW12:'CORRUGADO FLEXIBLE NW12',NW17:'CORRUGADO FLEXIBLE NW17'});
 const BOARD_EXTRA_CATALOG = EXTRAS.filter(x=>x.grupo==='Kits' || x.grupo==='Otros');
 const DB_SLOTS = [4,5,6,8];
 const DB_MODELOS = ["JX1","JX2"];
@@ -1075,7 +1081,7 @@ function projectSectionByWorkflow(flow=activeWorkflow){return PROJECT_SECTIONS.f
 function activeProjectSection(step=currentVisibleStep()){return projectSectionForStep(step)||projectSectionByWorkflow()||PROJECT_SECTIONS[0];}
 function openProjectSection(sectionId){const section=PROJECT_SECTIONS.find(item=>item.id===sectionId);if(!section)return;go(projectSectionMemory[section.id]||section.steps[0].step);}
 function projectFlowMarkup(step,{center=false}={}){
-  const activeSection=activeProjectSection(step),centerInfo=centerCatalogEntry(),sectionButtons=PROJECT_SECTIONS.map(section=>{const label=section.id==='request'?requirementActionLabel():section.label;return`<button class="btn project-section-btn ${section.id==='request'?'request-action':''} ${section.id===activeSection.id?'active':''}" onclick="openProjectSection('${section.id}')">${htmlEsc(label)}</button>`;}).join(''),stepButtons=activeSection.steps.length>1?activeSection.steps.map(item=>`<button class="btn workflow-step ${item.step===step?'active':''}" onclick="go(${item.step})">${htmlEsc(item.label)}</button>`).join(''):'';
+  const activeSection=activeProjectSection(step),centerInfo=centerCatalogEntry(),sectionButtons=PROJECT_SECTIONS.map(section=>{const isRequest=section.id==='request',label=isRequest?requirementActionLabel():section.label,status=isRequest?`<span class="project-section-status">${htmlEsc(requestStateLabelForKey(requestSubmissionKey()))}</span>`:'';return`<button class="btn project-section-btn ${isRequest?'request-action':''} ${section.id===activeSection.id?'active':''}" onclick="openProjectSection('${section.id}')"><span>${htmlEsc(label)}</span>${status}</button>`;}).join(''),stepButtons=activeSection.steps.length>1?activeSection.steps.map(item=>`<button class="btn workflow-step ${item.step===step?'active':''}" onclick="go(${item.step})">${htmlEsc(item.label)}</button>`).join(''):'';
   const identity=center?`<button type="button" class="workflow-center-identity" onclick="showSelectedCenterHub()" title="IR AL MODELO DEL CENTRO"><strong>${htmlEsc(centerInfo?.name||document.getElementById('f_centro')?.value||'CENTRO')}</strong>${htmlEsc(centerInfo?.client||document.getElementById('f_cliente')?.value||'')} · PROYECTO</button>`:'';
   return `<div class="project-flow-primary ${center?'with-center':'without-center'}">${identity}${sectionButtons}</div>${stepButtons?`<div class="project-flow-steps">${stepButtons}</div>`:''}`;
 }
@@ -1139,7 +1145,7 @@ function centerCatalog(){
 }
 function renderCenters(){
   const host=document.getElementById('centerList');if(!host)return;
-  const versions=requirementVersionStore();host.innerHTML=centerCatalog().map(center=>{const count=versions.filter(x=>x.centerKey===center.key||String(x.centerKey).toUpperCase()===center.name).length;return `<article class="center-card ${center.key===activeCenterKey?'selected':''}" onclick="selectCenter('${center.key}')"><h3>${htmlEsc(center.name)}</h3><div>${htmlEsc(center.client)} · ${htmlEsc(center.source)}</div><div class="center-card-meta"><span>${center.cages} JAULAS</span><span>${center.type}</span><span>${Math.max(1,count)} VERSIÓN(ES)</span></div></article>`;}).join('');
+  const versions=requirementVersionStore();host.innerHTML=centerCatalog().map(center=>{const count=versions.filter(x=>x.centerKey===center.key||String(x.centerKey).toUpperCase()===center.name).length,request=requestSubmissionRecordForKey(center.key),installation=centerInstallationStatusForKey(center.key),requestLabel=requestStateLabelForKey(center.key),requestClass=!request?'pending':request.version>1?'modified':'sent',serialLabel=installation.complete?'SERIALES INGRESADOS':installation.entered?'SERIALES EN PROCESO':'SERIALES PENDIENTES',serialClass=installation.complete?'complete':'pending';return `<article class="center-card ${center.key===activeCenterKey?'selected':''}" onclick="selectCenter('${center.key}')"><h3>${htmlEsc(center.name)}</h3><div>${htmlEsc(center.client)} · ${htmlEsc(center.source)}</div><div class="center-card-meta"><span>${center.cages} JAULAS</span><span>${center.type}</span><span>${Math.max(1,count)} VERSIÓN(ES)</span></div><div class="center-status-row"><span class="center-status-chip ${requestClass}">${htmlEsc(requestLabel)}</span><span class="center-status-chip ${serialClass}">${htmlEsc(serialLabel)}</span></div></article>`;}).join('');
   renderSelectedCenterDetail();
 }
 function centerDataSummaryHtml(d){
@@ -1168,7 +1174,8 @@ function selectCenter(key){
   activeCenterKey=key;activeWorkflow='requirement';workingRequirementVersionId=null;document.body.classList.add('center-context-open');
   if(key==='delta-pilot')loadDeltaPilot({step:6,readOnly:true});
   else loadDigitalTwin(key,{step:6,readOnly:true});
-  setRequirementReadOnly(true);renderWorkflowTopnav(6);
+  const installation=centerInstallationStatusForKey(key),defaultStep=requestSubmissionRecordForKey(key)&&!installation.complete?4:6;
+  setRequirementReadOnly(true);if(defaultStep!==6)go(defaultStep);renderWorkflowTopnav(defaultStep);
 }
 function showSelectedCenterHub(){activeWorkflow='requirement';setRequirementReadOnly(true);go(6);}
 function returnToCenterCatalog(){activeCenterKey=null;activeWorkflow=null;workingRequirementVersionId=null;document.body.classList.remove('center-context-open');setRequirementReadOnly(false);go(0);}
@@ -1229,7 +1236,7 @@ function loadDeltaPilot(options={}){
 
   const tdas=tdaTargets();
   boardExtras.push({uid:++boardExtraSeq,id:'0205070',qty:1,installedInTda:false,largoCorrugadoM:null,largoCableM:null});
-  boardExtras.push({uid:++boardExtraSeq,id:'0205058',qty:4,installedInTda:false,largoCorrugadoM:1.5,largoCableM:null});
+  boardExtras.push({uid:++boardExtraSeq,id:'0205058',qty:4,installedInTda:false,...INDUSTRIAL_BLUE_KIT_DEFAULTS});
   boardExtras.push({uid:++boardExtraSeq,id:'0205059',qty:tdas.length,installedInTda:true,largoCorrugadoM:null,largoCableM:null});
   dbs=[{slots:6,modelo:'JX1',potencia:600,qty:7}];bks=[{potencia:600,qty:2,serials:['DEMO-DRV-BACKUP-001','DEMO-DRV-BACKUP-002']}];
 
@@ -1302,10 +1309,10 @@ function loadDigitalTwin(twinId,options={}){
     syncEarthPress(tab);tabs.push(tab);
   });
   (iface.boardExtras||[]).forEach(extra=>{
-    boardExtras.push({uid:++boardExtraSeq,id:extra.modelId,qty:extra.qty,installedInTda:extra.modelId===ESTIMATOR_KIT_ID,largoCorrugadoM:null,largoCableM:null});
+    boardExtras.push(normalizeBoardExtra({uid:++boardExtraSeq,id:extra.modelId,qty:extra.qty,installedInTda:extra.modelId===ESTIMATOR_KIT_ID,largoCorrugadoM:null,largoCableM:null}));
   });
   (iface.driverBoxPlan||[]).forEach(group=>dbs.push({slots:group.slots,modelo:group.model,potencia:group.powerW,qty:group.qty}));
-  bks=[{potencia:twin.center.lighting.powerPerLampW,qty:iface.backupDriverCount||0}];
+  bks=[{potencia:twin.center.lighting.powerPerLampW,qty:iface.backupDriverCount||0,serials:(twin.asBuilt.backupDrivers||[]).map(driver=>driver.serial||'')}];
 
   const assetTargetKeys={};
   const boardQueues={};(twin.asBuilt.boards||[]).forEach(asset=>(boardQueues[asset.modelId]??=[]).push(asset));
@@ -1482,30 +1489,41 @@ function boardExtraStatus(extra){
 }
 function lengthText(value){ return value===null || value===undefined || value==='' ? '—' : `${value} m`; }
 function boardExtraIssues(){ return []; }
-function addBoardExtra(){
-  const extra={uid:++boardExtraSeq, id:BOARD_EXTRA_CATALOG[0].id, qty:1, installedInTda:false, largoCorrugadoM:null, largoCableM:null};boardExtras.push(extra);
+function normalizeBoardExtra(extra){
+  if(extra.id===INDUSTRIAL_BLUE_KIT_ID){
+    if(extra.largoCableM==null)extra.largoCableM=INDUSTRIAL_BLUE_KIT_DEFAULTS.largoCableM;
+    if(extra.largoCorrugadoM==null)extra.largoCorrugadoM=INDUSTRIAL_BLUE_KIT_DEFAULTS.largoCorrugadoM;
+    if(!['NW12','NW17'].includes(extra.pressType))extra.pressType=INDUSTRIAL_BLUE_KIT_DEFAULTS.pressType;
+  }
+  return extra;
+}
+function addBoardExtra(id=INDUSTRIAL_BLUE_KIT_ID){
+  const extra=normalizeBoardExtra({uid:++boardExtraSeq,id:BOARD_EXTRA_CATALOG.some(item=>item.id===id)?id:INDUSTRIAL_BLUE_KIT_ID,qty:1,installedInTda:false,largoCorrugadoM:null,largoCableM:null,pressType:null});boardExtras.push(extra);
   renderBoardExtras();
   summary();
   focusComponentConfiguration(`board-extra:${extra.uid}`);
 }
 function delBoardExtra(uid){
+  const drawerState=layoutComponentsOpen?captureLayoutComponentsDrawerState(`board-extra:${uid}`):null;
   boardExtras = boardExtras.filter(e=>e.uid!==uid);
   renderBoardExtras();
   summary();
-  if(layoutComponentsOpen)renderLayoutComponentsDrawer();
+  if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:drawerState});
 }
 function setBoardExtra(uid, k, v){
   const extra = boardExtras.find(e=>e.uid===uid); if(!extra) return;
+  const drawerState=layoutComponentsOpen?captureLayoutComponentsDrawerState(`board-extra:${uid}`):null;
   extra[k] = v;
-  if(k==='largoCorrugadoM' || k==='largoCableM'){
+  if(k==='id')normalizeBoardExtra(extra);
+  if(k==='largoCorrugadoM' || k==='largoCableM' || k==='pressType'){
     summary();
-    if(layoutComponentsOpen)renderLayoutComponentsDrawer();
+    if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:drawerState});
     return;
   }
   if(k==='id' && v!==ESTIMATOR_KIT_ID) extra.installedInTda = false;
   renderBoardExtras();
   summary();
-  if(layoutComponentsOpen)renderLayoutComponentsDrawer();
+  if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:drawerState});
 }
 function renderBoardExtras(){
   const box = document.getElementById('boardExtraList'); if(!box) return;
@@ -1516,8 +1534,10 @@ function renderBoardExtras(){
       ['Nexus', BOARD_EXTRA_CATALOG.filter(x=>x.grupo==='Otros')]
     ].map(([label, items])=>`<optgroup label="${label}">${items.map(x=>`<option value="${x.id}" ${x.id===extra.id?'selected':''}>${x.desc}</option>`).join('')}</optgroup>`).join('');
     const targetControl = status.isEstimator ? `<div class="extra-target"><label class="chk" style="padding:7px 10px;border:1px solid #fde68a;border-radius:7px;background:#fff"><input type="checkbox" ${extra.installedInTda?'checked':''} onchange="setBoardExtra(${extra.uid},'installedInTda',this.checked)"> INSTALADO EN TDA</label></div>` : extra.id===INDUSTRIAL_BLUE_KIT_ID ? `<div class="extra-target extra-lengths">
-      <div><label>Largo corrugado (m)</label><input aria-label="Largo corrugado" type="number" min="0" step="0.1" value="${extra.largoCorrugadoM??''}" oninput="setBoardExtra(${extra.uid},'largoCorrugadoM',this.value===''?null:+this.value)"></div>
       <div><label>Largo cable (m)</label><input aria-label="Largo cable" type="number" min="0" step="0.1" value="${extra.largoCableM??''}" oninput="setBoardExtra(${extra.uid},'largoCableM',this.value===''?null:+this.value)"></div>
+      <div><label>Prensa</label><select aria-label="Prensa del kit industrial" onchange="setBoardExtra(${extra.uid},'pressType',this.value)"><option value="NW12" ${extra.pressType==='NW12'?'selected':''}>NW12</option><option value="NW17" ${extra.pressType==='NW17'?'selected':''}>NW17</option></select></div>
+      <div><label>Largo corrugado (m)</label><input aria-label="Largo corrugado" type="number" min="0" step="0.1" value="${extra.largoCorrugadoM??''}" oninput="setBoardExtra(${extra.uid},'largoCorrugadoM',this.value===''?null:+this.value)"></div>
+      <div class="industrial-kit-meta">${htmlEsc(INDUSTRIAL_BLUE_CORRUGATED[extra.pressType]||INDUSTRIAL_BLUE_CORRUGATED.NW12)} · SEGÚN PRENSA SELECCIONADA</div>
     </div>` : '<div class="extra-target target-empty">Sin variables adicionales.</div>';
     return `<div class="board-extra-row">
       <div><label>CANTIDAD</label><input aria-label="Cantidad de extra tablero" type="number" min="1" value="${extra.qty}" onchange="setBoardExtra(${extra.uid},'qty',+this.value)"></div>
@@ -1596,15 +1616,18 @@ function movePressToSlot(uid,pressKey,targetSlot){
   const {slots,presses}=ensurePressLayout(t,geometry),press=presses.find(x=>x.key===pressKey),target=slots[targetSlot];if(!press||press.fixed||!target||target.locked)return toast('Esa perforación está reservada');
   const current=+t.pressLayout[pressKey],occupant=Object.keys(t.pressLayout).find(key=>key!==pressKey&&+t.pressLayout[key]===targetSlot);
   if(occupant){const other=presses.find(x=>x.key===occupant);if(other?.fixed)return toast('DrainPlug ocupa esa perforación');t.pressLayout[occupant]=current;}
-  t.pressLayout[pressKey]=targetSlot;if(String(t.uid).startsWith('cad-'))renderLayoutComponentsDrawer();else renderTabs();persistWorkingRequirement();toast(`${press.id} ajustada a (${target.x}, ${target.y}) cm`);
+  t.pressLayout[pressKey]=targetSlot;if(tabs.includes(t))renderTabs();else if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:captureLayoutComponentsDrawerState()});persistWorkingRequirement();toast(`${press.id} ajustada a (${target.x}, ${target.y}) cm`);
 }
 function bindPressEditor(uid){
-  const svg=document.querySelector(`svg.press-mount-editor[data-tab-uid="${uid}"]`),t=boardConfigByUid(uid),geometry=t&&boardGeometryRule(t.itemId);if(!svg||!t||!geometry)return;
-  let drag=null;const point=e=>{const rect=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return{x:vb.x+(e.clientX-rect.left)/rect.width*vb.width,y:vb.y+(e.clientY-rect.top)/rect.height*vb.height};};
-  svg.addEventListener('pointerdown',e=>{const el=e.target.closest('.press-draggable');if(!el)return;e.preventDefault();drag={el,key:el.dataset.pressKey,pointerId:e.pointerId};el.classList.add('dragging');svg.setPointerCapture(e.pointerId);});
-  svg.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);drag.el.setAttribute('transform',`translate(${p.x},${p.y})`);});
-  const finish=e=>{if(!drag)return;const p=point(e),h=geometry.box.heightCm,slots=geometry.layout.slots;const nearest=slots.reduce((best,slot,index)=>{const d=Math.hypot(p.x-slot.x,p.y-(h-slot.y));return d<best.d?{index,d}:best;},{index:0,d:Infinity});const key=drag.key;drag.el.classList.remove('dragging');drag=null;movePressToSlot(uid,key,nearest.index);};
-  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+  const t=boardConfigByUid(uid),geometry=t&&boardGeometryRule(t.itemId);if(!t||!geometry)return;
+  document.querySelectorAll(`svg.press-mount-editor[data-tab-uid="${uid}"]`).forEach(svg=>{
+    if(svg.dataset.pressEditorBound==='true')return;svg.dataset.pressEditorBound='true';
+    let drag=null;const point=e=>{const rect=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,scale=Math.min(rect.width/vb.width,rect.height/vb.height),drawnWidth=vb.width*scale,drawnHeight=vb.height*scale,offsetX=(rect.width-drawnWidth)/2,offsetY=(rect.height-drawnHeight)/2;return{x:vb.x+(e.clientX-rect.left-offsetX)/scale,y:vb.y+(e.clientY-rect.top-offsetY)/scale};};
+    svg.addEventListener('pointerdown',e=>{const el=e.target.closest('.press-draggable');if(!el)return;e.preventDefault();drag={el,key:el.dataset.pressKey,pointerId:e.pointerId};el.classList.add('dragging');svg.setPointerCapture(e.pointerId);});
+    svg.addEventListener('pointermove',e=>{if(!drag)return;const p=point(e);drag.el.setAttribute('transform',`translate(${p.x},${p.y})`);});
+    const finish=e=>{if(!drag)return;const p=point(e),h=geometry.box.heightCm,slots=geometry.layout.slots,key=drag.key,el=drag.el;const nearest=slots.reduce((best,slot,index)=>{const d=Math.hypot(p.x-slot.x,p.y-(h-slot.y));return d<best.d?{index,d}:best;},{index:0,d:Infinity});el.classList.remove('dragging');drag=null;movePressToSlot(uid,key,nearest.index);};
+    svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+  });
 }
 function renderBoardBaseDiagram(t,{interactive=true}={}){
   const geometry=boardGeometryRule(t.itemId);if(!geometry)return '<div class="press-alert bad">SIN REGLA GEOMÉTRICA PARA ESTE MODELO.</div>';
@@ -1616,6 +1639,7 @@ function renderBoardBaseDiagram(t,{interactive=true}={}){
 }
 
 function renderTabs(){
+  const drawerState=layoutComponentsOpen?captureLayoutComponentsDrawerState():null;
   const box = document.getElementById('tabList');
   box.innerHTML = tabs.map(t=>{
     const item = catItem(t);
@@ -1656,7 +1680,7 @@ function renderTabs(){
   summary();
   applyRequirementLock();
   renderComponentManufacturingList();
-  if(layoutComponentsOpen)renderLayoutComponentsDrawer();
+  if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:drawerState});
 }
 
 /* ============ PASO 2: DriverBox ============ */
@@ -1769,6 +1793,11 @@ function projectEquipmentTargets({includeLayout=true}={}){
   });
   return out;
 }
+function equipmentSerialRequired(target){
+  if(target.kind!=='TDX')return true;
+  const itemId=target.tab?.itemId||target.component?.boardConfig?.itemId||'',visual=window.EVOLUX_CONFIGURATION_RULES?.tdxVisuals?.[itemId],model=`${visual?.type||''} ${target.label||''}`;
+  return /(?:^|\s)AX4(?:\s|·|$)/i.test(model);
+}
 function ensureEquipmentState(target){
   if(!equipmentSerials[target.key]) equipmentSerials[target.key]={serial:'',assetTag:'',tdaRef:'',drivers:[]};
   const state=equipmentSerials[target.key];
@@ -1779,6 +1808,29 @@ function ensureEquipmentState(target){
   }
   return state;
 }
+function installationProgressStore(){try{return JSON.parse(localStorage.getItem('evolux.installationProgress')||'{}');}catch(_error){return{};}}
+function currentInstallationSerialProgress(){
+  let total=0,done=0;
+  projectEquipmentTargets().forEach(target=>{const state=ensureEquipmentState(target);if(equipmentSerialRequired(target)){total++;if(state.serial.trim())done++;}if(target.kind==='DB')state.drivers.forEach(serial=>{total++;if(serial.trim())done++;});});
+  bks.forEach(group=>ensureBackupDriverSerials(group).forEach(serial=>{total++;if(String(serial||'').trim())done++;}));
+  reusedEquipment.forEach(item=>{total++;if(String(item.serial||'').trim())done++;if(item.kind==='DB')item.drivers.forEach(serial=>{total++;if(String(serial||'').trim())done++;});});
+  harnessConfigs.forEach(cfg=>cfg.units.forEach(unit=>{total++;if(String(unit.serial||'').trim())done++;unit.lamps.forEach(lamp=>{total++;if(String(lamp.serial||'').trim())done++;});}));
+  lampBackupSerials.forEach(serial=>{total++;if(String(serial||'').trim())done++;});
+  return{total,done,entered:done>0,complete:total>0&&done===total,updatedAt:new Date().toISOString()};
+}
+function persistCurrentInstallationProgress(){
+  if(!activeCenterKey)return;const store=installationProgressStore();store[activeCenterKey]=currentInstallationSerialProgress();localStorage.setItem('evolux.installationProgress',JSON.stringify(store));
+}
+function twinInstallationSerialProgress(key){
+  const twin=window.EVOLUX_DIGITAL_TWINS?.[key];if(!twin)return{total:0,done:0,entered:false,complete:false};let total=0,done=0;
+  (twin.asBuilt?.boards||[]).forEach(board=>{const visual=window.EVOLUX_CONFIGURATION_RULES?.tdxVisuals?.[board.modelId],isTdx=!!visual||/^02050(?:4[6-9]|5[0-2])$/.test(board.modelId||''),required=!isTdx||/(?:^|\s)AX4(?:\s|·|$)/i.test(visual?.type||'');if(required){total++;if(String(board.serial||'').trim())done++;}});
+  (twin.asBuilt?.driverBoxes||[]).forEach(box=>{total++;if(String(box.serial||'').trim())done++;(box.drivers||[]).forEach(driver=>{total++;if(String(driver.serial||'').trim())done++;});});
+  (twin.asBuilt?.backupDrivers||[]).forEach(driver=>{total++;if(String(driver.serial||'').trim())done++;});
+  (twin.asBuilt?.harnesses||[]).forEach(harness=>{total++;if(String(harness.serial||'').trim())done++;(harness.lamps||[]).forEach(lamp=>{total++;if(String(lamp.serial||'').trim())done++;});});
+  (twin.asBuilt?.backupLamps||[]).forEach(lamp=>{total++;if(String(lamp.serial||'').trim())done++;});
+  return{total,done,entered:done>0,complete:total>0&&done===total};
+}
+function centerInstallationStatusForKey(key){return installationProgressStore()[key]||twinInstallationSerialProgress(key);}
 function setEquipmentField(key,field,value,redraw=false){
   const target=projectEquipmentTargets().find(x=>x.key===key); if(!target) return;
   ensureEquipmentState(target)[field]=value;
@@ -1815,9 +1867,10 @@ function equipmentColorClass(kind){
   return kind==='DB'?'kind-db':['TP','TDA','TDX'].includes(kind)?'kind-board':'kind-extra';
 }
 function requiredEquipmentCard(target){
-  const state=ensureEquipmentState(target),isDb=target.kind==='DB';
+  const state=ensureEquipmentState(target),isDb=target.kind==='DB',serialRequired=equipmentSerialRequired(target);
   const drivers=isDb?`<div class="driver-serial-grid">${state.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver requerido" value="${htmlEsc(serial)}" oninput="setDriverSerial('${target.key}',${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
-  return `<div class="equipment-card required ${equipmentColorClass(target.kind)}"><div class="equipment-head ${isDb?'required-db':'board-equipment-head'}"><div><label>Componente requerido</label><input value="${htmlEsc(target.label)}" readonly></div><div><label>N° de serie</label><input aria-label="Serial componente requerido" value="${htmlEsc(state.serial)}" oninput="setEquipmentField('${target.key}','serial',this.value)" placeholder="S/N"></div>${isDb?`<div><label>TDA asociado · serie</label>${tdaSelectHtml(state.tdaRef,`setEquipmentField('${target.key}','tdaRef',this.value,true)`)}</div>`:''}</div>${drivers}</div>`;
+  const serialControl=serialRequired?`<div><label>N° de serie</label><input aria-label="Serial componente requerido" value="${htmlEsc(state.serial)}" oninput="setEquipmentField('${target.key}','serial',this.value)" placeholder="S/N"></div>`:`<div><label>Control de serie</label><div class="equipment-serial-na">NO REQUIERE SERIE</div></div>`;
+  return `<div class="equipment-card required ${equipmentColorClass(target.kind)}"><div class="equipment-head ${isDb?'required-db':'board-equipment-head'}"><div><label>Componente requerido</label><input value="${htmlEsc(target.label)}" readonly></div>${serialControl}${isDb?`<div><label>TDA asociado · serie</label>${tdaSelectHtml(state.tdaRef,`setEquipmentField('${target.key}','tdaRef',this.value,true)`)}</div>`:''}</div>${drivers}</div>`;
 }
 function reusedEquipmentCard(item){
   const isDb=item.kind==='DB',drivers=isDb?`<div class="driver-serial-grid">${item.drivers.map((serial,index)=>`<div><label>Driver ${index+1} · N° serie</label><input aria-label="Serial driver reutilizado" value="${htmlEsc(serial)}" oninput="setReusedDriverSerial(${item.uid},${index},this.value)" placeholder="S/N DRIVER"></div>`).join('')}</div>`:'';
@@ -1873,10 +1926,11 @@ function electricalValidation(){
 function renderEquipmentValidation(){
   const el=document.getElementById('equipmentValidation'); if(!el)return;
   const v=electricalValidation();
-  const required=projectEquipmentTargets(), missingComponents=required.filter(x=>x.kind!=='TDX'&&!ensureEquipmentState(x).serial.trim()).length;
+  const required=projectEquipmentTargets(), missingComponents=required.filter(x=>equipmentSerialRequired(x)&&!ensureEquipmentState(x).serial.trim()).length;
   const missingDrivers=required.filter(x=>x.kind==='DB').reduce((s,x)=>s+ensureEquipmentState(x).drivers.filter(v=>!v.trim()).length,0)+reusedEquipment.filter(x=>x.kind==='DB').reduce((s,x)=>s+x.drivers.filter(v=>!v.trim()).length,0)+allBackupDriverUnits().filter(driver=>!driver.serial.trim()).length;
   const tdaRows=Object.values(v.tdaLoads).map(load=>`<tr><td>${htmlEsc(load.label)}</td><td>${load.lampCount}</td><td>${Math.round(load.powerW)} W</td><td>${Math.round(load.capacityW)} W · ${load.amps} A</td><td>${load.powerW<load.capacityW?'✓':'⚠'}</td></tr>`).join('');
   el.innerHTML=`<span class="pill">CAPACIDAD TP: <b>${Math.round(v.tpCapacityW)}W · ${v.tpA}A</b></span><span class="pill">CARGA VINCULADA: <b>${Math.round(v.totalConnectedLampPowerW)}W</b></span><span class="pill">DRIVERS: <b>${v.drivers}</b></span><span class="pill">LÁMPARAS: <b>${v.lamps}</b></span>${missingComponents?`<span class="pill bad">COMPONENTES SIN SERIAL: <b>${missingComponents}</b></span>`:''}${missingDrivers?`<span class="pill bad">DRIVERS SIN SERIAL: <b>${missingDrivers}</b></span>`:''}${tdaRows?`<table><thead><tr><th>TDA</th><th>LÁMPARAS VINCULADAS</th><th>CARGA</th><th>CAPACIDAD PROTECCIÓN</th><th>CHECK</th></tr></thead><tbody>${tdaRows}</tbody></table>`:''}${v.issues.length?`<div class="press-alert bad">⚠ ${v.issues.map(htmlEsc).join('<br>⚠ ')}</div>`:'<div class="press-alert ok">✓ CARGA DE LÁMPARAS AGUAS ABAJO DENTRO DE LA CAPACIDAD DE TP Y TDA.</div>'}<div style="margin-top:6px;color:#a3a3a3;font-size:10.5px">Capacidad trifásica nominal: P = √3 × ${DRIVER_LINE_VOLTAGE} V × I × FP ${DRIVER_POWER_FACTOR}. La carga se suma solo cuando la relación DriverBox→TDA y Driver→Lámpara está definida.</div>`;
+  persistCurrentInstallationProgress();
 }
 function renderProjectEquipment(){ renderRequiredEquipment();renderReusedEquipment();renderEquipmentValidation(); }
 
@@ -1898,16 +1952,16 @@ function setHarnessConfig(uid,field,value){
   const cfg=harnessConfigs.find(x=>x.uid===uid);if(!cfg)return;
   const changedType=field==='type'; cfg[field]=field==='qty'?Math.max(0,+value||0):value; ensureHarnessUnits(cfg,changedType); renderHarnesses();
 }
-function setHarnessUnitSerial(uid,unit,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].serial=value;renderHarnessSummary();} }
+function setHarnessUnitSerial(uid,unit,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();} }
 function setHarnessUnitCage(uid,unit,value){const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].cageIndex=Math.max(0,+value||0);renderHarnesses();}}
-function setHarnessLampSerial(uid,unit,lamp,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].lamps[lamp].serial=value;renderHarnessSummary();} }
+function setHarnessLampSerial(uid,unit,lamp,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].lamps[lamp].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();} }
 function backupDefaultColor(){
   const configured=new Set();harnessConfigs.forEach(cfg=>{const type=HARNESS_CATALOG.find(x=>x.id===cfg.type);if((+cfg.qty||0)>0)type?.lamps.forEach(lamp=>configured.add(lamp.color));});
   layoutComponents.filter(component=>component.kind==='HARNESS').forEach(component=>{const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model));type?.lamps.forEach(lamp=>configured.add(lamp.color));});
   return [...configured].sort((a,b)=>LAMP_TYPES[b].lengthM-LAMP_TYPES[a].lengthM)[0]||'';
 }
 function setLampBackupQty(value){ lampBackupQty=Math.max(0,+value||0);while(lampBackupSerials.length<lampBackupQty)lampBackupSerials.push('');lampBackupSerials.length=lampBackupQty;renderHarnesses(); }
-function setLampBackupSerial(index,value){lampBackupSerials[index]=value;renderHarnessSummary();}
+function setLampBackupSerial(index,value){lampBackupSerials[index]=value;renderHarnessSummary();persistCurrentInstallationProgress();}
 function lampChip(lamp){const type=LAMP_TYPES[lamp.color];return `<span class="lamp-chip"><span class="lamp-dot" style="background:${type.color}"></span>${lamp.color} · ${type.lengthM}M · POS. ${lamp.positionM}M</span>`;}
 function renderHarnesses(){
   const box=document.getElementById('harnessList');if(!box)return;
@@ -2148,7 +2202,7 @@ function drawerBoardEditorMarkup(item){
 }
 function drawerBoardExtraEditorMarkup(item){
   const extra=item.meta?.boardExtra;if(!extra)return componentTechnicalMarkup(item);const options=BOARD_EXTRA_CATALOG.map(entry=>`<option value="${entry.id}" ${entry.id===extra.id?'selected':''}>${htmlEsc(entry.desc)}</option>`).join(''),status=boardExtraStatus(extra);
-  return `<div class="drawer-extra-editor drawer-board-fields"><div><label>CANTIDAD</label><input type="number" min="1" value="${extra.qty}" onchange="setBoardExtra(${extra.uid},'qty',+this.value)"></div><div><label>MODELO</label><select onchange="setBoardExtra(${extra.uid},'id',this.value)">${options}</select></div>${status.isEstimator?`<label class="manufacture-toggle wide"><input type="checkbox" ${extra.installedInTda?'checked':''} onchange="setBoardExtra(${extra.uid},'installedInTda',this.checked)"> INSTALADO EN TDA</label>`:''}${extra.id===INDUSTRIAL_BLUE_KIT_ID?`<div><label>LARGO CORRUGADO (M)</label><input type="number" min="0" step=".1" value="${extra.largoCorrugadoM??''}" onchange="setBoardExtra(${extra.uid},'largoCorrugadoM',this.value===''?null:+this.value)"></div><div><label>LARGO CABLE (M)</label><input type="number" min="0" step=".1" value="${extra.largoCableM??''}" onchange="setBoardExtra(${extra.uid},'largoCableM',this.value===''?null:+this.value)"></div>`:''}</div>`;
+  return `<div class="drawer-extra-editor drawer-board-fields"><div><label>CANTIDAD</label><input type="number" min="1" value="${extra.qty}" onchange="setBoardExtra(${extra.uid},'qty',+this.value)"></div><div><label>MODELO</label><select onchange="setBoardExtra(${extra.uid},'id',this.value)">${options}</select></div>${status.isEstimator?`<label class="manufacture-toggle wide"><input type="checkbox" ${extra.installedInTda?'checked':''} onchange="setBoardExtra(${extra.uid},'installedInTda',this.checked)"> INSTALADO EN TDA</label>`:''}${extra.id===INDUSTRIAL_BLUE_KIT_ID?`<div><label>LARGO CABLE (M)</label><input type="number" min="0" step=".1" value="${extra.largoCableM??''}" onchange="setBoardExtra(${extra.uid},'largoCableM',this.value===''?null:+this.value)"></div><div><label>PRENSA</label><select onchange="setBoardExtra(${extra.uid},'pressType',this.value)"><option value="NW12" ${extra.pressType==='NW12'?'selected':''}>NW12</option><option value="NW17" ${extra.pressType==='NW17'?'selected':''}>NW17</option></select></div><div><label>LARGO CORRUGADO (M)</label><input type="number" min="0" step=".1" value="${extra.largoCorrugadoM??''}" onchange="setBoardExtra(${extra.uid},'largoCorrugadoM',this.value===''?null:+this.value)"></div><div class="industrial-kit-meta">${htmlEsc(INDUSTRIAL_BLUE_CORRUGATED[extra.pressType]||INDUSTRIAL_BLUE_CORRUGATED.NW12)} · SEGÚN PRENSA SELECCIONADA</div>`:''}</div>`;
 }
 function ensureLayoutDbConfig(component){return component.dbConfig||(component.dbConfig={slots:6,modelo:'JX1',potencia:600,qty:1});}
 function setDrawerDb(key,field,value){const item=spatialInventory().find(entry=>entry.key===key),db=item?.meta?.layoutComponent?ensureLayoutDbConfig(item.meta.layoutComponent):item?.meta,drawerState=captureLayoutComponentsDrawerState(key);if(!db)return;db[field]=['slots','potencia','qty'].includes(field)?Math.max(field==='qty'?1:0,+value||0):value;renderComponentManufacturingList();renderLayout();renderLayoutComponentsDrawer({state:drawerState});persistWorkingRequirement();}
@@ -2173,7 +2227,7 @@ function setDrawerHarnessQty(key,value){
 function drawerHarnessEditorMarkup(item){const current=item.meta?.layoutComponent?.harnessType||item.meta?.cfg?.type||'B-1',type=HARNESS_CATALOG.find(entry=>entry.id===current)||HARNESS_CATALOG[0],key=JSON.stringify(item.key),qty=item.meta?.layoutComponent?.quantity||item.meta?.cfg?.qty||1;return `<div class="drawer-simple-editor drawer-board-fields"><div><label>CANTIDAD</label><input type="number" min="1" value="${qty}" onchange='setDrawerHarnessQty(${key},this.value)'></div><div class="wide"><label>TIPO DE ARNÉS</label><select onchange='setDrawerHarness(${key},this.value)'>${HARNESS_CATALOG.map(entry=>`<option value="${entry.id}" ${entry.id===type.id?'selected':''}>${entry.id} · JAULA ${entry.cage}</option>`).join('')}</select></div><div class="wide"><label>COMPOSICIÓN</label><div class="harness-composition-chips">${type.lamps.map(lampChip).join('')}</div></div></div>${componentTechnicalMarkup(item)}`;}
 function componentModelConfiguration(item){
   if(['TP','TDA','TDX'].includes(item.kind)){const board=layoutBoardConfig(item);return board?{familia:board.cat,modelo:board.itemId,cantidad:+board.qty||1,parametros:{...board.opts},observaciones:board.obs||'',prensas:board.extras.map(press=>({tipo:press.id,cantidad:+press.qty||0,origen:press.auto?'AUTOMATICO':'MANUAL'})),posicionesPrensas:{...(board.pressLayout||{})}}:null;}
-  if(item.kind==='BOARD_EXTRA'){const extra=item.meta?.boardExtra;return extra?{modelo:extra.id,cantidad:+extra.qty||0,instaladoEnTda:!!extra.installedInTda,largoCorrugadoM:extra.largoCorrugadoM??null,largoCableM:extra.largoCableM??null}:null;}
+  if(item.kind==='BOARD_EXTRA'){const extra=item.meta?.boardExtra;return extra?{modelo:extra.id,cantidad:+extra.qty||0,instaladoEnTda:!!extra.installedInTda,largoCorrugadoM:extra.largoCorrugadoM??null,largoCableM:extra.largoCableM??null,prensa:extra.pressType||null,tipoCorrugado:extra.id===INDUSTRIAL_BLUE_KIT_ID?INDUSTRIAL_BLUE_CORRUGATED[extra.pressType]||INDUSTRIAL_BLUE_CORRUGATED.NW12:null}:null;}
   if(item.kind==='DB'){const db=item.meta?.layoutComponent?ensureLayoutDbConfig(item.meta.layoutComponent):item.meta;return db?{capacidad:+db.slots||0,modelo:db.modelo||'',potenciaDriverW:+db.potencia||0,cantidad:+db.qty||1}:null;}
   if(item.kind==='HARNESS'){const type=item.meta?.layoutComponent?.harnessType||item.meta?.cfg?.type||'';return{tipoAs:type};}
   return null;
@@ -2246,10 +2300,12 @@ function deleteDrawerComponent(key){
 function renderLayoutComponentsDrawer({state=null,preserve=false,anchorKey=''}={}){
   const host=document.getElementById('layoutComponentsBody');if(!host)return;
   const viewState=state||(preserve?captureLayoutComponentsDrawerState(anchorKey):null);
-  host.innerHTML=`<div class="component-family-tabs" role="group" aria-label="Agregar componente manual"><button class="btn" onclick="addQuickComponent('TP')">TP</button><button class="btn" onclick="addQuickComponent('TDA')">TDA</button><button class="btn" onclick="addQuickComponent('TDX')">TDX</button><button class="btn" onclick="addBoardExtra()">EXTRAS TAB.</button><button class="btn" onclick="addQuickComponent('DB')">DRIVERBOX</button><button class="btn" onclick="addQuickComponent('HARNESS')">ARNÉS</button></div><div class="model-inventory">${componentManufacturingMarkup({technical:true})}</div>`;
+  const generalNote=document.getElementById('f_req_libre')?.value||'';
+  host.innerHTML=`<div class="component-family-tabs" role="group" aria-label="Agregar componente manual"><button class="btn" onclick="addQuickComponent('TP')">TP</button><button class="btn" onclick="addQuickComponent('TDA')">TDA</button><button class="btn" onclick="addQuickComponent('TDX')">TDX</button><button class="btn" title="AGREGAR KIT 0205058 · ENCHUFE INDUSTRIAL AZUL" onclick="addBoardExtra()">EXTRAS TAB.</button><button class="btn" onclick="addQuickComponent('DB')">DRIVERBOX</button><button class="btn" onclick="addQuickComponent('HARNESS')">ARNÉS</button></div><div class="model-inventory">${componentManufacturingMarkup({technical:true})}</div><div class="component-general-note"><label>FABRICACIÓN ESPECIAL O NOTA GENERAL DE COMPONENTES</label><textarea aria-label="Fabricación especial o nota general" oninput="setGeneralComponentNote(this.value)" placeholder="DESCRIBE ADAPTACIONES, FABRICACIÓN ESPECIAL O UNA OBSERVACIÓN TRANSVERSAL...">${htmlEsc(generalNote)}</textarea></div>`;
   spatialInventory().filter(item=>['TP','TDA','TDX'].includes(item.kind)).forEach(item=>{const t=layoutBoardConfig(item);if(t)bindPressEditor(t.uid);});
   restoreLayoutComponentsDrawerState(viewState);
 }
+function setGeneralComponentNote(value){const field=document.getElementById('f_req_libre');if(field)field.value=value;persistWorkingRequirement();}
 
 /* ============ RECONOCIMIENTO CAD ASISTIDO ============ */
 function cadSourceLabel(){return CAD.document?.sourceFormat==='DXF_ASCII'?'DXF AUTOCAD':'CSV AUTOCAD';}
@@ -2969,8 +3025,8 @@ function syncLayoutComponentsOverlay(){
 }
 function setLayoutComponentsOpen(open){layoutComponentsOpen=!!open;if(layoutComponentsOpen)renderLayoutComponentsDrawer();syncLayoutComponentsOverlay();}
 function toggleLayoutComponentsOverlay(){setLayoutComponentsOpen(!layoutComponentsOpen);}
-function setLayoutGraphOpen(open){layoutGraphOpen=!!open;syncLayoutGraphOverlay();if(layoutGraphOpen)renderLayoutGraph();}
-function toggleLayoutGraphOverlay(){setLayoutGraphOpen(!layoutGraphOpen);}
+function setLayoutGraphOpen(_open){layoutGraphOpen=false;syncLayoutGraphOverlay();}
+function toggleLayoutGraphOverlay(){setLayoutGraphOpen(false);}
 function renderLayoutGraph(){const host=document.getElementById('layoutGraphBody');if(host)host.innerHTML=layoutGraphHtml();syncLayoutGraphOverlay();}
 
 function renderLayout(){
@@ -3207,6 +3263,8 @@ function collect(){
         instaladoEnTda:status.isEstimator ? status.installed : null,
         largoCorrugadoM:extra.id===INDUSTRIAL_BLUE_KIT_ID && extra.largoCorrugadoM!=null ? +extra.largoCorrugadoM : null,
         largoCableM:extra.id===INDUSTRIAL_BLUE_KIT_ID && extra.largoCableM!=null ? +extra.largoCableM : null,
+        prensa:extra.id===INDUSTRIAL_BLUE_KIT_ID ? extra.pressType||INDUSTRIAL_BLUE_KIT_DEFAULTS.pressType : null,
+        tipoCorrugado:extra.id===INDUSTRIAL_BLUE_KIT_ID ? INDUSTRIAL_BLUE_CORRUGATED[extra.pressType]||INDUSTRIAL_BLUE_CORRUGATED.NW12 : null,
         consistente:status.ok};
     }),
     driverbox:{
@@ -3360,7 +3418,7 @@ function projectRelationLayouts(){
 
 function renderProjectSummary(){
   const d=collect(), p=d.proyecto.metadatos, m=harnessMetrics(), electrical=d.proyecto.validacionElectrica;
-  const requiredMissing=d.proyecto.equiposRequeridos.filter(x=>x.tipo!=='TDX'&&!x.numeroSerie).length;
+  const requiredMissing=d.proyecto.equiposRequeridos.filter(x=>(x.tipo!=='TDX'||/(?:^|\s)AX4(?:\s|·|$)/i.test(x.descripcion||''))&&!x.numeroSerie).length;
   const driverMissing=[...d.proyecto.equiposRequeridos,...d.proyecto.equiposReutilizados].reduce((sum,x)=>sum+(x.drivers||[]).filter(v=>!v.numeroSerie).length,0)+d.driverbox.backups.reduce((sum,group)=>sum+(group.seriales||[]).filter(serial=>!serial).length,0);
   const harnessMissing=d.proyecto.arneses.reduce((sum,x)=>sum+x.unidades.filter(u=>!u.numeroSerie).length,0);
   const lampMissing=d.proyecto.arneses.reduce((sum,x)=>sum+x.unidades.reduce((s,u)=>s+u.lamparas.filter(l=>!l.numeroSerie).length,0),0)+d.proyecto.lamparasBackup.seriales.filter(x=>!x).length;
@@ -3387,13 +3445,16 @@ function renderProjectSummary(){
 /* ============ REQUERIMIENTO A EVOLUX + XLSX MATERIALES ============ */
 function requestSubmissionStore(){try{return JSON.parse(localStorage.getItem('evolux.requirementSubmissions')||'{}');}catch(_error){return{};}}
 function requestSubmissionKey(){return activeCenterKey||String(document.getElementById('f_centro')?.value||'CENTRO').trim().toUpperCase()||'CENTRO';}
-function requestSubmissionRecord(){return requestSubmissionStore()[requestSubmissionKey()]||null;}
+function inferredRequestSubmissionRecord(key){const twin=window.EVOLUX_DIGITAL_TWINS?.[key],hasRequirement=twin?.sourceDocuments?.some(document=>document.role==='REQUIREMENT')||!!twin?.requirement;if(!hasRequirement)return null;return{version:1,lastSentAt:twin.generatedAt||'',history:[],inferred:true};}
+function requestSubmissionRecordForKey(key){return requestSubmissionStore()[key]||inferredRequestSubmissionRecord(key);}
+function requestSubmissionRecord(){return requestSubmissionRecordForKey(requestSubmissionKey());}
+function requestStateLabelForKey(key){const record=requestSubmissionRecordForKey(key);if(!record)return'BORRADOR SIN ENVIAR';const modifications=Math.max(0,(+record.version||1)-1);return modifications?`REQUERIMIENTO MODIFICADO ${modifications} ${modifications===1?'VEZ':'VECES'}`:'REQUERIMIENTO ENVIADO';}
 function requirementActionLabel(){return requestSubmissionRecord()?'MODIFICAR REQUERIMIENTO A EVOLUX':'GENERAR REQUERIMIENTO A EVOLUX';}
-function saveRequirementSubmission(snapshot){const store=requestSubmissionStore(),key=requestSubmissionKey(),previous=store[key],version=(previous?.version||0)+1,history=[...(previous?.history||[]),{version,createdAt:new Date().toISOString(),snapshot}];store[key]={version,lastSentAt:new Date().toISOString(),history};localStorage.setItem('evolux.requirementSubmissions',JSON.stringify(store));return store[key];}
+function saveRequirementSubmission(snapshot){const store=requestSubmissionStore(),key=requestSubmissionKey(),previous=requestSubmissionRecordForKey(key),version=(previous?.version||0)+1,history=[...(previous?.inferred?[]:previous?.history||[]),{version,createdAt:new Date().toISOString(),snapshot}];store[key]={version,lastSentAt:new Date().toISOString(),history};localStorage.setItem('evolux.requirementSubmissions',JSON.stringify(store));return store[key];}
 function inventoryTechnicalDescriptor(item){
   if(['TP','TDA','TDX'].includes(item.kind)){const board=layoutBoardConfig(item),catalog=CATALOG[item.kind]?.find(entry=>entry.id===board?.itemId);return{id:board?.itemId||'',description:modelDescriptionFor(catalog||{id:board?.itemId,desc:item.label},item.kind,item.kind==='TDA'?board?.opts?.amperaje:undefined),obs:[board?.opts?.senal,board?.opts?.tierra&&`TIERRA ${board.opts.tierra}`,board?.obs].filter(Boolean).join(' · '),presses:board?.extras||[],quantity:Math.max(1,+item.total||1)};}
   if(item.kind==='DB'){const db=item.meta?.layoutComponent?ensureLayoutDbConfig(item.meta.layoutComponent):item.meta;return{id:'',description:`ARMADO DRIVERBOX ${db?.slots||0}${db?.modelo||''}`,obs:`DRIVERS ${db?.potencia||0}W`,presses:[],quantity:Math.max(1,+item.total||1)};}
-  if(item.kind==='BOARD_EXTRA'){const extra=item.meta?.boardExtra,catalog=BOARD_EXTRA_CATALOG.find(entry=>entry.id===extra?.id);return{id:extra?.id||'',description:catalog?.desc||item.label,obs:extra?.installedInTda?'INSTALADO EN TDA':'',presses:[],quantity:Math.max(1,+extra?.qty||1)};}
+  if(item.kind==='BOARD_EXTRA'){const extra=item.meta?.boardExtra,catalog=BOARD_EXTRA_CATALOG.find(entry=>entry.id===extra?.id),industrial=extra?.id===INDUSTRIAL_BLUE_KIT_ID,industrialDetails=industrial?`CABLE ${lengthText(extra.largoCableM)} · CORRUGADO ${lengthText(extra.largoCorrugadoM)} · ${INDUSTRIAL_BLUE_CORRUGATED[extra.pressType]||INDUSTRIAL_BLUE_CORRUGATED.NW12} · PRENSA ${extra.pressType||INDUSTRIAL_BLUE_KIT_DEFAULTS.pressType}`:'';return{id:extra?.id||'',description:catalog?.desc||item.label,obs:[extra?.installedInTda?'INSTALADO EN TDA':'',industrialDetails].filter(Boolean).join(' · '),presses:[],quantity:Math.max(1,+extra?.qty||1)};}
   if(item.kind==='HARNESS'){const type=item.meta?.type?.id||item.meta?.layoutComponent?.harnessType||item.meta?.cfg?.type||'';return{id:'',description:`ARNÉS ${type}`,obs:'',presses:[],quantity:Math.max(1,+item.total||1)};}
   if(item.kind==='LAMP'){const color=item.meta?.color||String(item.identity?.type||'').replace('LÁMPARA ','');return{id:'',description:`LÁMPARA ${color}`,obs:LAMP_TYPES[color]?`${LAMP_TYPES[color].lengthM} M`:item.identity?.info||'',presses:[],quantity:Math.max(1,+item.total||1)};}
   return{id:'',description:item.identity?.type||item.label,obs:item.identity?.info||'',presses:[],quantity:Math.max(1,+item.total||1)};
@@ -3414,11 +3475,31 @@ function evoluxMaterialRequestRows(){
   pressTotals.forEach((qty,id)=>{const press=EXTRAS.find(entry=>entry.id===id);rows.push({section:'PRENSAS Y ACCESORIOS',id:(press?.evxIds||[]).join(' + '),description:press?.desc||id,obs:'TOTAL SEGÚN CONFIGURACIÓN DE TABLEROS',qty,extraInfo:'',pressSummary:''});});
   return aggregateRequestRows(rows).sort((a,b)=>{const order={'TABLEROS':0,'EXTRAS TABLEROS':1,'DRIVERBOX':2,'LÁMPARAS':3,'PRENSAS Y ACCESORIOS':4,'OTROS':5};return(order[a.section]??9)-(order[b.section]??9)||a.description.localeCompare(b.description);});
 }
-function requestRowsTable(rows,{showSection=true}={}){if(!rows.length)return'<div class="request-empty">NO HAY COMPONENTES EN ESTA SÍNTESIS.</div>';return`<table class="request-table"><thead><tr>${showSection?'<th>FAMILIA</th>':''}<th>ID EVX</th><th>DESCRIPCIÓN</th><th>CONFIGURACIÓN / OBS.</th><th>CANT.</th></tr></thead><tbody>${rows.map(row=>`<tr>${showSection?`<td>${htmlEsc(row.section)}</td>`:''}<td>${htmlEsc(row.id)||'—'}</td><td>${htmlEsc(row.description)}</td><td>${htmlEsc(row.obs||row.extraInfo)||'—'}</td><td><b>${row.qty}</b></td></tr>`).join('')}</tbody></table>`;}
+function requestFamilyClass(section){return`family-${String(section||'otros').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')}`;}
+function requestRowsTable(rows,{showSection=true}={}){
+  if(!rows.length)return'<div class="request-empty">NO HAY COMPONENTES EN ESTA SÍNTESIS.</div>';
+  const groups=[];rows.forEach(row=>{const last=groups.at(-1);if(last?.section===row.section)last.rows.push(row);else groups.push({section:row.section,rows:[row]});});
+  const body=groups.map(group=>group.rows.map((row,index)=>`<tr>${showSection&&index===0?`<td rowspan="${group.rows.length}" class="family-cell ${requestFamilyClass(group.section)}">${htmlEsc(group.section)}</td>`:''}<td class="id-column">${htmlEsc(row.id)||'—'}</td><td class="description-column">${htmlEsc(row.description)}</td><td class="config-column">${htmlEsc(row.obs||row.extraInfo)||'—'}</td><td class="quantity-column"><b>${row.qty}</b></td></tr>`).join('')).join('');
+  return`<table class="request-table"><thead><tr>${showSection?'<th>FAMILIA</th>':''}<th>ID EVX</th><th>DESCRIPCIÓN</th><th>CONFIGURACIÓN / OBS.</th><th>CANT.</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+function requirementDocumentRow(row,index){return{line_id:String(index+1).padStart(3,'0'),family:row.section,evx_id:row.id,description:row.description,configuration:row.obs||row.extraInfo||'',quantity:row.qty,press_summary:row.pressSummary||''};}
+function requirementDocumentPayload({version,createdAt,status}={}){
+  const api=window.EVOLUX_REQUIREMENT_DOCUMENT;if(!api)throw new Error('Módulo documental PDF no disponible');
+  const data=collect(),inventory=totalProjectInventory(),requested=evoluxMaterialRequestRows(),center=data.centro.identificacion,cages=data.centro.jaulas,project=data.proyecto?.metadatos||{},resolvedVersion=Math.max(1,+version||requestSubmissionRecord()?.version||1),resolvedDate=createdAt||new Date().toISOString(),centerSlug=String(center.nombreCentro||requestSubmissionKey()).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]+/gi,'-').replace(/^-|-$/g,'').toUpperCase()||'CENTRO';
+  return api.normalizePayload({schema_version:api.SCHEMA_VERSION,document:{id:`EVX-REQ-${centerSlug}-V${String(resolvedVersion).padStart(2,'0')}`,version:resolvedVersion,status:status||(resolvedVersion>1?'MODIFICADO':'EMITIDO'),created_at:resolvedDate,center_key:requestSubmissionKey()},center:{client:center.cliente,name:center.nombreCentro,project_code:project.codigo||center.pert,rna:center.rna,request_date:center.fechaIngreso,required_delivery:center.fechaEntrega,cages:cages.total,cage_dimensions:cages.tamano,layout:data.centro.mapa?.archivo||'SIN ARCHIVO'},summary:{project_units:inventory.reduce((sum,row)=>sum+(+row.qty||0),0),requested_units:requested.filter(row=>row.section!=='PRENSAS Y ACCESORIOS').reduce((sum,row)=>sum+(+row.qty||0),0),cages:cages.total},general_note:data.requerimientoLibre,project_components:inventory.map(requirementDocumentRow),requested_components:requested.map(requirementDocumentRow)});
+}
+function latestRequirementPayload(){
+  const record=requestSubmissionRecord();if(!record)return null;const snapshot=record.history?.at(-1)?.snapshot;if(snapshot?.payload)return window.EVOLUX_REQUIREMENT_DOCUMENT.normalizePayload(snapshot.payload);
+  return requirementDocumentPayload({version:record.version,createdAt:record.lastSentAt,status:record.version>1?'MODIFICADO':'EMITIDO'});
+}
+function downloadBytes(bytes,mimeType,fileName){const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([bytes],{type:mimeType}));link.download=fileName;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1800);}
+function requirementPdfFileName(payload){const center=String(payload.center.name||'CENTRO').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9_-]+/gi,'_');return`REQUERIMIENTO_EVOLUX_${center}_V${payload.document.version}.pdf`;}
+function downloadLatestRequirementPdf(){const payload=latestRequirementPayload();if(!payload)return toast('Aún no existe un requerimiento emitido para descargar');const fileName=requirementPdfFileName(payload);downloadBytes(window.EVOLUX_REQUIREMENT_DOCUMENT.pdfBytes(payload),'application/pdf',fileName);toast(`PDF V${payload.document.version} descargado`);}
 function renderEvoluxRequirement(){
   const host=document.getElementById('evoluxRequirementBody');if(!host)return;const data=collect(),inventory=totalProjectInventory(),requestRows=evoluxMaterialRequestRows(),record=requestSubmissionRecord(),center=data.centro.identificacion,cages=data.centro.jaulas,totalUnits=inventory.reduce((sum,row)=>sum+row.qty,0),manufacturingUnits=requestRows.filter(row=>row.section!=='PRENSAS Y ACCESORIOS').reduce((sum,row)=>sum+row.qty,0);
-  host.innerHTML=`<div class="request-kpis"><div>COMPONENTES DEL PROYECTO<b>${totalUnits}</b></div><div>FAMILIAS TÉCNICAS<b>${new Set(inventory.map(row=>row.section)).size}</b></div><div>UNIDADES A SOLICITAR<b>${manufacturingUnits}</b></div><div>JAULAS<b>${cages.total||0}</b></div></div><div class="request-grid"><fieldset class="request-panel"><legend>MODELO TOTAL DEL PROYECTO</legend>${centerDataSummaryHtml(data)}${requestRowsTable(inventory)}</fieldset><fieldset class="request-panel"><legend>SÍNTESIS DEL REQUERIMIENTO A EVOLUX</legend><div class="press-alert ${requestRows.length?'ok':'bad'}">${requestRows.length?'INCLUYE COMPONENTES MARCADOS PARA FABRICACIÓN, LÁMPARAS AGREGADAS POR COLOR Y PRENSAS DERIVADAS.':'MARCA “SOLICITAR FABRICACIÓN EVOLUX” EN LOS COMPONENTES QUE DEBAN FABRICARSE.'}</div>${requestRowsTable(requestRows)}</fieldset></div>`;
-  const title=document.getElementById('requestScreenTitle'),badge=document.getElementById('requestStateBadge'),button=document.getElementById('confirmEvoluxRequirementBtn'),note=document.getElementById('requestVersionNote'),success=document.getElementById('requestSuccessMessage');if(title)title.textContent=requirementActionLabel();if(badge)badge.textContent=record?`REQUERIMIENTO ENVIADO · VERSIÓN ${record.version}`:'BORRADOR SIN ENVIAR';if(button)button.textContent=record?'CONFIRMAR COMPONENTES Y ENVIAR MODIFICACIÓN':'CONFIRMAR COMPONENTES Y ENVIAR REQUERIMIENTO';if(note)note.textContent=record?`ÚLTIMA EMISIÓN: ${new Date(record.lastSentAt).toLocaleString('es-CL')} · SE CONSERVARÁ EL HISTORIAL DE VERSIONES.`:'LA DESCARGA XLSX GENERARÁ LA PRIMERA VERSIÓN LOCAL DE LA SOLICITUD.';if(success)success.classList.toggle('visible',!!record);
+  const generalNote=data.requerimientoLibre?`<div class="request-general-note"><strong>NOTA GENERAL / FABRICACIÓN ESPECIAL</strong>${htmlEsc(data.requerimientoLibre)}</div>`:'';
+  host.innerHTML=`<div class="request-kpis"><div>COMPONENTES DEL PROYECTO<b>${totalUnits}</b></div><div>UNIDADES A SOLICITAR<b>${manufacturingUnits}</b></div><div>JAULAS<b>${cages.total||0}</b></div></div>${generalNote}<div class="request-grid"><fieldset class="request-panel"><legend>MODELO TOTAL DEL PROYECTO</legend>${centerDataSummaryHtml(data)}${requestRowsTable(inventory)}</fieldset><fieldset class="request-panel request-panel-evolux"><legend>REQUERIMIENTO A EVOLUX</legend><div class="press-alert ${requestRows.length?'ok':'bad'}">${requestRows.length?'INCLUYE COMPONENTES MARCADOS PARA FABRICACIÓN, LÁMPARAS AGREGADAS POR COLOR Y PRENSAS DERIVADAS.':'MARCA “SOLICITAR FABRICACIÓN EVOLUX” EN LOS COMPONENTES QUE DEBAN FABRICARSE.'}</div>${requestRowsTable(requestRows)}</fieldset></div>`;
+  const title=document.getElementById('requestScreenTitle'),badge=document.getElementById('requestStateBadge'),button=document.getElementById('confirmEvoluxRequirementBtn'),note=document.getElementById('requestVersionNote'),success=document.getElementById('requestSuccessMessage'),pdfButtons=[document.getElementById('downloadLatestRequirementPdfTop'),document.getElementById('downloadLatestRequirementPdfBottom')];if(title)title.textContent=requirementActionLabel();if(badge)badge.textContent=requestStateLabelForKey(requestSubmissionKey());if(button)button.textContent=record?'CONFIRMAR COMPONENTES Y ENVIAR MODIFICACIÓN':'CONFIRMAR COMPONENTES Y ENVIAR REQUERIMIENTO';pdfButtons.forEach(pdfButton=>{if(!pdfButton)return;pdfButton.hidden=!record;if(record)pdfButton.title=`DESCARGAR REQUERIMIENTO V${record.version} EN PDF`;});if(note)note.textContent=record?`ÚLTIMA EMISIÓN: ${record.lastSentAt?new Date(record.lastSentAt).toLocaleString('es-CL'):'REGISTRO DOCUMENTAL IMPORTADO'} · PDF V${record.version} DISPONIBLE · CONTRATO ${window.EVOLUX_REQUIREMENT_DOCUMENT?.SCHEMA_VERSION||'EVX'}.`:'LA PRIMERA EMISIÓN DESCARGARÁ UN PDF Y GUARDARÁ EL MISMO CONTRATO NORMALIZADO UTILIZABLE COMO JSON.';if(success)success.classList.toggle('visible',!!record&&!record.inferred);
 }
 function xmlEsc(value){return String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');}
 function xlsxCol(index){let value=index,name='';while(value){value--;name=String.fromCharCode(65+value%26)+name;value=Math.floor(value/26);}return name;}
@@ -3433,7 +3514,7 @@ function materialsWorkbookBytes(rows,data,version){
   const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Arial"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE5E7EB"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FF2563EB"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFDE68A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFED7AA"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FF9CA3AF"/></left><right style="thin"><color rgb="FF9CA3AF"/></right><top style="thin"><color rgb="FF9CA3AF"/></top><bottom style="thin"><color rgb="FF9CA3AF"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyAlignment="1"><alignment vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf><xf numFmtId="0" fontId="1" fillId="5" borderId="1" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
   const files={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>','xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="MATERIALES" sheetId="1" r:id="rId1"/></sheets></workbook>','xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>','xl/worksheets/sheet1.xml':worksheet,'xl/styles.xml':styles,'docProps/app.xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>EVOLUX Digital Twin</Application></Properties>','docProps/core.xml':`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/"><dc:title>REQUERIMIENTO MATERIALES FP EVOLUX</dc:title><dc:creator>EVOLUX Digital Twin</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${new Date().toISOString()}</dcterms:created></cp:coreProperties>`};return zipStoredFiles(files);
 }
-function confirmAndDownloadEvoluxRequirement(){const rows=evoluxMaterialRequestRows();if(!rows.length)return toast('No hay componentes seleccionados ni lámparas para emitir');const data=collect(),nextVersion=(requestSubmissionRecord()?.version||0)+1,bytes=materialsWorkbookBytes(rows,data,nextVersion),center=(data.centro.identificacion.nombreCentro||'CENTRO').replace(/[^A-Z0-9_-]+/gi,'_'),fileName=`REQUERIMIENTO_MATERIALES_FP_EVOLUX_CENTRO_${center}_V${nextVersion}.xlsx`,link=document.createElement('a');link.href=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));link.download=fileName;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);saveRequirementSubmission({fileName,rows,centro:data.centro,componentes:totalProjectInventory()});snapshotRequirementVersion(nextVersion===1?'REQUERIMIENTO_ENVIADO':'MODIFICACION_ENVIADA');renderEvoluxRequirement();renderWorkflowTopnav(12);toast(`${nextVersion===1?'Requerimiento':'Modificación'} V${nextVersion} descargado en XLSX`);}
+function confirmAndDownloadEvoluxRequirement(){const rows=evoluxMaterialRequestRows();if(!rows.length)return toast('No hay componentes seleccionados ni lámparas para emitir');const previous=requestSubmissionRecord(),nextVersion=(previous?.version||0)+1,createdAt=new Date().toISOString(),payload=requirementDocumentPayload({version:nextVersion,createdAt,status:nextVersion>1?'MODIFICADO':'EMITIDO'}),fileName=requirementPdfFileName(payload),bytes=window.EVOLUX_REQUIREMENT_DOCUMENT.pdfBytes(payload);downloadBytes(bytes,'application/pdf',fileName);saveRequirementSubmission({fileName,mimeType:'application/pdf',schemaVersion:payload.schema_version,payload});snapshotRequirementVersion(nextVersion===1?'REQUERIMIENTO_ENVIADO':'MODIFICACION_ENVIADA');renderEvoluxRequirement();renderWorkflowTopnav(12);toast(`${nextVersion===1?'Requerimiento':'Modificación'} V${nextVersion} descargado en PDF`);}
 
 function exportJSON(){
   const d = collect();
@@ -3478,7 +3559,7 @@ document.addEventListener('click',e=>{if(workingRequirementVersionId&&e.target.c
 const startupParams=new URLSearchParams(window.location.search),startupBlank=startupParams.get('blank')==='1';
 let startupSaved='';try{startupSaved=localStorage.getItem('evolux.activeTwin')||'';}catch(_error){}
 const startupTwin=startupParams.get('twin')||(!startupBlank?(startupSaved||'multi-x-stokes-2025'):'');
-if(startupTwin && window.EVOLUX_DIGITAL_TWINS?.[startupTwin]) loadDigitalTwin(startupTwin);
+if(startupTwin && window.EVOLUX_DIGITAL_TWINS?.[startupTwin]){activeCenterKey=startupTwin;activeWorkflow='requirement';document.body.classList.add('center-context-open');loadDigitalTwin(startupTwin,{step:6,readOnly:true});const defaultStep=requestSubmissionRecordForKey(startupTwin)&&!centerInstallationStatusForKey(startupTwin).complete?4:6;if(defaultStep!==6)go(defaultStep);setRequirementReadOnly(true);renderWorkflowTopnav(defaultStep);}
 else {setMode('select');renderCadRecognition();}
 </script>
 </body>
