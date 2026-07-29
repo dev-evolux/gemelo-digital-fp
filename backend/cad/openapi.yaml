@@ -1,0 +1,86 @@
+openapi: 3.1.0
+info:
+  title: API EVOLUX de importación CAD asistida
+  version: 0.2.0
+paths:
+  /api/v2/projects/{projectId}/cad-imports:
+    post:
+      summary: Importa un DXF o CSV inmutable exportado desde AutoCAD
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, sourceFormat, units, rulesetVersion]
+              properties:
+                file: { type: string, format: binary }
+                sourceFormat: { enum: [DXF, CSV_AUTOCAD] }
+                units: { enum: [MM, CM, M] }
+                rulesetVersion: { type: string, example: evx-cad-2.0.0 }
+      responses:
+        '201':
+          description: Documento CAD validado y candidatos generados
+        '409':
+          description: El mismo hash ya fue importado con otra decisión vigente
+        '422':
+          description: DXF, CSV o reglas semánticas inválidas
+  /api/v2/cad-imports/{importId}:
+    get:
+      summary: Obtiene candidatos de componentes y conexiones
+      parameters:
+        - in: path
+          name: importId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Importación, métricas, candidatos y decisiones }
+  /api/v2/cad-candidates/{candidateId}/decision:
+    put:
+      summary: Aprueba, rechaza o corrige un candidato
+      parameters:
+        - in: path
+          name: candidateId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status: { enum: [ACCEPTED, REJECTED, REVIEW] }
+                componentId: { type: [string, 'null'], format: uuid }
+                correctedKind: { enum: [CAGE, TP, TDA, TDX, DB, HARNESS, ESTIMATOR] }
+                note: { type: string, maxLength: 1000 }
+      responses:
+        '200': { description: Decisión auditable registrada }
+  /api/v2/projects/{projectId}/model-versions/from-cad:
+    post:
+      summary: Materializa una versión inmutable del modelo desde la importación
+      parameters:
+        - in: path
+          name: projectId
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [importId, expectedCurrentVersion]
+              properties:
+                importId: { type: string, format: uuid }
+                expectedCurrentVersion: { type: integer, minimum: 0 }
+      responses:
+        '201': { description: Componentes, prensas y conexiones validados en una transacción }
+        '409': { description: La versión vigente cambió durante la revisión }
+        '422': { description: Conexión incompatible, prensa ocupada o DriverBox con más de una entrada }

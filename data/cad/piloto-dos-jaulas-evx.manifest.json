@@ -1,0 +1,357 @@
+{
+  "schemaVersion": "2.0.0",
+  "document": {
+    "id": "dxf-9d71b792-2aca-49d4-b042-399aa45cc42e",
+    "fileName": "piloto-dos-jaulas-evx.dxf",
+    "sha256": "9afccb054804668db67f5196ed49f376a92b1d37b981bbe3b8ea316be77e3d3e",
+    "sourceFormat": "DXF",
+    "units": "M",
+    "dxfVersion": "AC1027",
+    "insunitsCode": 6,
+    "bounds": {
+      "minX": -12.0,
+      "minY": 0.0,
+      "maxX": 90.0,
+      "maxY": 55.5
+    }
+  },
+  "entities": [
+    {
+      "handle": "D8",
+      "type": "INSERT",
+      "layer": "EVX_JAULAS",
+      "blockName": "EVX_JAULA_40X40",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "JAULA",
+        "EVX_ID": "",
+        "MODELO": "",
+        "ID_JAULA": "101",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": ""
+      },
+      "bbox": {
+        "minX": 0.0,
+        "minY": 0.0,
+        "maxX": 40.0,
+        "maxY": 40.0
+      }
+    },
+    {
+      "handle": "E1",
+      "type": "INSERT",
+      "layer": "EVX_JAULAS",
+      "blockName": "EVX_JAULA_40X40",
+      "position": {
+        "x": 50.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "JAULA",
+        "EVX_ID": "",
+        "MODELO": "",
+        "ID_JAULA": "102",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": ""
+      },
+      "bbox": {
+        "minX": 50.0,
+        "minY": 0.0,
+        "maxX": 90.0,
+        "maxY": 40.0
+      }
+    },
+    {
+      "handle": "EA",
+      "type": "INSERT",
+      "layer": "EVX_ARNESES",
+      "blockName": "EVX_ARNES_B_1",
+      "position": {
+        "x": 0.0,
+        "y": 13.3,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "ARNES",
+        "EVX_ID": "",
+        "MODELO": "",
+        "ID_JAULA": "101",
+        "ID_ARNES": "AS-PILOTO-01",
+        "TIPO_ARNES": "B-1",
+        "ETIQUETA_ACTIVO": ""
+      },
+      "bbox": {
+        "minX": 0.0,
+        "minY": 13.3,
+        "maxX": 40.0,
+        "maxY": 15.8
+      }
+    },
+    {
+      "handle": "F3",
+      "type": "INSERT",
+      "layer": "EVX_ARNESES",
+      "blockName": "EVX_ARNES_B_1",
+      "position": {
+        "x": 0.0,
+        "y": 26.7,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "ARNES",
+        "EVX_ID": "",
+        "MODELO": "",
+        "ID_JAULA": "101",
+        "ID_ARNES": "AS-PILOTO-02",
+        "TIPO_ARNES": "B-1",
+        "ETIQUETA_ACTIVO": ""
+      },
+      "bbox": {
+        "minX": 0.0,
+        "minY": 26.7,
+        "maxX": 40.0,
+        "maxY": 29.2
+      }
+    },
+    {
+      "handle": "FC",
+      "type": "INSERT",
+      "layer": "EVX_TP",
+      "blockName": "EVX_TP",
+      "position": {
+        "x": -12.0,
+        "y": 53.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "TP",
+        "EVX_ID": "0205008",
+        "MODELO": "TP 1X80A",
+        "ID_JAULA": "",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": "TP-PILOTO"
+      },
+      "bbox": {
+        "minX": -12.0,
+        "minY": 53.0,
+        "maxX": -8.0,
+        "maxY": 55.5
+      }
+    },
+    {
+      "handle": "105",
+      "type": "INSERT",
+      "layer": "EVX_TDX",
+      "blockName": "EVX_TDX_AX21",
+      "position": {
+        "x": 0.0,
+        "y": 53.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "TDX",
+        "EVX_ID": "0205047",
+        "MODELO": "AX2.1",
+        "ID_JAULA": "",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": "TDX-PILOTO"
+      },
+      "bbox": {
+        "minX": 0.0,
+        "minY": 53.0,
+        "maxX": 3.5,
+        "maxY": 55.0
+      }
+    },
+    {
+      "handle": "10E",
+      "type": "INSERT",
+      "layer": "EVX_TDA",
+      "blockName": "EVX_TDA_JX4",
+      "position": {
+        "x": 16.0,
+        "y": 53.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "TDA",
+        "EVX_ID": "0205013",
+        "MODELO": "JX4",
+        "ID_JAULA": "",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": "TDA-PILOTO"
+      },
+      "bbox": {
+        "minX": 16.0,
+        "minY": 53.0,
+        "maxX": 19.5,
+        "maxY": 55.0
+      }
+    },
+    {
+      "handle": "117",
+      "type": "INSERT",
+      "layer": "EVX_DB",
+      "blockName": "EVX_CAJA_DRIVERS_JX2",
+      "position": {
+        "x": 31.0,
+        "y": 53.0,
+        "z": 0.0
+      },
+      "rotation": 0.0,
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "attributes": {
+        "TIPO_COMPONENTE": "DRIVERBOX",
+        "EVX_ID": "",
+        "MODELO": "8JX2",
+        "ID_JAULA": "",
+        "ID_ARNES": "",
+        "TIPO_ARNES": "",
+        "ETIQUETA_ACTIVO": "DB-PILOTO"
+      },
+      "bbox": {
+        "minX": 31.0,
+        "minY": 53.0,
+        "maxX": 34.5,
+        "maxY": 55.0
+      }
+    },
+    {
+      "handle": "120",
+      "type": "LINE",
+      "layer": "EVX_CON_TP_TDX",
+      "points": [
+        {
+          "x": -12.0,
+          "y": 53.0,
+          "z": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 53.0,
+          "z": 0.0
+        }
+      ],
+      "closed": false,
+      "attributes": {}
+    },
+    {
+      "handle": "121",
+      "type": "LINE",
+      "layer": "EVX_CON_TDX_TDA",
+      "points": [
+        {
+          "x": 0.0,
+          "y": 53.0,
+          "z": 0.0
+        },
+        {
+          "x": 16.0,
+          "y": 53.0,
+          "z": 0.0
+        }
+      ],
+      "closed": false,
+      "attributes": {}
+    },
+    {
+      "handle": "122",
+      "type": "LINE",
+      "layer": "EVX_CON_TDX_DB",
+      "points": [
+        {
+          "x": 0.0,
+          "y": 53.0,
+          "z": 0.0
+        },
+        {
+          "x": 31.0,
+          "y": 53.0,
+          "z": 0.0
+        }
+      ],
+      "closed": false,
+      "attributes": {}
+    },
+    {
+      "handle": "123",
+      "type": "LINE",
+      "layer": "EVX_CON_DB_AS",
+      "points": [
+        {
+          "x": 31.0,
+          "y": 53.0,
+          "z": 0.0
+        },
+        {
+          "x": 0.0,
+          "y": 26.7,
+          "z": 0.0
+        }
+      ],
+      "closed": false,
+      "attributes": {}
+    }
+  ],
+  "importSummary": {
+    "components": 8,
+    "connections": 4,
+    "discardedRows": 0
+  }
+}

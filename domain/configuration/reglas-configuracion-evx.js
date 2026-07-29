@@ -4,7 +4,7 @@
  * de prensas. Las coordenadas usan centímetros y origen (0,0) abajo a la izquierda.
  */
 window.EVOLUX_CONFIGURATION_RULES = Object.freeze({
-  schemaVersion: "1.5.0",
+  schemaVersion: "2.0.0",
   coordinateSystem: {unit:"cm",origin:"BOTTOM_LEFT",x:"RIGHT",y:"UP"},
   evxHighlightedItems: {
     "0403191":"WISKA BRACECONDUIT BCA-S-23-BG",
@@ -19,12 +19,12 @@ window.EVOLUX_CONFIGURATION_RULES = Object.freeze({
     "0403220":"FLEXA RACOR DN17 M20X1 NEGRO"
   },
   pressTypes: {
-    NW36:       {label:"NW36 WISKA + TUERCA M40",visualDiameterCm:5.6,color:"#1d4ed8",size:"LARGE",sourceDiameterMm:56,evxIds:["0403192","0403193"]},
-    NW23:       {label:"NW23 WISKA + TUERCA M25",visualDiameterCm:4.3,color:"#0f766e",size:"LARGE",sourceDiameterMm:43,evxIds:["0403191","0403161"]},
-    NW17:       {label:"NW17 FLEXA",visualDiameterCm:3.3,color:"#60a5fa",size:"SMALL",sourceDiameterMm:33,evxIds:["0403220","0403110"]},
-    NW12:       {label:"NW12 WISKA + TUERCA M20",visualDiameterCm:3.3,color:"#7c3aed",size:"SMALL",sourceDiameterMm:33,evxIds:["0403187","0403110"]},
+    NW36:       {label:"NW36 WISKA + TUERCA M40",visualDiameterCm:5.6,color:"#1d4ed8",size:"LARGE",sourceDiameterMm:56,connectionEligible:true,evxIds:["0403192","0403193"]},
+    NW23:       {label:"NW23 WISKA + TUERCA M25",visualDiameterCm:4.3,color:"#0f766e",size:"LARGE",sourceDiameterMm:43,connectionEligible:true,evxIds:["0403191","0403161"]},
+    NW17:       {label:"NW17 FLEXA",visualDiameterCm:3.3,color:"#60a5fa",size:"SMALL",sourceDiameterMm:33,connectionEligible:true,evxIds:["0403220","0403110"]},
+    NW12:       {label:"NW12 WISKA + TUERCA M20",visualDiameterCm:3.3,color:"#7c3aed",size:"SMALL",sourceDiameterMm:33,connectionEligible:true,evxIds:["0403187","0403110"]},
     M12:        {label:"SPRINTGLAND M12",visualDiameterCm:2.5,color:"#64748b",size:"SMALL",sourceDiameterMm:25,evxIds:["0403106","0403108"]},
-    TRISHOT_M20:{label:"TRISHOT M20",visualDiameterCm:3.3,color:"#f59e0b",size:"SMALL",sourceDiameterMm:33,evxIds:["0403217","0403110"]},
+    TRISHOT_M20:{label:"TRISHOT M20 · BARRA DE TIERRA",visualDiameterCm:3.3,color:"#f59e0b",size:"SMALL",sourceDiameterMm:33,connectionEligible:false,role:"GROUND_ONLY",evxIds:["0403217","0403110"]},
     DRAINPLUG:  {label:"DRAINPLUG",visualDiameterCm:3.3,color:"#111827",size:"FIXED",sourceDiameterMm:33}
   },
   enclosures: {
@@ -90,6 +90,27 @@ window.EVOLUX_CONFIGURATION_RULES = Object.freeze({
     "0205049":{type:"AX4",variant:"DUAL_POWER",glyph:"⇉",outline:"#4f46e5",meaning:"PASO CON DOS SALIDAS DE POTENCIA"},
     "0205050":{type:"AX5",variant:"BREAKER_PASS",glyph:"⇥",outline:"#be123c",meaning:"BREAKER MODULAR Y PASO"},
     "TDX_AX21_FINAL":{type:"AX2.1 FINAL",variant:"FINAL_PASS",glyph:"↣",outline:"#0f172a",meaning:"TERMINAL NW36 + NW17"}
+  },
+  harnessCatalog: [
+    {id:"A-1",cage:"30x30",lamps:[{color:"ROJO",positionM:8},{color:"NEGRO",positionM:22}]},
+    {id:"A-2",cage:"30x30",lamps:[{color:"NEGRO",positionM:15}]},
+    {id:"B-1",cage:"40x40",lamps:[{color:"AMARILLO",positionM:12},{color:"NEGRO",positionM:28}]},
+    {id:"B-2",cage:"40x40",lamps:[{color:"NEGRO",positionM:20}]},
+    {id:"B-3",cage:"40x40",lamps:[{color:"AMARILLO",positionM:10},{color:"ROJO",positionM:20},{color:"NEGRO",positionM:30}]},
+    {id:"B-4",cage:"40x40",lamps:[{color:"ROJO",positionM:13},{color:"NEGRO",positionM:27}]},
+    {id:"C-1",cage:"50x50",lamps:[{color:"AZUL",positionM:12.5},{color:"AMARILLO",positionM:25},{color:"ROJO",positionM:37.5}]},
+    {id:"C-2",cage:"50x50",lamps:[{color:"AMARILLO",positionM:16.5},{color:"ROJO",positionM:33.5}]}
+  ],
+  connectionRules: [
+    {families:["TP","TDX"],relation:"ALIMENTACION",presses:["NW36","NW23"]},
+    {families:["TDX","TDX"],relation:"PASO",presses:["NW36","NW23"]},
+    {families:["TDX","TDA"],relation:"DERIVACION",presses:["NW36","NW17"]},
+    {families:["TDX","DB"],relation:"DRIVERBOX",presses:["NW17"],limits:{DB:1}},
+    {families:["TDX","ESTIMATOR"],relation:"ESTIMADOR",presses:["NW12"]}
+  ],
+  defaultPresses: {
+    TP:["NW36","NW36"], TDA:["NW36","NW36"], DB:["NW17"], ESTIMATOR:["NW12"],
+    TDX:{"0205047":["NW36","NW36"],"0205052":["NW36","NW17","NW17","NW12"],DEFAULT:["NW36","NW36","NW17"]}
   },
   colors:{boards:"#2563eb",boardExtras:"#eab308",driverBoxes:"#b87333"},
   unresolved:[

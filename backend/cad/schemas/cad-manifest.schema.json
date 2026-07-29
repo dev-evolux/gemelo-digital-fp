@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evolux.cl/schemas/cad-manifest-2.0.0.json",
+  "title": "Manifiesto CAD normalizado EVOLUX",
+  "type": "object",
+  "required": ["schemaVersion", "document", "entities"],
+  "properties": {
+    "schemaVersion": { "enum": ["1.0.0", "2.0.0"] },
+    "document": {
+      "type": "object",
+      "required": ["id", "fileName", "units"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "fileName": { "type": "string", "pattern": "\\.(dwg|dxf|csv)$" },
+        "sha256": { "type": "string" },
+        "units": { "enum": ["MM", "CM", "M"] },
+        "bounds": { "$ref": "#/$defs/bounds" }
+      },
+      "additionalProperties": true
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["handle", "type", "layer"],
+        "properties": {
+          "handle": { "type": "string", "minLength": 1 },
+          "externalId": { "type": "string" },
+          "type": { "type": "string" },
+          "layer": { "type": "string" },
+          "blockName": { "type": "string" },
+          "text": { "type": "string" },
+          "position": { "$ref": "#/$defs/point" },
+          "bbox": { "$ref": "#/$defs/bounds" },
+          "rotation": { "type": "number" },
+          "points": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/point" } },
+          "attributes": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "properties": { "x": { "type": "number" }, "y": { "type": "number" }, "z": { "type": "number" } }
+    },
+    "bounds": {
+      "type": "object",
+      "required": ["minX", "minY", "maxX", "maxY"],
+      "properties": {
+        "minX": { "type": "number" }, "minY": { "type": "number" },
+        "maxX": { "type": "number" }, "maxY": { "type": "number" }
+      }
+    }
+  }
+}

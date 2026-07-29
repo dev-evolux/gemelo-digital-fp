@@ -7,6 +7,8 @@ coverage/
 .env.*
 !.env.example
 *.log
+.DS_Store
+tmp/
 
 # Documentos fuente y exportaciones locales: se registran por URI/hash en backend.
 sources/

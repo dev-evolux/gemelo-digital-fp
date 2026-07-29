@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "document": {
+    "id": "demostracion-stokes-001",
+    "fileName": "PLANO_DEMOSTRACION_VIRTUAL.dwg",
+    "sha256": "DEMOSTRACION-NO-USAR-COMO-HUELLA-PRODUCTIVA",
+    "units": "M",
+    "bounds": { "minX": 0, "minY": 0, "maxX": 160, "maxY": 90 },
+    "esDemostracion": true
+  },
+  "entities": [
+    { "handle": "10A", "type": "INSERT", "layer": "EVX_JAULAS", "blockName": "EVX_JAULA", "position": { "x": 25, "y": 65 }, "attributes": { "TIPO_COMPONENTE": "JAULA", "ID_JAULA": "JAULA 101" } },
+    { "handle": "10B", "type": "INSERT", "layer": "EVX_JAULAS", "blockName": "EVX_JAULA", "position": { "x": 65, "y": 65 }, "attributes": { "TIPO_COMPONENTE": "JAULA", "ID_JAULA": "JAULA 103" } },
+    { "handle": "201", "type": "INSERT", "layer": "EVX_TP", "blockName": "EVX_TP", "position": { "x": 8, "y": 82 }, "attributes": { "TIPO_COMPONENTE": "TP", "EVX_ID": "0205008", "ETIQUETA_ACTIVO": "TP-01" } },
+    { "handle": "202", "type": "INSERT", "layer": "EVX_TDA", "blockName": "EVX_TDA_JX4", "position": { "x": 36, "y": 78 }, "attributes": { "TIPO_COMPONENTE": "TDA", "EVX_ID": "0205013", "MODELO": "JX4", "NUMERO_SERIE": "TDA-DEMO-01" } },
+    { "handle": "203", "type": "INSERT", "layer": "EVX_TDX", "blockName": "EVX_TDX_AX21", "position": { "x": 20, "y": 74 }, "attributes": { "TIPO_COMPONENTE": "TDX", "EVX_ID": "0205047", "MODELO": "AX2.1" } },
+    { "handle": "204", "type": "INSERT", "layer": "EVX_CAJAS_DRIVERS", "blockName": "EVX_CAJA_DRIVERS_JX2", "position": { "x": 52, "y": 60 }, "attributes": { "TIPO_COMPONENTE": "DB", "MODELO": "JX2", "NUMERO_SERIE": "DB0121" } },
+    { "handle": "999", "type": "TEXT", "layer": "NOTAS", "position": { "x": 120, "y": 5 }, "text": "NOTA GENERAL DE CONSTRUCCIÓN" }
+  ]
+}

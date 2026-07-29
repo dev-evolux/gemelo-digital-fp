@@ -9,6 +9,7 @@ prototype/                         Interfaz HTML/SVG actualmente operativa
 domain/configuration/              Reglas técnicas EVX versionadas
 data/digital-twins/                Instantáneas canónicas y transporte file://
 backend/                           Frontera propuesta para API y persistencia
+backend/cad/                       Contrato API, esquema y migración CAD
 docs/                              Arquitectura y trazabilidad del piloto
 scripts/                           Validaciones de integridad del repositorio
 ```
@@ -30,3 +31,11 @@ La validación comprueba sintaxis JavaScript, JSON canónico, paridad entre JSON
 ## SIGUIENTE FRONTERA DE BACKEND
 
 La propuesta técnica completa está en [`docs/arquitectura-backend.md`](docs/arquitectura-backend.md). El primer incremento debe implementar centros y requerimientos versionados antes de migrar activos, relaciones y layouts. La decisión pendiente es si este repositorio desplegará un servicio autónomo o si sus módulos se integrarán al proyecto Next.js/Prisma de `evolux-system-master`; el contrato de datos debe mantenerse igual en ambas alternativas.
+
+## RECONOCIMIENTO CAD V2
+
+La especificación del importador asistido está en [`docs/reconocimiento-cad-v2.md`](docs/reconocimiento-cad-v2.md). La interfaz recibe exclusivamente el CSV estructurado exportado desde AutoCAD o componentes dibujados manualmente en la web. El contrato de persistencia versionada, el esquema PostgreSQL de referencia y el JSON Schema del manifiesto viven en `backend/cad/`.
+
+El piloto de menor complejidad está descrito en [`docs/piloto-autocad-csv.md`](docs/piloto-autocad-csv.md). Incluye un exportador AutoLISP que no modifica el dibujo, plantilla CSV, ejemplo y carga directa desde la interfaz del plano.
+
+La guía de trabajo paso a paso -comandos, bloques, capas, conexiones, exportación, importación y diagnóstico- está disponible como [`PDF operativo`](output/pdf/guia-operativa-autocad-evx.pdf) y como [`fuente Markdown`](docs/guia-operativa-autocad-evx.md).
