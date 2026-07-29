@@ -501,8 +501,8 @@
   @media(max-width:1100px){.layout-components-overlay{width:min(470px,calc(50vw - 34px))}.layout-graph-overlay{width:min(620px,calc(50vw - 34px))}.manufacture-toggle.header-toggle{flex-basis:145px;font-size:8px!important}}
   @media(max-width:780px){.layout-components-overlay,.layout-graph-overlay{left:38px;right:38px;width:auto}.layout-graph-overlay{top:104px}.manufacture-toggle.header-toggle{flex-basis:132px}}
   /* Flujo principal condensado: modelo -> requerimiento -> instalación. */
-  .project-flow-primary{display:grid;grid-template-columns:auto minmax(150px,.72fr) minmax(250px,1.18fr) minmax(210px,1fr);gap:10px;width:100%;overflow:visible}
-  .project-flow-primary.without-center{grid-template-columns:minmax(150px,.72fr) minmax(250px,1.18fr) minmax(210px,1fr)}
+  .project-flow-primary{display:grid;grid-template-columns:auto repeat(2,minmax(240px,1fr));gap:10px;width:100%;overflow:visible}
+  .project-flow-primary.without-center{grid-template-columns:repeat(2,minmax(240px,1fr))}
   .project-flow-primary .workflow-center-identity{min-width:180px}
   .project-flow-primary .project-section-btn{width:100%;min-height:42px;margin:0;font-size:11px;white-space:normal}
   .project-flow-primary .project-section-btn.request-action{border:2px solid #dc2626;background:#fff8dc;color:#713f12;font-size:12.5px;letter-spacing:.15px}
@@ -516,7 +516,8 @@
   .request-shell{display:grid;gap:15px}.request-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 20px;border-radius:12px;background:#171717;color:#fff}.request-hero h2{margin:0;color:#fff}.request-hero-tools{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.request-state{padding:7px 10px;border:1px solid #facc15;border-radius:999px;background:#422006;color:#fde68a;font-size:10px;font-weight:950;white-space:nowrap}.request-success-message{display:none;align-items:center;justify-content:center;min-height:94px;padding:20px 28px;border:3px solid #16a34a;border-radius:12px;background:#dcfce7;color:#14532d;text-align:center;font-size:clamp(18px,2.2vw,30px);font-weight:950;line-height:1.15;letter-spacing:.25px;box-shadow:0 7px 0 #15803d}.request-success-message.visible{display:flex}.request-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:15px}.request-panel{margin:0!important}.request-panel-evolux{border:3px solid #eab308!important;background:linear-gradient(180deg,#fffdf2 0,#fff 180px);box-shadow:0 9px 28px rgba(161,98,7,.18)}.request-panel-evolux legend{padding:7px 12px;border-radius:999px;background:#facc15;color:#422006;font-size:14px}.request-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}.request-kpis>div{padding:10px;border:1px solid #dbe3ef;border-radius:9px;background:#f8fafc;color:#475569;font-size:9px;font-weight:900}.request-kpis b{display:block;margin-top:4px;color:#111827;font-size:18px}.request-general-note{margin-bottom:12px;padding:10px 12px;border:1px solid #fde68a;border-left:5px solid #eab308;border-radius:8px;background:#fffbeb;color:#713f12;font-size:11px;white-space:pre-wrap}.request-table{border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #cbd5e1;border-radius:9px}.request-table th{border-top:0;color:#fff}.request-table th:nth-child(1){background:#1e293b}.request-table th:nth-child(2){background:#334155}.request-table th:nth-child(3){background:#0f766e}.request-table th:nth-child(4){background:#1d4ed8}.request-table th:nth-child(5){background:#a16207}.request-table td{border-left:0;border-top:0;vertical-align:top}.request-table .family-cell{width:112px;border-right:3px solid #fff;color:#fff;font-size:10px;font-weight:950;letter-spacing:.4px;text-align:center;vertical-align:middle}.request-table .family-TP,.request-table .family-TABLEROS{background:#1f2937}.request-table .family-TDA{background:#15803d}.request-table .family-TDX{background:#1d4ed8}.request-table .family-DRIVERBOX{background:#9a3412}.request-table .family-ARNES{background:#6d28d9}.request-table .family-LAMPARA,.request-table .family-LAMPARAS{background:#ca8a04}.request-table .family-EXTRA-TABLERO,.request-table .family-EXTRAS-TABLEROS{background:#b45309}.request-table .family-PRENSAS-Y-ACCESORIOS{background:#475569}.request-table .id-column{background:#f8fafc;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:900}.request-table .description-column{background:#f0fdfa;font-weight:800}.request-table .config-column{background:#eff6ff}.request-table .quantity-column{background:#fffbeb;text-align:center;font-size:14px}.request-empty{padding:22px;border:1px dashed #cbd5e1;border-radius:9px;text-align:center;color:#64748b;font-weight:800}.request-confirm{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:66px;border:2px solid #18181b!important;background:#facc15!important;color:#171717!important;font-size:14px!important;font-weight:950!important;letter-spacing:.35px;box-shadow:0 5px 0 #a16207}.request-confirm:hover{transform:translateY(1px);box-shadow:0 4px 0 #a16207}.request-pdf-download{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:2px solid #eab308!important;background:#fffdf2!important;color:#713f12!important;font-size:11px!important;font-weight:950!important;letter-spacing:.25px}.request-pdf-download::before{content:'PDF';display:inline-grid;place-items:center;width:31px;height:23px;border-radius:5px;background:#b91c1c;color:#fff;font-size:8px;font-weight:950}.request-pdf-download:hover{background:#fef3c7!important}.request-pdf-download.bottom{width:100%;min-height:54px}.request-pdf-download[hidden]{display:none!important}.request-version-note{margin-top:0;text-align:center;color:#64748b;font-size:10px;font-weight:800}
   .request-table .family-tp,.request-table .family-tableros{background:#1f2937}.request-table .family-tda{background:#15803d}.request-table .family-tdx{background:#1d4ed8}.request-table .family-driverbox{background:#9a3412}.request-table .family-arnes{background:#6d28d9}.request-table .family-lampara,.request-table .family-lamparas{background:#ca8a04}.request-table .family-extra-tablero,.request-table .family-extras-tableros{background:#b45309}.request-table .family-prensas-y-accesorios{background:#475569}
   .component-general-note{margin:12px 0 4px;padding:11px;border:2px solid #facc15;border-radius:10px;background:#fff8dc}.component-general-note label{color:#713f12;font-size:10px}.component-general-note textarea{min-height:74px;resize:vertical;background:#fff}.project-section-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}.project-section-status{display:block;font-size:8px;font-weight:950;letter-spacing:.45px;opacity:.82}.center-status-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.center-status-chip{display:inline-flex;padding:4px 7px;border:1px solid #cbd5e1;border-radius:999px;font-size:9px;font-weight:900!important}.center-status-chip.sent{border-color:#86efac!important;background:#f0fdf4!important;color:#166534}.center-status-chip.modified{border-color:#facc15!important;background:#fffbeb!important;color:#854d0e}.center-status-chip.pending{border-color:#fdba74!important;background:#fff7ed!important;color:#9a3412}.center-status-chip.complete{border-color:#93c5fd!important;background:#eff6ff!important;color:#1e40af}.equipment-serial-na{display:flex;align-items:center;min-height:36px;padding:7px 9px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:#64748b;font-size:10px;font-weight:900}.industrial-kit-meta{grid-column:1/-1;padding:7px 9px;border:1px solid #c4b5fd;border-radius:7px;background:#f5f3ff;color:#5b21b6;font-size:9px;font-weight:900}
-  @media(max-width:1050px){.project-flow-primary{grid-template-columns:auto repeat(3,minmax(155px,1fr))}.workflow-topnav .workflow-home{display:none}.request-grid{grid-template-columns:1fr}.request-kpis{grid-template-columns:repeat(2,1fr)}}
+  .drawer-requirement-action{position:sticky;z-index:5;top:-10px;margin:-10px -10px 10px;padding:10px;border-bottom:1px solid #fecaca;background:#fff}.drawer-requirement-action .btn{width:100%;min-height:48px;border:2px solid #dc2626;background:#fff8dc;color:#713f12;font-size:11px;font-weight:950}.drawer-requirement-action small{display:block;margin-top:5px;color:#7f1d1d;font-size:8.5px;font-weight:850;text-align:center}.serial-drawer-progress{position:sticky;z-index:5;top:-10px;display:grid;grid-template-columns:1fr auto;gap:9px;align-items:center;margin:-10px -10px 10px;padding:11px 12px;border-bottom:1px solid #93c5fd;background:#eff6ff}.serial-drawer-progress strong{display:block;color:#172554;font-size:11px}.serial-drawer-progress span{display:block;margin-top:2px;color:#475569;font-size:8.5px;font-weight:800}.serial-drawer-progress b{min-width:62px;padding:8px;border-radius:8px;background:#1e3a8a;color:#fff;font-size:13px;text-align:center}.serial-model-group{margin-bottom:8px;border:1px solid #cbd5e1;border-left:6px solid #2563eb;border-radius:8px;background:#fff;overflow:hidden}.serial-model-group[data-family="TP"]{border-left-color:#111827}.serial-model-group[data-family="TDA"]{border-left-color:#16a34a}.serial-model-group[data-family="TDX"]{border-left-color:#2563eb}.serial-model-group[data-family="DB"]{border-left-color:#b87333}.serial-model-group[data-family="HARNESS"]{border-left-color:#7c3aed}.serial-model-group[data-family="LAMPS"]{border-left-color:#eab308}.serial-model-group>summary{padding:10px;background:#f8fafc;color:#1f2937;font-size:10px;font-weight:950;cursor:pointer}.serial-component-card{border-top:1px solid #e2e8f0}.serial-component-card>summary{display:flex;align-items:center;gap:7px;padding:9px 10px;list-style:none;cursor:pointer}.serial-component-card>summary::-webkit-details-marker{display:none}.serial-component-card>summary::before{content:'›';font-size:18px;transition:transform .15s}.serial-component-card[open]>summary::before{transform:rotate(90deg)}.serial-card-heading{min-width:0;flex:1}.serial-card-heading b,.serial-card-heading span{display:block}.serial-card-heading b{overflow:hidden;color:#172554;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.serial-card-heading span{margin-top:3px;color:#64748b;font-size:8px;font-weight:800}.serial-completion{flex:0 0 auto;padding:3px 6px;border:1px solid #fdba74;border-radius:999px;background:#fff7ed;color:#9a3412;font-size:8px;font-weight:950}.serial-completion.complete{border-color:#86efac;background:#f0fdf4;color:#166534}.serial-component-body{padding:0 10px 10px}.serial-component-body .equipment-card,.serial-component-body .harness-card{margin:0;padding:9px;box-shadow:none}.serial-component-body .equipment-head{grid-template-columns:1fr}.serial-component-body .equipment-head.required-db{grid-template-columns:1fr}.serial-component-body .driver-serial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.serial-harness-unit-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.serial-harness-unit-grid .wide{grid-column:1/-1}.serial-harness-unit-grid label{display:block;margin-bottom:3px;color:#475569;font-size:8px;font-weight:900}.serial-harness-unit-grid input,.serial-harness-unit-grid select{width:100%;min-height:34px;padding:7px;font-size:10px}.serial-node-focus{animation:serialFocusPulse 1.1s ease-out}@keyframes serialFocusPulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,0)}35%{box-shadow:0 0 0 6px rgba(37,99,235,.28)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+  @media(max-width:1050px){.project-flow-primary{grid-template-columns:auto repeat(2,minmax(190px,1fr))}.workflow-topnav .workflow-home{display:none}.request-grid{grid-template-columns:1fr}.request-kpis{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:720px){.project-flow-primary{display:flex;overflow-x:auto}.project-flow-primary>*{flex:0 0 185px}.request-hero{align-items:flex-start;flex-direction:column}.request-kpis{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -755,7 +756,7 @@
         </div>
         <aside id="layoutComponentsPanel" class="layout-components-overlay is-collapsed" aria-hidden="true" aria-label="Inventario de componentes">
           <div class="layout-components-head">
-            <strong>COMPONENTES DEL MODELO</strong>
+            <strong id="layoutComponentsTitle">COMPONENTES DEL MODELO</strong>
             <button type="button" class="btn" onclick="setLayoutComponentsOpen(false)" aria-label="Colapsar componentes">×</button>
           </div>
           <div id="layoutComponentsBody" class="layout-components-body"></div>
@@ -1005,6 +1006,7 @@ const cageNames = {};
 let activeDigitalTwin = null;
 let activeCenterKey = null, requirementReadOnly = false, workingRequirementVersionId = null;
 let activeWorkflow = null;
+let layoutWorkspaceMode = 'model';
 let layoutComponents = [], layoutComponentSeq = 0;
 const manufacturingRequests = {};
 const trayOpenGroups = new Set();
@@ -1021,11 +1023,10 @@ const modelViewMemory = {
   2:{initialized:false,pageY:0,details:{},scrollRegions:{}},
   6:{initialized:false,pageY:0,details:{},scrollRegions:{},layoutView:'global',activeCageIndex:0,selId:null,mode:'select',pendConn:null,graphOpen:false,componentsOpen:false}
 };
-const projectSectionMemory = {model:6,request:12,serialization:4};
+const projectSectionMemory = {model:6,serialization:6};
 const PROJECT_SECTIONS = [
-  {id:'model',label:'MODELO',workflow:'requirement',steps:[{step:6,label:'LAYOUT Y COMPONENTES'},{step:3,label:'RESUMEN'}]},
-  {id:'request',label:'GENERAR REQUERIMIENTO A EVOLUX',workflow:'request',steps:[{step:12,label:'SÍNTESIS Y ENVÍO'}]},
-  {id:'serialization',label:'INSTALACIÓN Y SERIALIZACIÓN',workflow:'installation',steps:[{step:4,label:'TABLEROS'},{step:10,label:'DRIVERBOX'},{step:5,label:'LÁMPARAS Y ARNESES'},{step:11,label:'DRIVERS Y LÁMPARAS'},{step:7,label:'RESUMEN DEL PROYECTO'}]}
+  {id:'model',label:'LAYOUT Y COMPONENTES',workflow:'requirement',steps:[{step:6,label:'LAYOUT Y COMPONENTES'}]},
+  {id:'serialization',label:'INSTALACIÓN Y SERIALIZACIÓN',workflow:'installation',steps:[{step:6,label:'LAYOUT Y SERIALES'}]}
 ];
 
 /* ============ NAVEGACIÓN ============ */
@@ -1078,10 +1079,15 @@ function toggleLayoutFullscreen(){
 }
 function projectSectionForStep(step){return PROJECT_SECTIONS.find(section=>section.steps.some(item=>item.step===step))||null;}
 function projectSectionByWorkflow(flow=activeWorkflow){return PROJECT_SECTIONS.find(section=>section.workflow===flow)||null;}
-function activeProjectSection(step=currentVisibleStep()){return projectSectionForStep(step)||projectSectionByWorkflow()||PROJECT_SECTIONS[0];}
-function openProjectSection(sectionId){const section=PROJECT_SECTIONS.find(item=>item.id===sectionId);if(!section)return;go(projectSectionMemory[section.id]||section.steps[0].step);}
+function activeProjectSection(step=currentVisibleStep()){return projectSectionByWorkflow()||projectSectionForStep(step)||PROJECT_SECTIONS[0];}
+function openProjectSection(sectionId){
+  const section=PROJECT_SECTIONS.find(item=>item.id===sectionId);if(!section)return;
+  activeWorkflow=section.workflow;layoutWorkspaceMode=section.id==='serialization'?'installation':'model';setRequirementReadOnly(section.id==='model'&&!!activeCenterKey);
+  go(6);
+  if(section.id==='serialization')setLayoutComponentsOpen(true);else syncLayoutComponentsOverlay();
+}
 function projectFlowMarkup(step,{center=false}={}){
-  const activeSection=activeProjectSection(step),centerInfo=centerCatalogEntry(),sectionButtons=PROJECT_SECTIONS.map(section=>{const isRequest=section.id==='request',label=isRequest?requirementActionLabel():section.label,status=isRequest?`<span class="project-section-status">${htmlEsc(requestStateLabelForKey(requestSubmissionKey()))}</span>`:'';return`<button class="btn project-section-btn ${isRequest?'request-action':''} ${section.id===activeSection.id?'active':''}" onclick="openProjectSection('${section.id}')"><span>${htmlEsc(label)}</span>${status}</button>`;}).join(''),stepButtons=activeSection.steps.length>1?activeSection.steps.map(item=>`<button class="btn workflow-step ${item.step===step?'active':''}" onclick="go(${item.step})">${htmlEsc(item.label)}</button>`).join(''):'';
+  const activeSection=activeProjectSection(step),centerInfo=centerCatalogEntry(),sectionButtons=PROJECT_SECTIONS.map(section=>`<button class="btn project-section-btn ${section.id===activeSection.id?'active':''}" onclick="openProjectSection('${section.id}')"><span>${htmlEsc(section.label)}</span></button>`).join(''),stepButtons='';
   const identity=center?`<button type="button" class="workflow-center-identity" onclick="showSelectedCenterHub()" title="IR AL MODELO DEL CENTRO"><strong>${htmlEsc(centerInfo?.name||document.getElementById('f_centro')?.value||'CENTRO')}</strong>${htmlEsc(centerInfo?.client||document.getElementById('f_cliente')?.value||'')} · PROYECTO</button>`:'';
   return `<div class="project-flow-primary ${center?'with-center':'without-center'}">${identity}${sectionButtons}</div>${stepButtons?`<div class="project-flow-steps">${stepButtons}</div>`:''}`;
 }
@@ -1108,7 +1114,12 @@ function go(n){
   if(n===0&&activeCenterKey)n=6;
   const previousStep=currentVisibleStep();captureModelViewMemory(previousStep);
   if(n!==6) setLayoutFullscreen(false);
-  const section=projectSectionForStep(n);if(section){projectSectionMemory[section.id]=n;activeWorkflow=section.workflow;}else if(activeCenterKey&&n===0)activeWorkflow='center';
+  const section=projectSectionForStep(n);
+  if(n===6){
+    if(activeWorkflow!=='installation')activeWorkflow='requirement';
+    layoutWorkspaceMode=activeWorkflow==='installation'?'installation':'model';
+    projectSectionMemory[layoutWorkspaceMode==='installation'?'serialization':'model']=6;
+  }else if(section){projectSectionMemory[section.id]=n;activeWorkflow=section.workflow;}else if(activeCenterKey&&n===0)activeWorkflow='center';
   const titles = {0:'Centros',1:'Datos del Centro', 2:'Componentes', 3:'Resumen de componentes', 4:'Tableros', 5:'Lámparas y arneses', 6:'Layout del centro', 7:'Resumen del proyecto',8:'Vinculación de fabricación',9:'Vinculación de datos de análisis',10:'DriverBox',11:'Drivers y lámparas',12:'Requerimiento a Evolux'};
   [0,1,2,3,4,5,6,7,8,9,10,11,12].forEach(i=>{
     document.getElementById('p'+i).classList.toggle('hidden', i!==n);
@@ -1118,7 +1129,7 @@ function go(n){
   document.getElementById('centersNav')?.classList.toggle('active',n===0);
   document.body.classList.toggle('centers-open',n===0);
   document.body.classList.toggle('layout-page-open',n===6);
-  document.getElementById('pageTitle').textContent = titles[n] || 'Centro digital';
+  document.getElementById('pageTitle').textContent = n===6&&layoutWorkspaceMode==='installation'?'Instalación y serialización':titles[n] || 'Centro digital';
   applyModelViewState(n);
   if(n===0) renderCenters();
   if(n===2){renderTabs();renderComponentManufacturingList();}
@@ -1171,23 +1182,24 @@ function renderSelectedCenterDetail(){
   }catch(error){console.error('No fue posible renderizar la ficha del centro',error);host.innerHTML=`<section class="center-detail"><div class="press-alert bad">NO FUE POSIBLE CARGAR LA FICHA DEL CENTRO · ${htmlEsc(error?.message||'ERROR DESCONOCIDO')}</div><button class="btn" onclick="returnToCenterCatalog()">VOLVER A CENTROS</button></section>`;}
 }
 function selectCenter(key){
-  activeCenterKey=key;activeWorkflow='requirement';workingRequirementVersionId=null;document.body.classList.add('center-context-open');
+  const installation=centerInstallationStatusForKey(key),openInstallation=!!requestSubmissionRecordForKey(key)&&!installation.complete;activeCenterKey=key;activeWorkflow=openInstallation?'installation':'requirement';layoutWorkspaceMode=openInstallation?'installation':'model';workingRequirementVersionId=null;document.body.classList.add('center-context-open');
   if(key==='delta-pilot')loadDeltaPilot({step:6,readOnly:true});
   else loadDigitalTwin(key,{step:6,readOnly:true});
-  const installation=centerInstallationStatusForKey(key),defaultStep=requestSubmissionRecordForKey(key)&&!installation.complete?4:6;
-  setRequirementReadOnly(true);if(defaultStep!==6)go(defaultStep);renderWorkflowTopnav(defaultStep);
+  setRequirementReadOnly(!openInstallation);if(openInstallation)setLayoutComponentsOpen(true);renderWorkflowTopnav(6);
 }
-function showSelectedCenterHub(){activeWorkflow='requirement';setRequirementReadOnly(true);go(6);}
+function showSelectedCenterHub(){activeWorkflow='requirement';layoutWorkspaceMode='model';setRequirementReadOnly(true);go(6);}
 function returnToCenterCatalog(){activeCenterKey=null;activeWorkflow=null;workingRequirementVersionId=null;document.body.classList.remove('center-context-open');setRequirementReadOnly(false);go(0);}
 function openCenterWorkflow(flow){
   if(!activeCenterKey)return toast('Selecciona un centro primero');
   activeWorkflow=flow;
   if(flow==='requirement'){
+    layoutWorkspaceMode='model';
     if(centerHasRequirement())beginRequirementModification();else setRequirementReadOnly(false);
     go(6);return;
   }
   if(flow==='request'){setRequirementReadOnly(false);go(12);return;}
-  setRequirementReadOnly(false);go({installation:4,manufacturing:8,analysis:9}[flow]||0);
+  if(flow==='installation'){layoutWorkspaceMode='installation';setRequirementReadOnly(false);go(6);setLayoutComponentsOpen(true);return;}
+  setRequirementReadOnly(false);go({manufacturing:8,analysis:9}[flow]||0);
 }
 function renderManufacturingPrototype(){
   const host=document.getElementById('manufacturingCatalog');if(!host)return;
@@ -1691,7 +1703,7 @@ function ensureBackupDriverSerials(group){group.serials=Array.isArray(group.seri
 function addBk(){ bks.push({potencia:600, qty:1,serials:['']}); renderDbs(); }
 function delBk(i){ bks.splice(i,1); renderDbs(); }
 function setBk(i,k,v){ bks[i][k]=v;if(k==='qty')ensureBackupDriverSerials(bks[i]);renderDbs(); }
-function setBackupDriverSerial(groupIndex,unitIndex,value){const group=bks[groupIndex];if(!group)return;ensureBackupDriverSerials(group)[unitIndex]=value;renderEquipmentValidation();}
+function setBackupDriverSerial(groupIndex,unitIndex,value){const group=bks[groupIndex];if(!group)return;ensureBackupDriverSerials(group)[unitIndex]=value;renderEquipmentValidation();updateSerialDrawerProgress();}
 function dbTipo(d){ return `${d.slots}${d.modelo}`; }
 
 function renderDbs(){
@@ -1815,8 +1827,14 @@ function currentInstallationSerialProgress(){
   bks.forEach(group=>ensureBackupDriverSerials(group).forEach(serial=>{total++;if(String(serial||'').trim())done++;}));
   reusedEquipment.forEach(item=>{total++;if(String(item.serial||'').trim())done++;if(item.kind==='DB')item.drivers.forEach(serial=>{total++;if(String(serial||'').trim())done++;});});
   harnessConfigs.forEach(cfg=>cfg.units.forEach(unit=>{total++;if(String(unit.serial||'').trim())done++;unit.lamps.forEach(lamp=>{total++;if(String(lamp.serial||'').trim())done++;});}));
+  layoutComponents.filter(component=>component.kind==='HARNESS').forEach(component=>{const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model)),quantity=Math.max(1,+component.quantity||1);for(let unit=0;unit<quantity;unit++){const state=ensureLayoutHarnessSerialState(component,unit);total++;if(state.serial.trim())done++;state.lamps.slice(0,type?.lamps?.length||0).forEach(serial=>{total++;if(String(serial||'').trim())done++;});}});
   lampBackupSerials.forEach(serial=>{total++;if(String(serial||'').trim())done++;});
   return{total,done,entered:done>0,complete:total>0&&done===total,updatedAt:new Date().toISOString()};
+}
+function projectHarnessExportRows(){
+  const configured=harnessConfigs.map(cfg=>{const type=HARNESS_CATALOG.find(x=>x.id===cfg.type);return {tipo:cfg.type,jaula:type.cage,cantidad:cfg.qty,origen:'CONFIGURADO',composicion:type.lamps.map(l=>({color:l.color,largoCableM:LAMP_TYPES[l.color].lengthM,posicionM:l.positionM})),unidades:cfg.units.map((unit,index)=>{const cageIndex=harnessUnitsByCage().find(x=>x.cfg.uid===cfg.uid&&x.unitIndex===index)?.cageIndex??0;return {unidad:index+1,jaulaIndex:cageIndex,jaulaNumero:cageLocation(cageIndex).number,jaulaNombre:cageDisplayName(cageIndex),numeroSerie:unit.serial,lamparas:type.lamps.map((lamp,li)=>({color:lamp.color,largoCableM:LAMP_TYPES[lamp.color].lengthM,numeroSerie:unit.lamps[li].serial}))};})};});
+  const fromLayout=layoutComponents.filter(component=>component.kind==='HARNESS').map(component=>{const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model))||HARNESS_CATALOG[0],quantity=Math.max(1,+component.quantity||1),nodes=L.placed.filter(node=>node.key===component.key&&node.kind==='HARNESS');return {tipo:type.id,jaula:type.cage,cantidad:quantity,origen:component.origin==='DETECTED'?'CAD':'LAYOUT',referencia:component.key,composicion:type.lamps.map(lamp=>({color:lamp.color,largoCableM:LAMP_TYPES[lamp.color].lengthM,posicionM:lamp.positionM})),unidades:Array.from({length:quantity},(_,unitIndex)=>{const state=ensureLayoutHarnessSerialState(component,unitIndex),cageIndex=nodes[unitIndex]?.cageIndex??nodes[0]?.cageIndex??0;return{unidad:unitIndex+1,jaulaIndex:cageIndex,jaulaNumero:cageLocation(cageIndex).number,jaulaNombre:cageDisplayName(cageIndex),numeroSerie:state.serial,lamparas:type.lamps.map((lamp,lampIndex)=>({color:lamp.color,largoCableM:LAMP_TYPES[lamp.color].lengthM,numeroSerie:state.lamps[lampIndex]||''}))};})};});
+  return [...configured,...fromLayout];
 }
 function persistCurrentInstallationProgress(){
   if(!activeCenterKey)return;const store=installationProgressStore();store[activeCenterKey]=currentInstallationSerialProgress();localStorage.setItem('evolux.installationProgress',JSON.stringify(store));
@@ -1836,11 +1854,13 @@ function setEquipmentField(key,field,value,redraw=false){
   ensureEquipmentState(target)[field]=value;
   if(redraw){ renderProjectEquipment(); renderBindingView(); }
   else renderEquipmentValidation();
+  updateSerialDrawerProgress();
 }
 function setDriverSerial(key,index,value){
   const target=projectEquipmentTargets().find(x=>x.key===key); if(!target) return;
   ensureEquipmentState(target).drivers[index]=value;
   renderEquipmentValidation();
+  updateSerialDrawerProgress();
 }
 function addReusedEquipment(kind='DB'){
   const isDb=kind==='DB';
@@ -1856,9 +1876,9 @@ function setReusedEquipment(uid,field,value,redraw=false){
     while(item.drivers.length<item.slots) item.drivers.push('');
     item.drivers.length=item.slots;
   }
-  redraw ? renderProjectEquipment() : renderEquipmentValidation();
+  redraw ? renderProjectEquipment() : renderEquipmentValidation();updateSerialDrawerProgress();
 }
-function setReusedDriverSerial(uid,index,value){ const item=reusedEquipment.find(x=>x.uid===uid); if(item){item.drivers[index]=value;renderEquipmentValidation();} }
+function setReusedDriverSerial(uid,index,value){ const item=reusedEquipment.find(x=>x.uid===uid); if(item){item.drivers[index]=value;renderEquipmentValidation();updateSerialDrawerProgress();} }
 function tdaSelectHtml(value,onchange){
   const targets=projectTdaTargets();
   return `<select aria-label="TDA asociado" onchange="${onchange}"><option value="">SIN TDA ASOCIADO</option>${targets.map(x=>{const target=projectEquipmentTargets().find(candidate=>candidate.key===x.key),serial=target?ensureEquipmentState(target).serial.trim():'';return `<option value="${x.key}" ${x.key===value?'selected':''}>${htmlEsc(serial||'SIN SERIAL')}</option>`;}).join('')}</select>`;
@@ -1952,19 +1972,19 @@ function setHarnessConfig(uid,field,value){
   const cfg=harnessConfigs.find(x=>x.uid===uid);if(!cfg)return;
   const changedType=field==='type'; cfg[field]=field==='qty'?Math.max(0,+value||0):value; ensureHarnessUnits(cfg,changedType); renderHarnesses();
 }
-function setHarnessUnitSerial(uid,unit,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();} }
+function setHarnessUnitSerial(uid,unit,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();updateSerialDrawerProgress();} }
 function setHarnessUnitCage(uid,unit,value){const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].cageIndex=Math.max(0,+value||0);renderHarnesses();}}
-function setHarnessLampSerial(uid,unit,lamp,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].lamps[lamp].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();} }
+function setHarnessLampSerial(uid,unit,lamp,value){ const cfg=harnessConfigs.find(x=>x.uid===uid);if(cfg){cfg.units[unit].lamps[lamp].serial=value;renderHarnessSummary();persistCurrentInstallationProgress();updateSerialDrawerProgress();} }
 function backupDefaultColor(){
   const configured=new Set();harnessConfigs.forEach(cfg=>{const type=HARNESS_CATALOG.find(x=>x.id===cfg.type);if((+cfg.qty||0)>0)type?.lamps.forEach(lamp=>configured.add(lamp.color));});
   layoutComponents.filter(component=>component.kind==='HARNESS').forEach(component=>{const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model));type?.lamps.forEach(lamp=>configured.add(lamp.color));});
   return [...configured].sort((a,b)=>LAMP_TYPES[b].lengthM-LAMP_TYPES[a].lengthM)[0]||'';
 }
 function setLampBackupQty(value){ lampBackupQty=Math.max(0,+value||0);while(lampBackupSerials.length<lampBackupQty)lampBackupSerials.push('');lampBackupSerials.length=lampBackupQty;renderHarnesses(); }
-function setLampBackupSerial(index,value){lampBackupSerials[index]=value;renderHarnessSummary();persistCurrentInstallationProgress();}
+function setLampBackupSerial(index,value){lampBackupSerials[index]=value;renderHarnessSummary();persistCurrentInstallationProgress();updateSerialDrawerProgress();}
 function lampChip(lamp){const type=LAMP_TYPES[lamp.color];return `<span class="lamp-chip"><span class="lamp-dot" style="background:${type.color}"></span>${lamp.color} · ${type.lengthM}M · POS. ${lamp.positionM}M</span>`;}
 function renderHarnesses(){
-  const box=document.getElementById('harnessList');if(!box)return;
+  const drawerState=layoutComponentsOpen?captureLayoutComponentsDrawerState():null,box=document.getElementById('harnessList');if(!box)return;
   const allowed=allowedHarnessTypes();
   box.innerHTML=harnessConfigs.map(cfg=>{ const type=HARNESS_CATALOG.find(x=>x.id===cfg.type);ensureHarnessUnits(cfg);const options=(allowed.some(x=>x.id===cfg.type)?allowed:[type,...allowed]).filter(Boolean);
     const units=cfg.units.map((unit,ui)=>{const assignment=harnessUnitsByCage().find(x=>x.cfg.uid===cfg.uid&&x.unitIndex===ui)?.cageIndex??0;return `<details><summary>ARNÉS ${type.id} · UNIDAD ${ui+1} · ${htmlEsc(cageDisplayName(assignment))}${unit.serial?' · '+htmlEsc(unit.serial):''}</summary><div class="driver-serial-grid"><div><label>Jaula asignada</label><select aria-label="Jaula asignada" onchange="setHarnessUnitCage(${cfg.uid},${ui},this.value)">${Array.from({length:gridDims().n},(_,index)=>`<option value="${index}" ${index===assignment?'selected':''}>${htmlEsc(cageDisplayName(index))}</option>`).join('')}</select></div><div><label>Serial arnés</label><input aria-label="Serial arnés" value="${htmlEsc(unit.serial)}" oninput="setHarnessUnitSerial(${cfg.uid},${ui},this.value)" placeholder="S/N ARNÉS"></div>${type.lamps.map((lamp,li)=>`<div><label>${lamp.color} ${LAMP_TYPES[lamp.color].lengthM}M · Serial lámpara</label><input aria-label="Serial lámpara" value="${htmlEsc(unit.lamps[li].serial)}" oninput="setHarnessLampSerial(${cfg.uid},${ui},${li},this.value)" placeholder="S/N LÁMPARA"></div>`).join('')}</div></details>`;}).join('');
@@ -1975,7 +1995,7 @@ function renderHarnesses(){
   const qtyInput=document.getElementById('lampBackupQty');if(qtyInput)qtyInput.value=lampBackupQty;
   renderHarnessSummary();
   renderComponentManufacturingList();
-  if(layoutComponentsOpen)renderLayoutComponentsDrawer();
+  if(layoutComponentsOpen)renderLayoutComponentsDrawer({state:drawerState});
 }
 function renderHarnessSummary(){
   const el=document.getElementById('harnessSummary');if(!el)return;const m=harnessMetrics(),v=electricalValidation(),size=cageSize();
@@ -2045,7 +2065,7 @@ function changeCage(delta){
 }
 function selectLampForPlacement(lampKey){
   const key=`lamp:${lampKey}`,existing=visiblePlacedNodes().find(node=>node.key===key);
-  if(existing){L.selId=existing.id;L.trayKey=null;syncSvgSelection();renderBindingView();return;}
+  if(existing){L.selId=existing.id;L.trayKey=null;syncSvgSelection();renderBindingView();focusInstallationSerialForNode(existing);return;}
   pickTray(key);renderBindingView();
 }
 function renderBindingView(){
@@ -2154,6 +2174,18 @@ function focusComponentConfiguration(key){
     host.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
     card.querySelector('select,input,textarea')?.focus({preventScroll:true});
     card.animate?.([{boxShadow:'0 0 0 0 rgba(250,204,21,0)'},{boxShadow:'0 0 0 5px rgba(250,204,21,.42)'},{boxShadow:'0 0 0 0 rgba(250,204,21,0)'}],{duration:900,easing:'ease-out'});
+  }));
+}
+function focusInstallationSerialForNode(node){
+  if(layoutWorkspaceMode!=='installation'||!node)return;
+  setLayoutComponentsOpen(true);renderLayoutComponentsDrawer();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const host=document.getElementById('layoutComponentsBody');if(!host)return;const escaped=CSS.escape(node.key),sameNodes=L.placed.filter(candidate=>candidate.key===node.key),ordinal=Math.max(0,sameNodes.indexOf(node));
+    const exactControls=[...host.querySelectorAll(`[data-serial-node-key="${escaped}"]`)],layoutControls=[...host.querySelectorAll(`input[data-layout-node-key="${escaped}"]`)],cards=[...host.querySelectorAll(`details.serial-component-card[data-layout-node-key="${escaped}"]`)];
+    const control=exactControls[Math.min(ordinal,Math.max(0,exactControls.length-1))]||layoutControls[Math.min(ordinal,Math.max(0,layoutControls.length-1))]||null,card=control?.closest('.serial-component-card')||cards[Math.min(ordinal,Math.max(0,cards.length-1))];if(!card)return toast('Este símbolo no requiere captura de serie en la etapa actual');
+    const group=card.closest('.serial-model-group');if(group)group.open=true;card.open=true;card.classList.remove('serial-node-focus');void card.offsetWidth;card.classList.add('serial-node-focus');
+    const hostBox=host.getBoundingClientRect(),cardBox=card.getBoundingClientRect(),targetTop=host.scrollTop+(cardBox.top-hostBox.top)-Math.max(12,(host.clientHeight-Math.min(card.offsetHeight,host.clientHeight*.72))/2);host.scrollTo({top:Math.max(0,targetTop),behavior:'smooth'});
+    const input=control||card.querySelector('input:not([readonly]),select'),focusInput=()=>{input?.focus({preventScroll:true});if(input?.tagName==='INPUT')input.select?.();};focusInput();setTimeout(()=>{if(!card.contains(document.activeElement))focusInput();},220);
   }));
 }
 function addManualLayoutComponent(){addQuickComponent('TDX');}
@@ -2275,13 +2307,13 @@ function renderComponentManufacturingList(){
 }
 function captureLayoutComponentsDrawerState(anchorKey=''){
   const host=document.getElementById('layoutComponentsBody');if(!host)return null;
-  const groups={},cards={};host.querySelectorAll('.model-group[data-memory-key]').forEach(detail=>groups[detail.dataset.memoryKey]=detail.open);host.querySelectorAll('.component-item-card[data-component-key]').forEach(detail=>cards[detail.dataset.componentKey]=detail.open);
+  const groups={},cards={};host.querySelectorAll('details[data-memory-key]').forEach(detail=>groups[detail.dataset.memoryKey]=detail.open);host.querySelectorAll('.component-item-card[data-component-key],.serial-component-card').forEach((detail,index)=>{const key=detail.dataset.componentKey||detail.dataset.serialTargetKey||`${detail.dataset.layoutNodeKey||'serial'}:${detail.dataset.serialUnit||index}`;cards[key]=detail.open;});
   const anchor=[...host.querySelectorAll('.component-item-card[data-component-key]')].find(detail=>detail.dataset.componentKey===anchorKey)||document.activeElement?.closest?.('.component-item-card[data-component-key]');
   return{scrollTop:host.scrollTop,scrollLeft:host.scrollLeft,groups,cards,anchorKey:anchor?.dataset.componentKey||anchorKey||'',anchorTop:anchor?.getBoundingClientRect().top??null};
 }
 function restoreLayoutComponentsDrawerState(state){
   const host=document.getElementById('layoutComponentsBody');if(!host||!state)return;
-  host.querySelectorAll('.model-group[data-memory-key]').forEach(detail=>{if(Object.prototype.hasOwnProperty.call(state.groups||{},detail.dataset.memoryKey))detail.open=!!state.groups[detail.dataset.memoryKey];});host.querySelectorAll('.component-item-card[data-component-key]').forEach(detail=>{if(Object.prototype.hasOwnProperty.call(state.cards||{},detail.dataset.componentKey))detail.open=!!state.cards[detail.dataset.componentKey];});host.scrollTop=state.scrollTop||0;host.scrollLeft=state.scrollLeft||0;
+  host.querySelectorAll('details[data-memory-key]').forEach(detail=>{if(Object.prototype.hasOwnProperty.call(state.groups||{},detail.dataset.memoryKey))detail.open=!!state.groups[detail.dataset.memoryKey];});host.querySelectorAll('.component-item-card[data-component-key],.serial-component-card').forEach((detail,index)=>{const key=detail.dataset.componentKey||detail.dataset.serialTargetKey||`${detail.dataset.layoutNodeKey||'serial'}:${detail.dataset.serialUnit||index}`;if(Object.prototype.hasOwnProperty.call(state.cards||{},key))detail.open=!!state.cards[key];});host.scrollTop=state.scrollTop||0;host.scrollLeft=state.scrollLeft||0;
   requestAnimationFrame(()=>{const anchor=[...host.querySelectorAll('.component-item-card[data-component-key]')].find(detail=>detail.dataset.componentKey===state.anchorKey);if(anchor&&Number.isFinite(state.anchorTop)){host.scrollTop+=anchor.getBoundingClientRect().top-state.anchorTop;}else host.scrollTop=state.scrollTop||0;});
 }
 function pruneLayoutAfterComponentRemoval(explicitKeys=new Set()){
@@ -2297,11 +2329,57 @@ function deleteDrawerComponent(key){
   else if(item?.key.startsWith('peq:')){const meta=item.meta;if(meta?.cat&&tabs.includes(meta)){meta.qty=Math.max(0,(+meta.qty||0)-1);if(!meta.qty)tabs=tabs.filter(entry=>entry!==meta);}else if(dbs.includes(meta)){meta.qty=Math.max(0,(+meta.qty||0)-1);if(!meta.qty)dbs=dbs.filter(entry=>entry!==meta);}}
   pruneLayoutAfterComponentRemoval(explicitKeys);renderTabs();renderDbs();renderHarnesses();renderBoardExtras();renderComponentManufacturingList();renderCadRecognition();renderLayout();renderLayoutComponentsDrawer({state:drawerState});persistWorkingRequirement();toast('Componente eliminado del modelo y conexiones actualizadas');
 }
+function openRequirementFromComponents(){
+  activeWorkflow='request';setRequirementReadOnly(false);setLayoutComponentsOpen(false);go(12);
+}
+function modelRequirementActionMarkup(){
+  const record=requestSubmissionRecord(),state=requestStateLabelForKey(requestSubmissionKey());
+  return `<div class="drawer-requirement-action"><button type="button" class="btn" onclick="openRequirementFromComponents()">${htmlEsc(requirementActionLabel())}</button><small>${htmlEsc(state)}${record?` · ÚLTIMA VERSIÓN V${record.version}`:''}</small></div>`;
+}
+function serialTargetCounts(target){
+  const state=ensureEquipmentState(target),values=[];if(equipmentSerialRequired(target))values.push(state.serial);if(target.kind==='DB')values.push(...state.drivers);const done=values.filter(value=>String(value||'').trim()).length;return{total:values.length,done,complete:!values.length||done===values.length};
+}
+function serialTargetNodeKey(target){return target.component?.key||`peq:${target.key}`;}
+function serialEquipmentCardMarkup(target){
+  const progress=serialTargetCounts(target),nodeKey=serialTargetNodeKey(target);
+  return `<details class="serial-component-card" data-layout-node-key="${htmlEsc(nodeKey)}" data-serial-target-key="${htmlEsc(target.key)}"><summary><div class="serial-card-heading"><b>${htmlEsc(target.label)}</b><span>${target.kind==='TDX'&&!equipmentSerialRequired(target)?'SERIE DE TABLERO NO REQUERIDA':`${progress.done} DE ${progress.total} DATOS INGRESADOS`}</span></div><span class="serial-completion ${progress.complete?'complete':''}">${progress.complete?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body">${requiredEquipmentCard(target)}</div></details>`;
+}
+function serialReusedCardMarkup(item){
+  const values=[item.serial,...(item.kind==='DB'?item.drivers:[])],done=values.filter(value=>String(value||'').trim()).length,complete=done===values.length;
+  return `<details class="serial-component-card" data-layout-node-key="reu:${item.uid}"><summary><div class="serial-card-heading"><b>${htmlEsc(item.description||item.kind)}</b><span>${done} DE ${values.length} DATOS INGRESADOS · REUTILIZADO</span></div><span class="serial-completion ${complete?'complete':''}">${complete?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body">${reusedEquipmentCard(item)}</div></details>`;
+}
+function ensureLayoutHarnessSerialState(component,unitIndex){
+  const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model)),key=`LAYOUT-HARNESS:${component.uid}:${unitIndex+1}`;
+  if(!equipmentSerials[key])equipmentSerials[key]={serial:'',lamps:[]};const state=equipmentSerials[key];while(state.lamps.length<(type?.lamps?.length||0))state.lamps.push('');state.lamps.length=type?.lamps?.length||0;return state;
+}
+function setLayoutHarnessSerial(componentUid,unitIndex,value){const component=layoutComponents.find(entry=>entry.uid===componentUid);if(!component)return;ensureLayoutHarnessSerialState(component,unitIndex).serial=value;persistCurrentInstallationProgress();updateSerialDrawerProgress();}
+function setLayoutHarnessLampSerial(componentUid,unitIndex,lampIndex,value){const component=layoutComponents.find(entry=>entry.uid===componentUid);if(!component)return;ensureLayoutHarnessSerialState(component,unitIndex).lamps[lampIndex]=value;persistCurrentInstallationProgress();updateSerialDrawerProgress();}
+function serialHarnessUnitCardMarkup(cfg,type,unit,unitIndex){
+  const values=[unit.serial,...unit.lamps.map(lamp=>lamp.serial)],done=values.filter(value=>String(value||'').trim()).length,complete=done===values.length,nodeKey=`har:${cfg.uid}:${unitIndex+1}`,assignment=harnessUnitsByCage().find(entry=>entry.cfg.uid===cfg.uid&&entry.unitIndex===unitIndex)?.cageIndex??0;
+  return `<details class="serial-component-card" data-layout-node-key="${nodeKey}"><summary><div class="serial-card-heading"><b>ARNÉS ${htmlEsc(type.id)} · UNIDAD ${unitIndex+1}</b><span>${htmlEsc(cageDisplayName(assignment))} · ${done} DE ${values.length} SERIES</span></div><span class="serial-completion ${complete?'complete':''}">${complete?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body"><div class="serial-harness-unit-grid"><div><label>JAULA ASIGNADA</label><select onchange="setHarnessUnitCage(${cfg.uid},${unitIndex},this.value)">${Array.from({length:gridDims().n},(_,index)=>`<option value="${index}" ${index===assignment?'selected':''}>${htmlEsc(cageDisplayName(index))}</option>`).join('')}</select></div><div><label>SERIAL ARNÉS</label><input data-serial-node-key="${nodeKey}" value="${htmlEsc(unit.serial)}" oninput="setHarnessUnitSerial(${cfg.uid},${unitIndex},this.value)" placeholder="S/N ARNÉS"></div>${type.lamps.map((lamp,lampIndex)=>`<div><label>${lamp.color} ${LAMP_TYPES[lamp.color].lengthM}M · SERIAL LÁMPARA</label><input data-serial-node-key="lamp:HAR:${cfg.uid}:${unitIndex+1}:LAMP:${lampIndex+1}" value="${htmlEsc(unit.lamps[lampIndex]?.serial||'')}" oninput="setHarnessLampSerial(${cfg.uid},${unitIndex},${lampIndex},this.value)" placeholder="S/N LÁMPARA"></div>`).join('')}</div></div></details>`;
+}
+function serialLayoutHarnessCardMarkup(component,unitIndex){
+  const type=HARNESS_CATALOG.find(entry=>entry.id===(component.harnessType||component.model))||HARNESS_CATALOG[0],state=ensureLayoutHarnessSerialState(component,unitIndex),values=[state.serial,...state.lamps],done=values.filter(value=>String(value||'').trim()).length,complete=done===values.length;
+  return `<details class="serial-component-card" data-layout-node-key="${htmlEsc(component.key)}" data-serial-unit="${unitIndex+1}"><summary><div class="serial-card-heading"><b>ARNÉS ${htmlEsc(type.id)} · ${htmlEsc(component.label)} · UNIDAD ${unitIndex+1}</b><span>ORIGEN ${component.origin==='DETECTED'?'CAD':'WEB'} · ${done} DE ${values.length} SERIES</span></div><span class="serial-completion ${complete?'complete':''}">${complete?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body"><div class="serial-harness-unit-grid"><div class="wide"><label>SERIAL ARNÉS</label><input data-layout-node-key="${htmlEsc(component.key)}" value="${htmlEsc(state.serial)}" oninput="setLayoutHarnessSerial('${component.uid}',${unitIndex},this.value)" placeholder="S/N ARNÉS"></div>${type.lamps.map((lamp,lampIndex)=>`<div><label>${lamp.color} ${LAMP_TYPES[lamp.color].lengthM}M · SERIAL LÁMPARA</label><input data-layout-node-key="derived:${component.uid}:${lampIndex+1}" value="${htmlEsc(state.lamps[lampIndex]||'')}" oninput="setLayoutHarnessLampSerial('${component.uid}',${unitIndex},${lampIndex},this.value)" placeholder="S/N LÁMPARA"></div>`).join('')}</div></div></details>`;
+}
+function serialGroupMarkup(family,label,rows){return rows.length?`<details class="serial-model-group" data-family="${family}" data-memory-key="serial-group-${family}"><summary>${htmlEsc(label)} · ${rows.length}</summary>${rows.join('')}</details>`:'';}
+function installationSerialDrawerMarkup(){
+  const progress=currentInstallationSerialProgress(),targets=projectEquipmentTargets(),groups=['TP','TDA','TDX','DB'].map(kind=>serialGroupMarkup(kind,kind==='DB'?'DRIVERBOX':kind,targets.filter(target=>target.kind===kind).map(serialEquipmentCardMarkup))),reusedGroups=['TP','TDA','TDX','DB'].map(kind=>serialGroupMarkup(`REUSED-${kind}`,`${kind==='DB'?'DRIVERBOX':kind} REUTILIZADOS`,reusedEquipment.filter(item=>item.kind===kind).map(serialReusedCardMarkup)));
+  const harnessRows=[];harnessConfigs.forEach(cfg=>{const type=HARNESS_CATALOG.find(entry=>entry.id===cfg.type);ensureHarnessUnits(cfg);cfg.units.forEach((unit,index)=>harnessRows.push(serialHarnessUnitCardMarkup(cfg,type,unit,index)));});layoutComponents.filter(component=>component.kind==='HARNESS').forEach(component=>{for(let unit=0;unit<Math.max(1,+component.quantity||1);unit++)harnessRows.push(serialLayoutHarnessCardMarkup(component,unit));});
+  const backupDriverRows=[];bks.forEach((group,groupIndex)=>ensureBackupDriverSerials(group).forEach((serial,unitIndex)=>backupDriverRows.push(`<details class="serial-component-card"><summary><div class="serial-card-heading"><b>DRIVER BACKUP ${unitIndex+1}</b><span>${+group.potencia||0}W · GRUPO ${groupIndex+1}</span></div><span class="serial-completion ${String(serial||'').trim()?'complete':''}">${String(serial||'').trim()?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body"><label>SERIAL DRIVER BACKUP</label><input value="${htmlEsc(serial)}" oninput="setBackupDriverSerial(${groupIndex},${unitIndex},this.value)" placeholder="S/N DRIVER BACKUP"></div></details>`)));
+  const backupRows=lampBackupSerials.map((serial,index)=>`<details class="serial-component-card"><summary><div class="serial-card-heading"><b>LÁMPARA BACKUP ${index+1}</b><span>${backupDefaultColor()||'COLOR POR DEFINIR'}</span></div><span class="serial-completion ${String(serial||'').trim()?'complete':''}">${String(serial||'').trim()?'LISTO':'PENDIENTE'}</span></summary><div class="serial-component-body"><label>SERIAL LÁMPARA BACKUP</label><input data-serial-node-key="lamp:BACKUP:${index+1}" value="${htmlEsc(serial)}" oninput="setLampBackupSerial(${index},this.value)" placeholder="S/N LÁMPARA BACKUP"></div></details>`);
+  return `<div class="serial-drawer-progress"><div><strong>SERIALIZACIÓN DEL MODELO</strong><span>SELECCIONA UN COMPONENTE EN EL LAYOUT PARA ABRIR SU FICHA.</span></div><b id="serialDrawerProgressValue">${progress.done}/${progress.total}</b></div>${groups.join('')}${reusedGroups.join('')}${serialGroupMarkup('BACKUP-DRIVERS','DRIVERS BACKUP',backupDriverRows)}${serialGroupMarkup('HARNESS','ARNESES',harnessRows)}${serialGroupMarkup('LAMPS','LÁMPARAS BACKUP',backupRows)}${progress.total?`<div class="press-alert ${progress.complete?'ok':'bad'}" id="serialDrawerProgressMessage">${progress.complete?'✓ SERIALIZACIÓN COMPLETA':`⚠ ${progress.total-progress.done} DATO(S) DE SERIE PENDIENTE(S)`}</div>`:'<div class="hint">NO HAY COMPONENTES SERIALIZABLES EN EL MODELO.</div>'}`;
+}
+function updateSerialDrawerProgress(){
+  if(layoutWorkspaceMode!=='installation')return;const progress=currentInstallationSerialProgress(),value=document.getElementById('serialDrawerProgressValue'),message=document.getElementById('serialDrawerProgressMessage');if(value)value.textContent=`${progress.done}/${progress.total}`;if(message){message.className=`press-alert ${progress.complete?'ok':'bad'}`;message.textContent=progress.complete?'✓ SERIALIZACIÓN COMPLETA':`⚠ ${progress.total-progress.done} DATO(S) DE SERIE PENDIENTE(S)`;}
+}
 function renderLayoutComponentsDrawer({state=null,preserve=false,anchorKey=''}={}){
   const host=document.getElementById('layoutComponentsBody');if(!host)return;
   const viewState=state||(preserve?captureLayoutComponentsDrawerState(anchorKey):null);
+  const title=document.getElementById('layoutComponentsTitle');if(title)title.textContent=layoutWorkspaceMode==='installation'?'SERIALES DEL MODELO':'COMPONENTES DEL MODELO';
+  if(layoutWorkspaceMode==='installation'){host.innerHTML=installationSerialDrawerMarkup();restoreLayoutComponentsDrawerState(viewState);return;}
   const generalNote=document.getElementById('f_req_libre')?.value||'';
-  host.innerHTML=`<div class="component-family-tabs" role="group" aria-label="Agregar componente manual"><button class="btn" onclick="addQuickComponent('TP')">TP</button><button class="btn" onclick="addQuickComponent('TDA')">TDA</button><button class="btn" onclick="addQuickComponent('TDX')">TDX</button><button class="btn" title="AGREGAR KIT 0205058 · ENCHUFE INDUSTRIAL AZUL" onclick="addBoardExtra()">EXTRAS TAB.</button><button class="btn" onclick="addQuickComponent('DB')">DRIVERBOX</button><button class="btn" onclick="addQuickComponent('HARNESS')">ARNÉS</button></div><div class="model-inventory">${componentManufacturingMarkup({technical:true})}</div><div class="component-general-note"><label>FABRICACIÓN ESPECIAL O NOTA GENERAL DE COMPONENTES</label><textarea aria-label="Fabricación especial o nota general" oninput="setGeneralComponentNote(this.value)" placeholder="DESCRIBE ADAPTACIONES, FABRICACIÓN ESPECIAL O UNA OBSERVACIÓN TRANSVERSAL...">${htmlEsc(generalNote)}</textarea></div>`;
+  host.innerHTML=`${modelRequirementActionMarkup()}<div class="component-family-tabs" role="group" aria-label="Agregar componente manual"><button class="btn" onclick="addQuickComponent('TP')">TP</button><button class="btn" onclick="addQuickComponent('TDA')">TDA</button><button class="btn" onclick="addQuickComponent('TDX')">TDX</button><button class="btn" title="AGREGAR KIT 0205058 · ENCHUFE INDUSTRIAL AZUL" onclick="addBoardExtra()">EXTRAS TAB.</button><button class="btn" onclick="addQuickComponent('DB')">DRIVERBOX</button><button class="btn" onclick="addQuickComponent('HARNESS')">ARNÉS</button></div><div class="model-inventory">${componentManufacturingMarkup({technical:true})}</div><div class="component-general-note"><label>FABRICACIÓN ESPECIAL O NOTA GENERAL DE COMPONENTES</label><textarea aria-label="Fabricación especial o nota general" oninput="setGeneralComponentNote(this.value)" placeholder="DESCRIBE ADAPTACIONES, FABRICACIÓN ESPECIAL O UNA OBSERVACIÓN TRANSVERSAL...">${htmlEsc(generalNote)}</textarea></div>`;
   spatialInventory().filter(item=>['TP','TDA','TDX'].includes(item.kind)).forEach(item=>{const t=layoutBoardConfig(item);if(t)bindPressEditor(t.uid);});
   restoreLayoutComponentsDrawerState(viewState);
 }
@@ -3021,7 +3099,7 @@ function syncLayoutGraphOverlay(){
 }
 function syncLayoutComponentsOverlay(){
   const panel=document.getElementById('layoutComponentsPanel'),toggle=document.getElementById('layoutComponentsToggle');if(!panel||!toggle)return;
-  panel.classList.toggle('is-collapsed',!layoutComponentsOpen);panel.setAttribute('aria-hidden',String(!layoutComponentsOpen));toggle.setAttribute('aria-expanded',String(layoutComponentsOpen));toggle.textContent='☷ COMPONENTES';toggle.title=layoutComponentsOpen?'COLAPSAR COMPONENTES':'ABRIR COMPONENTES';
+  const installation=layoutWorkspaceMode==='installation',label=installation?'⌁ SERIALES':'☷ COMPONENTES';panel.classList.toggle('is-collapsed',!layoutComponentsOpen);panel.setAttribute('aria-hidden',String(!layoutComponentsOpen));panel.setAttribute('aria-label',installation?'Serialización de componentes':'Inventario de componentes');toggle.setAttribute('aria-expanded',String(layoutComponentsOpen));toggle.textContent=label;toggle.title=layoutComponentsOpen?`COLAPSAR ${installation?'SERIALES':'COMPONENTES'}`:`ABRIR ${installation?'SERIALES':'COMPONENTES'}`;
 }
 function setLayoutComponentsOpen(open){layoutComponentsOpen=!!open;if(layoutComponentsOpen)renderLayoutComponentsDrawer();syncLayoutComponentsOverlay();}
 function toggleLayoutComponentsOverlay(){setLayoutComponentsOpen(!layoutComponentsOpen);}
@@ -3201,7 +3279,7 @@ function bindSvg(){
   const finishDrag = ()=>{
     if(bgDrag){bgDrag=null;return;}
     if(!drag) return;
-    const node=nodeById(drag.id);svg.querySelector(`.sym[data-id="${drag.id}"]`)?.classList.remove('dragging');if(node?.cadProvenance&&drag.moved)node.cadProvenance.manuallyAdjusted=true;
+    const node=nodeById(drag.id),wasClick=!drag.moved;svg.querySelector(`.sym[data-id="${drag.id}"]`)?.classList.remove('dragging');if(node?.cadProvenance&&drag.moved)node.cadProvenance.manuallyAdjusted=true;
     if(node?.kind==='HARNESS'){snapHarnessToGuide(node,true);snapHarnessLamps(node);}
     if(node?.kind==='LAMP')snapLampToStandard(node,true);
     const attached=node?.kind==='LAMP'&&attachLampToHarness(node);
@@ -3214,6 +3292,7 @@ function bindSvg(){
     }else{
       renderLayout();
     }
+    if(wasClick)focusInstallationSerialForNode(node);
   };
   svg.addEventListener('pointerup', finishDrag);
   svg.addEventListener('pointercancel', finishDrag);
@@ -3280,7 +3359,7 @@ function collect(){
       componentesModelo:spatialInventory().map(item=>({referencia:item.key,tipo:item.kind,descripcion:item.label,origen:item.meta?.layoutComponent?.origin||'CONFIGURADO',estadoRevision:item.meta?.layoutComponent?.reviewStatus||'CONFIRMED',configuracionTecnica:componentModelConfiguration(item),solicitarFabricacionEvolux:!['HARNESS','LAMP'].includes(item.kind)&&!!manufacturingRequests[item.key]})),
       equiposRequeridos:projectEquipmentTargets().map(target=>{const state=ensureEquipmentState(target);return {referencia:target.key,tipo:target.kind,descripcion:target.label,numeroSerie:state.serial,etiquetaActivo:state.assetTag,tdaAsociado:target.kind==='DB'?state.tdaRef:null,drivers:target.kind==='DB'?state.drivers.map((serial,index)=>({posicion:index+1,numeroSerie:serial})):[]};}),
       equiposReutilizados:reusedEquipment.map(item=>({tipo:item.kind,descripcion:item.description,numeroSerie:item.serial,etiquetaActivo:item.assetTag,slots:item.kind==='DB'?item.slots:null,potenciaW:item.kind==='DB'?item.power:null,tdaAsociado:item.kind==='DB'?item.tdaRef:null,drivers:item.kind==='DB'?item.drivers.map((serial,index)=>({posicion:index+1,numeroSerie:serial})):[]})),
-      arneses:harnessConfigs.map(cfg=>{const type=HARNESS_CATALOG.find(x=>x.id===cfg.type);return {tipo:cfg.type,jaula:type.cage,cantidad:cfg.qty,composicion:type.lamps.map(l=>({color:l.color,largoCableM:LAMP_TYPES[l.color].lengthM,posicionM:l.positionM})),unidades:cfg.units.map((unit,index)=>{const cageIndex=harnessUnitsByCage().find(x=>x.cfg.uid===cfg.uid&&x.unitIndex===index)?.cageIndex??0;return {unidad:index+1,jaulaIndex:cageIndex,jaulaNumero:cageLocation(cageIndex).number,jaulaNombre:cageDisplayName(cageIndex),numeroSerie:unit.serial,lamparas:type.lamps.map((lamp,li)=>({color:lamp.color,largoCableM:LAMP_TYPES[lamp.color].lengthM,numeroSerie:unit.lamps[li].serial}))};})};}),
+      arneses:projectHarnessExportRows(),
       lamparasBackup:{cantidad:lampBackupQty,color:backupDefaultColor(),largoCableM:backupDefaultColor()?LAMP_TYPES[backupDefaultColor()].lengthM:null,seriales:[...lampBackupSerials]},
       vinculacionesDriverLampara:Object.entries(driverLampLinks).map(([driver,lampara])=>({driver,lampara})),
       validacionElectrica:{...electrical,consistente:electrical.issues.length===0}
@@ -3559,7 +3638,7 @@ document.addEventListener('click',e=>{if(workingRequirementVersionId&&e.target.c
 const startupParams=new URLSearchParams(window.location.search),startupBlank=startupParams.get('blank')==='1';
 let startupSaved='';try{startupSaved=localStorage.getItem('evolux.activeTwin')||'';}catch(_error){}
 const startupTwin=startupParams.get('twin')||(!startupBlank?(startupSaved||'multi-x-stokes-2025'):'');
-if(startupTwin && window.EVOLUX_DIGITAL_TWINS?.[startupTwin]){activeCenterKey=startupTwin;activeWorkflow='requirement';document.body.classList.add('center-context-open');loadDigitalTwin(startupTwin,{step:6,readOnly:true});const defaultStep=requestSubmissionRecordForKey(startupTwin)&&!centerInstallationStatusForKey(startupTwin).complete?4:6;if(defaultStep!==6)go(defaultStep);setRequirementReadOnly(true);renderWorkflowTopnav(defaultStep);}
+if(startupTwin && window.EVOLUX_DIGITAL_TWINS?.[startupTwin]){const installation=centerInstallationStatusForKey(startupTwin),openInstallation=!!requestSubmissionRecordForKey(startupTwin)&&!installation.complete;activeCenterKey=startupTwin;activeWorkflow=openInstallation?'installation':'requirement';layoutWorkspaceMode=openInstallation?'installation':'model';document.body.classList.add('center-context-open');loadDigitalTwin(startupTwin,{step:6,readOnly:!openInstallation});setRequirementReadOnly(!openInstallation);if(openInstallation)setLayoutComponentsOpen(true);renderWorkflowTopnav(6);}
 else {setMode('select');renderCadRecognition();}
 </script>
 </body>

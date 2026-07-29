@@ -35,6 +35,14 @@ for (const marker of ["id=\"p10\"", "id=\"p11\"", "requiredBoardsList", "require
 for (const marker of ["IMPORTAR DXF O CSV", "EVOLUX_DXF_ASCII", "DXF PILOTO", "componentManufacturingList", "layoutGraphPanel", "layoutComponentsPanel", "directCadDrawingAvailable", "cadBaseDrawingMarkup", "SOLICITAR FABRICACIÓN EVOLUX", "addManualLayoutComponent", "addQuickComponent('HARNESS')", "componentTechnicalMarkup", "inferredBoardItemId", "REGLA EVX INFERIDA DESDE CAD", "writing-mode:vertical-rl", "acceptCadConnections", "cadProjectionTransform", "projectCadPosition", "projectCadCandidatePoint", "layoutSelectionPanel", "layoutTopPad", "modelViewMemory", "captureModelViewMemory", "restoreModelViewMemory", "PROJECT_SECTIONS", "INSTALACIÓN Y SERIALIZACIÓN", "graphConnectedLayout", "VINCULACIÓN FÍSICA DE PRENSAS", "DB-HARNESS", "INDUSTRIAL_BLUE_KIT_DEFAULTS", "pressEditorBound", "request-panel-evolux", "equipmentSerialRequired", "requestSubmissionRecordForKey", "FABRICACIÓN ESPECIAL O NOTA GENERAL", "downloadLatestRequirementPdfTop", "downloadLatestRequirementPdfBottom", "requirementDocumentPayload"]) {
   if (!html.includes(marker)) throw new Error(`Interfaz V2 incompleta: ${marker}`);
 }
+for (const marker of ["LAYOUT Y COMPONENTES", "layoutWorkspaceMode", "openRequirementFromComponents", "installationSerialDrawerMarkup", "focusInstallationSerialForNode", "SERIALES DEL MODELO", "SELECCIONA UN COMPONENTE EN EL LAYOUT PARA ABRIR SU FICHA"]) {
+  if (!html.includes(marker)) throw new Error(`Mesa unificada de layout/serialización incompleta: ${marker}`);
+}
+const projectSectionsSource = html.match(/const PROJECT_SECTIONS = \[[\s\S]*?\n\];/)?.[0] || "";
+if ((projectSectionsSource.match(/\{id:/g) || []).length !== 2 || projectSectionsSource.includes("id:'request'") || !projectSectionsSource.includes("label:'LAYOUT Y COMPONENTES'")) throw new Error("La barra superior debe contener únicamente Layout y Componentes e Instalación y Serialización");
+const layoutSelectionSource = html.match(/const finishDrag = \(\)=>\{[\s\S]*?svg\.addEventListener\('pointerup'/)?.[0] || "";
+if (!layoutSelectionSource.includes("focusInstallationSerialForNode(node)")) throw new Error("La selección del layout no enfoca automáticamente la ficha de serialización");
+if (!html.includes("arneses:projectHarnessExportRows()")) throw new Error("Los seriales de arneses originados en el layout no forman parte del modelo exportado");
 if (!html.includes('id="layoutGraphPanel" hidden') || !html.includes('id="layoutGraphToggle" hidden')) throw new Error("La ventana de conexiones debe permanecer oculta en esta etapa");
 const confirmRequirementSource = html.match(/function confirmAndDownloadEvoluxRequirement\(\)[\s\S]*?\n\}/)?.[0] || "";
 if (!confirmRequirementSource.includes("application/pdf") || confirmRequirementSource.includes(".xlsx")) throw new Error("La emisión del requerimiento debe descargar PDF en reemplazo de XLSX");
