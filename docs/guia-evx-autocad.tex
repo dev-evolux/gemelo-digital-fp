@@ -1,0 +1,277 @@
+% Guía rápida EVX · AutoCAD -> EVOLUX
+% Compilar:  pdflatex -interaction=nonstopmode guia-evx-autocad.tex
+% El PDF publicado vive en evolux-system/public/fotoperiodo/GUIA_EVX_AUTOCAD.pdf
+%
+% CRITERIO DE ESTA GUIA: dos páginas, español neutral, y nada que un proyectista
+% deduzca solo. No se explica qué es Ortho ni cómo se usa APPLOAD: se dice
+% únicamente lo que es propio de EVX y lo que no se puede adivinar (el reparto de
+% cabos, el catálogo de arneses, qué mira la web). Si algo crece, se recorta.
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[margin=13mm,top=12mm,bottom=12mm]{geometry}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{evxamarillo}{HTML}{F5C518}
+\definecolor{evxnegro}{HTML}{1A1A1A}
+\definecolor{evxgris}{HTML}{6B6B6B}
+\definecolor{evxsuave}{HTML}{F2F2F2}
+
+% Colores de lámpara: los hexColor de domain/configuration/harness-catalog.v1.json.
+% Si cambian ahí, cambian acá — son el estándar, no una decisión gráfica.
+\definecolor{lampAzul}{HTML}{1677C8}
+\definecolor{lampAmarillo}{HTML}{FFE81A}
+\definecolor{lampRojo}{HTML}{D62828}
+\definecolor{lampNegro}{HTML}{171717}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.1}
+
+\titleformat{\section}{\normalsize\bfseries\color{evxnegro}}{\thesection.}{5pt}{}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\scriptsize\color{evxgris}EVOLUX · Contrato CAD Compact 3.3.0}
+\fancyfoot[R]{\scriptsize\color{evxgris}\thepage/\pageref{LastPage}}
+
+\newcommand{\cmd}[1]{\texttt{\small\textbf{#1}}}
+\newcommand{\lay}[1]{\texttt{\small #1}}
+\newcommand{\ojo}[1]{\textcolor{evxnegro}{\textbf{#1}}}
+\newcommand{\bolita}[1]{\tikz[baseline=-0.45ex]{\fill[#1] (0,0) circle (0.8ex);
+  \draw[evxgris, line width=0.15pt] (0,0) circle (0.8ex);}}
+\newcommand{\lamp}[2]{\bolita{#1}\,#2}
+\newcommand{\fl}{$\rightarrow$}
+
+\begin{document}
+
+% ─────────────── CABECERA ───────────────
+\begin{tikzpicture}
+  \fill[evxnegro] (0,0) rectangle (\linewidth,1.25);
+  \fill[evxamarillo] (0,0) rectangle (0.11,1.25);
+  \node[anchor=west, text=white, font=\large\bfseries] at (0.4,0.80) {GUÍA RÁPIDA EVX · AUTOCAD};
+  \node[anchor=west, text=evxamarillo, font=\scriptsize] at (0.4,0.38)
+       {Dibujar un centro de fotoperiodo y llevarlo a EVOLUX};
+\end{tikzpicture}
+
+\vspace{2pt}
+
+Dibujas sobre el plano normal del centro, agregando bloques EVX encima: no hay que rehacer nada.
+Guardas \ojo{DXF ASCII} y lo importas en EVOLUX. Los comandos hacen el resto — las capas, las
+definiciones de bloque y las posiciones estándar salen solas.
+
+% ─────────────── 1. CARGA ───────────────
+\section{Carga}
+
+El botón \ojo{«Bloques AutoCAD»} del plano descarga el \lay{.lsp}; el de al lado, \ojo{«Guía»},
+este documento. Cárgalo con \cmd{APPLOAD} y agrégalo al \ojo{Maletín de inicio}
+(\textit{Startup Suite}) para que quede disponible en cada dibujo. Cargó bien si aparece
+\lay{EVX CAD V3 listo}. Después, \cmd{EVX} abre el menú único.
+
+
+% ─────────────── 2. CAPAS ───────────────
+\section{Las tres capas que mira la web}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\ttfamily}p{31mm} p{146mm}@{}}
+\toprule
+\normalfont\textbf{Capa} & \textbf{Qué significa para la web} \\
+\midrule
+EVX\_COMPONENTES & Inventario: familia, modelo, posición y atributos de cada bloque. \\
+EVX\_CONEXIONES  & Grafo: la relación se deduce de los bloques que tocan los \ojo{extremos} de la línea. \\
+EVX\_NO\_WEB     & \ojo{No se importa.} Auxiliares y vistas previas. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Cualquier otra capa queda como fondo visual. \ojo{Un bloque explotado deja de ser un componente} y
+desaparece del inventario.
+
+% ─────────────── 3. COMANDOS ───────────────
+\section{Comandos y lo que preguntan, en orden}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\ttfamily\bfseries\scriptsize}p{6mm} >{\ttfamily\scriptsize}p{40mm} p{125mm}@{}}
+\toprule
+\normalfont\textbf{} & \normalfont\textbf{Comando} & \textbf{Secuencia} \\
+\midrule
+
+\rowcolor{evxsuave}
+EI & EVXINSERTAR & \ojo{Componentes en serie.} Escala y orientación \ojo{una sola vez}; luego por
+cada uno: tipo \fl\ variante (TDX) \fl\ número (jaula) \fl\ punto \fl\ vista previa. \cmd{Enter}
+repite el último tipo insertado, \cmd{Salir} termina, un \cmd{UNDO} revierte la serie completa.
+Cambiar escala u orientación en la vista previa rige \ojo{para el resto de la serie}. \\
+
+EJ & EVXINSERTARJAULAS & Primer número \fl\ cantidad \fl\ origen \fl\ escala \fl\ vista previa
+[Tipo/Patrón/Dirección/PorColumna/Separación/Origen]. \lay{Tipo} admite 30X30, 40X40, 50X50 u
+\lay{Otra} con medidas libres. Avisa si repites un número. \\
+
+\rowcolor{evxsuave}
+EA & EVXINSERTARARNESENJAULA & Clic dentro de la jaula \fl\ \ojo{eje} del troncal [X/Y] \fl\ tipo
+(sólo los que calzan con ese lado) \fl\ carril \fl\ \ojo{origen} \fl\ vista previa. \\
+
+   & EVXINSERTARARNESENJAULAS & Igual, para muchas jaulas: selección \fl\ eje \fl\ un arnés por
+cada tamaño presente \fl\ carriles [\lay{DOs} = par exterior, \lay{TOdos} = los tres] \fl\ origen.
+Omite los carriles ya ocupados. \\
+
+\rowcolor{evxsuave}
+   & EVXINSERTARARNES & Arnés suelto: tipo \fl\ orientación \fl\ escala, y se fija con un clic.
+\ojo{No lo alinea a ningún cabo}; para eso está \cmd{EA}. \\
+
+EC & EVXCONECTAR & Clic en origen y destino, junto al borde por donde sale y entra el cable \fl\
+ruta [Manual/Directo/Puerto]. En \lay{Manual} das los vértices a clics: \ojo{con Ortho activo}
+(\cmd{Cmd+L} · \cmd{F8}). \lay{Puerto} reelige el borde de acometida. \\
+
+\rowcolor{evxsuave}
+   & EVXARREGLARCRUCES & Marca los cruces de cables con medio círculo. \\
+
+ES & EVXMETA & Punto \fl\ escala \fl\ centro ID, centro, proyecto, revisión, autor. \cmd{Enter}
+mantiene y \cmd{.} vacía. Declarativo: la web sólo avisa si no coincide. \\
+
+\rowcolor{evxsuave}
+ER & EVXREVISAR & Aplica las reglas de la web y marca los problemas en el dibujo.
+\ojo{Córrelo antes de exportar}: sale más barato que descubrirlos al importar. \\
+
+EP & EVXPALETA & Punto base \fl\ escala. Deja los bloques en un margen para copiar. \\
+
+\rowcolor{evxsuave}
+   & EVXACTUALIZARJAULAS & Sube a la banda superior el número de las jaulas ya dibujadas. \\
+
+   & EVXDIAGNOSTICO & Si un comando no dibuja nada \ojo{y no da error}, una definición de bloque
+quedó vacía: este la muestra y \cmd{EVXREPARARBLOQUES} la recrea. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ─────────────── 4. JAULAS ───────────────
+\section{Jaulas}
+
+El tipo se escribe \ojo{ANCHOXALTO} y viaja en el nombre del bloque: de ahí lee la web el tamaño,
+así que \cmd{50X30} es válido y se trata bien. \ojo{Una unidad de dibujo es un metro}; no escales
+el plano para que se vea. Cada jaula necesita un \cmd{ID\_JAULA} único, y el número vive en la
+\ojo{banda superior} para no montarse sobre los arneses.
+
+% ─────────────── 5. ARNESES ───────────────
+\section{Arneses}
+
+Un arnés va sobre un \ojo{cabo} que cruza la jaula, y los cabos están a \ojo{1/4, 1/2 y 3/4} del
+lado transversal: reparto simétrico, el central justo en la mitad. El comando centra la banda en el
+cabo, de modo que \ojo{las lámparas quedan sobre él}.
+
+\begin{center}
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzpicture}[x=1.25mm, y=1.25mm, font=\tiny]
+  \draw[evxnegro, line width=0.6pt] (0,0) rectangle (40,40);
+  \foreach \y/\t in {30/{3/4}, 20/{1/2}, 10/{1/4}} {
+    \draw[evxgris, dashed, line width=0.4pt] (0,\y) -- (40,\y);
+    \node[anchor=west, text=evxgris] at (41,\y) {\t};
+  }
+  \fill[evxamarillo, opacity=0.30] (0,8.75) rectangle (40,11.25);
+  \draw[evxnegro, line width=0.4pt] (0,8.75) rectangle (40,11.25);
+  \fill[lampAmarillo] (12,10) circle (1.3); \draw[evxnegro, line width=0.25pt] (12,10) circle (1.3);
+  \fill[lampNegro]    (28,10) circle (1.3); \draw[evxnegro, line width=0.25pt] (28,10) circle (1.3);
+  \draw[evxnegro, line width=0.7pt] (0,10) circle (2.2);
+  \draw[->, evxnegro, line width=0.7pt] (2.6,10) -- (8,10);
+  \node[anchor=north, text=evxnegro, font=\tiny\bfseries] at (2,6) {ORIGEN};
+  \node[anchor=south, text=evxnegro] at (12,12.0) {1\textsuperscript{a} lámp.};
+  \node[anchor=north, text=evxnegro, font=\tiny] at (20,7.8) {ARNES B-1};
+  \node[anchor=west, text=evxnegro, font=\tiny] at (1.2,36) {JAULA 40X40};
+  \node[anchor=west, text=evxnegro, font=\small\bfseries] at (24.8,36) {201};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+\small
+\begin{tabular}{@{}p{18mm} c c c@{}}
+\toprule
+\textbf{Jaula} & \textbf{1/4} & \textbf{1/2} & \textbf{3/4} \\
+\midrule
+30 m & 7,50 m  & 15,00 m & 22,50 m \\
+40 m & 10,00 m & 20,00 m & 30,00 m \\
+50 m & 12,50 m & 25,00 m & 37,50 m \\
+\bottomrule
+\end{tabular}
+
+\vspace{5pt}
+El \ojo{eje} define qué lado recorre el troncal, y por eso qué arneses calzan. El \ojo{origen}
+define de qué extremo arranca, y por lo tanto \ojo{qué lámpara queda primera} para acometer desde
+el driverbox. La vista previa marca el origen, el sentido y la primera lámpara: se corrige ahí, sin
+crear nada.
+\end{minipage}
+\end{center}
+
+\vspace{2pt}
+\textbf{El color es el largo del cable}, no decoración:
+\ojo{\lamp{lampNegro}{Negro 26 m} · \lamp{lampRojo}{Rojo 36 m} ·
+\lamp{lampAmarillo}{Amarillo 46 m} · \lamp{lampAzul}{Azul 56 m}}. El tipo de arnés fija cuántas
+lámparas hay y a qué distancia del origen; no se eligen a mano.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\ttfamily\bfseries}p{12mm} p{14mm} c p{124mm}@{}}
+\toprule
+\normalfont\textbf{Tipo} & \textbf{Jaula} & \textbf{Lámp.} & \textbf{Color · cable · posición desde el origen} \\
+\midrule
+\rowcolor{evxsuave}
+A-1 & 30×30 & 2 & \lamp{lampRojo}{Rojo 36 m @ 8 m} · \lamp{lampNegro}{Negro 26 m @ 22 m} \\
+A-2 & 30×30 & 1 & \lamp{lampNegro}{Negro 26 m @ 15 m} \\
+\rowcolor{evxsuave}
+B-1 & 40×40 & 2 & \lamp{lampAmarillo}{Amarillo 46 m @ 12 m} · \lamp{lampNegro}{Negro 26 m @ 28 m} \\
+B-2 & 40×40 & 1 & \lamp{lampNegro}{Negro 26 m @ 20 m} \\
+\rowcolor{evxsuave}
+B-3 & 40×40 & 3 & \lamp{lampAmarillo}{Amarillo 46 m @ 10 m} · \lamp{lampRojo}{Rojo 36 m @ 20 m} · \lamp{lampNegro}{Negro 26 m @ 30 m} \\
+B-4 & 40×40 & 2 & \lamp{lampRojo}{Rojo 36 m @ 13 m} · \lamp{lampNegro}{Negro 26 m @ 27 m} \\
+\rowcolor{evxsuave}
+C-1 & 50×50 & 3 & \lamp{lampAzul}{Azul 56 m @ 12,5 m} · \lamp{lampAmarillo}{Amarillo 46 m @ 25 m} · \lamp{lampRojo}{Rojo 36 m @ 37,5 m} \\
+C-2 & 50×50 & 2 & \lamp{lampAmarillo}{Amarillo 46 m @ 16,5 m} · \lamp{lampRojo}{Rojo 36 m @ 33,5 m} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Los arneses se insertan \ojo{sin identificador}: se asocian a su jaula por geometría — el que cae
+dentro de la 201 es de la 201 — y el ID y la serie se asignan después, en instalación y
+serialización. No los escribas en el CAD.
+
+% ─────────────── 6. LO QUE NO SE DEDUCE ───────────────
+\section{Lo que falla en silencio}
+
+\begin{center}\small
+\begin{tabular}{@{}p{62mm} p{115mm}@{}}
+\toprule
+\textbf{Síntoma} & \textbf{Causa} \\
+\midrule
+\rowcolor{evxsuave}
+Una conexión no llega a la web & Sus extremos no tocan bloques reconocidos, o la línea no está en
+\lay{EVX\_CONEXIONES}. No hay aviso: simplemente no existe. \\
+Un componente no aparece & Está explotado, o quedó en \lay{EVX\_NO\_WEB}. \\
+\rowcolor{evxsuave}
+No se ofrece ningún arnés & Ningún largo del catálogo calza con el lado que recorre. Revisa el
+\lay{Eje}. \\
+Un comando no dibuja nada, sin error & Una definición de bloque quedó vacía: \cmd{EVXDIAGNOSTICO}
+la muestra, \cmd{EVXREPARARBLOQUES} la recrea. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+{\scriptsize\color{evxgris}
+El reparto de cabos y las posiciones de lámpara salen del diagrama de arneses. El montaje en
+terreno — cintas, precintos, holguras, amarres — está en ese diagrama, no aquí.}
+
+\end{document}

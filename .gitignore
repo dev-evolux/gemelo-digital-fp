@@ -13,3 +13,11 @@ tmp/
 # Documentos fuente y exportaciones locales: se registran por URI/hash en backend.
 sources/
 exports/
+
+# Salida de LaTeX. La fuente (.tex) se versiona acá; el PDF publicado vive en
+# evolux-system/public/fotoperiodo/, que es de donde lo sirve la app. Versionarlo
+# en los dos lados deja dos binarios que se desincronizan en silencio.
+docs/*.pdf
+docs/*.aux
+docs/*.log
+docs/*.out
